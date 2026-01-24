@@ -55,7 +55,7 @@ class WeatherDataClient():
 
     try:
         #performing an API request with a timeout parameter
-        response = self.session.get(self.BASE_URL, params=params, timeout = (3.05, 5))
+        response = self.session.get(self.BASE_URL, params=params, timeout = self.timeout)
         response.raise_for_status() #if the request is unsuccesfull, an exception is raised
         temperature_data = response.json()  #reading the data into dictionary format
 
