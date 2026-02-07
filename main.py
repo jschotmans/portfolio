@@ -3,13 +3,15 @@ import os
 from sys import path
 from time import sleep
 
-if "/Users/jeroen/Desktop/OpenEGD/2_associate_level/2026/portfolio" not in path:
-    path.append("/Users/jeroen/Desktop/OpenEGD/2_associate_level/2026/portfolio")
+BASE_PATH = "/Users/jeroen/github/portfolio/open_meteo_api"
 
-from temperature_data import WeatherDataClient
+if BASE_PATH not in path:
+    path.append(BASE_PATH)
 
-#specify the desired period fro perform an API request
-start_year = 1990
+from temperature_data_client import TemperatureDataClient
+
+#specify the desired period to perform an API request
+start_year = 2000
 end_year = 2020
 
 
@@ -42,7 +44,7 @@ for value in city_dict.values():
     filepath_graph = f"/Users/jeroen/Desktop/OpenEGD/2_associate_level/2026/portfolio/output/mean_monthly_temperature_{city_name}_{start_year}_{end_year}.jpeg"
 
     #1. Initialize the client
-    client = WeatherDataClient()
+    client = TemperatureDataClient()
 
     #2. Fetching the data
     data = client.get_historical_temperature_data(latitude, longitude, start_year, end_year)
