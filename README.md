@@ -29,13 +29,13 @@ View detailed documentation & code:
 
 ## Road Map
 
-[x] Launch BigQuery - Global Warming Trend Analyzer
+- [x] Launch BigQuery - Global Warming Trend Analyzer
 
-[ ] Next project
+- [ ] Next project
 
-[ ] Next project
+- [ ] Next project
 
-[ ] Next project
+- [ ] Next project
 
 
 ## Connect with Me
