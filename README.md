@@ -4,7 +4,7 @@ Welcome to my central portfolio repository. This space showcases my technical pr
 
 Each folder below contains its own detailed README.md with deep-dive technical explanations, setup instructions, and visualizations.
 
-## Certificates
+## Certifications
 
 [PCAP™ – Certified Associate Python Programmer](https://verify.openedg.org/?id=q2CL.efEU.Abrw)
 
