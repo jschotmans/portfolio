@@ -66,38 +66,38 @@ $ python main.py
 However, below is a basic example of how to use the class in your 
 own script:
 ```python
-    from google_bigquery_data.temperature_client import TemperatureClient
+from google_bigquery_data.temperature_client import TemperatureClient
 
-    # Initialize the client (ensure Logging is set up previously)
-    client = TemperatureClient(project_id='your-project-id')
+# Initialize the client (ensure Logging is set up previously)
+client = TemperatureClient(project_id='your-project-id')
 
-    # Example parameters
-    station_id = '064510' # Brussels Airport
-    country = 'Belgium'
-    
-    # 1. Generate and save the trend graph
-    # This visualizes the warmest day of February from 1980 to 2020
-    client.visualize_trend(
-        month=2, 
-        start_year=1980, 
-        end_year=2020, 
-        station_id=station_id, 
-        airport='Brussels Intl', 
-        country=country
-    )
+# Example parameters
+station_id = '064510' # Brussels Airport
+country = 'Belgium'
 
-    # 2. Export the underlying data
-    df = client.export_data_table(
-        month=2, 
-        start_year=1980, 
-        end_year=2020, 
-        station_id=station_id, 
-        airport='Brussels Intl', 
-        country=country
-    )
-    
-    # Save to CSV
-    df.to_csv('brussels_data.csv', index=False)
+# 1. Generate and save the trend graph
+# This visualizes the warmest day of February from 1980 to 2020
+client.visualize_trend(
+    month=2, 
+    start_year=1980, 
+    end_year=2020, 
+    station_id=station_id, 
+    airport='Brussels Intl', 
+    country=country
+)
+
+# 2. Export the underlying data
+df = client.export_data_table(
+    month=2, 
+    start_year=1980, 
+    end_year=2020, 
+    station_id=station_id, 
+    airport='Brussels Intl', 
+    country=country
+)
+
+# Save to CSV
+df.to_csv('brussels_data.csv', index=False)
 ```
 
 This will result in a JPEG graph showing the temperature trend with 
