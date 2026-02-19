@@ -1,9 +1,7 @@
-====================================
-GLOBAL WARMING TREND ANALYZER
-====================================
+# GLOBAL WARMING TREND ANALYZER
 
-1. DESCRIPTION
---------------
+## 1. DESCRIPTION
+
 This Python program consists of a custom class designed to 
 interact with the Google BigQuery Public Data (NOAA GSOD dataset)
 to visualize historical temperature trends for specific international airports.
@@ -24,8 +22,7 @@ Please note that this tool requires a Google Cloud Platform account with
 access to BigQuery.
 
 
-2. REQUIREMENTS
----------------
+## 2. REQUIREMENTS
 To run this script, you need Python 3.8+ installed along with 
 the following libraries:
 
@@ -40,8 +37,7 @@ You can install these using pip:
 pip install google-cloud-bigquery pandas matplotlib seaborn scipy pyyaml db-dtypes
 
 
-3. SETUP & CREDENTIALS
-----------------------
+## 3. SETUP & CREDENTIALS
 Unlike open APIs, this tool requires Google Cloud Authentication.
 
 1. Google Cloud Project:
@@ -63,8 +59,7 @@ Unlike open APIs, this tool requires Google Cloud Authentication.
      project_id: "your-project-id"
 
 
-4. USAGE EXAMPLE
-----------------
+## 4. USAGE EXAMPLE
 The primary way to run the tool is via the main entry point:
 $ python main.py
 
@@ -104,13 +99,10 @@ own script:
     # Save to CSV
     df.to_csv('brussels_data.csv', index=False)
 
-
 This will result in a JPEG graph showing the temperature trend with 
 statistical annotations (R^2 and p-value) and a clean CSV file.
 
-
-5. HOW IT WORKS
----------------
+## 5. HOW IT WORKS
 - Fetching: The class constructs parameterized SQL queries to extract 
   specific weather station data from the BigQuery 'noaa_gsod' tables.
 - Processing: It filters for specific months, converts units to Celsius, 
@@ -121,12 +113,10 @@ statistical annotations (R^2 and p-value) and a clean CSV file.
   scatter plot of annual temperature data.
 
 
-6. LICENSE
-----------
+## 6. LICENSE
 Distributed under the MIT License.
 
 
-7. CONTACT
-----------
+## 7. CONTACT
 Created by Jeroen Schotmans
 GitHub: https://github.com/jschotmans/portfolio
