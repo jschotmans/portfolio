@@ -1,0 +1,7 @@
+
+
+#Project File Paths:
+paths:
+  input_path: 'bigquery/google_bigquery_data'
+  output_path_graphs: 'processed_output/graphs'
+  output_path_tables: 'processed_output/tables'
