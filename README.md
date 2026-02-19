@@ -4,6 +4,8 @@ Welcome to my central portfolio repository. This space showcases my technical pr
 
 Each projectlink below redirects to its own detailed README.md with deep-dive technical explanations, setup instructions, and visualizations.
 
+
+
 ## Certifications
 
 Python Institute : [PCAP™ – Certified Associate Python Programmer](https://verify.openedg.org/?id=q2CL.efEU.Abrw)
@@ -43,6 +45,38 @@ In this project, ...
 
 View detailed documentation & code:
 [Next Project]()
+
+### 3. Next project
+
+**Tech Stack:** Python, ..
+
+In this project, ...
+
+- **The Goal:** 
+- **Key Features:** 
+    - ...
+    - ...
+    - ...
+
+View detailed documentation & code:
+[Next Project]()
+
+### 4. Next project
+
+**Tech Stack:** Python, ..
+
+In this project, ...
+
+- **The Goal:** 
+- **Key Features:** 
+    - ...
+    - ...
+    - ...
+
+View detailed documentation & code:
+[Next Project]()
+
+
 
 ## Road Map
 
