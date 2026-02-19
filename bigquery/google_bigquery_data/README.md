@@ -65,7 +65,7 @@ $ python main.py
 
 However, below is a basic example of how to use the class in your 
 own script:
-
+```python
     from google_bigquery_data.temperature_client import TemperatureClient
 
     # Initialize the client (ensure Logging is set up previously)
@@ -98,6 +98,7 @@ own script:
     
     # Save to CSV
     df.to_csv('brussels_data.csv', index=False)
+```
 
 This will result in a JPEG graph showing the temperature trend with 
 statistical annotations (R^2 and p-value) and a clean CSV file.
