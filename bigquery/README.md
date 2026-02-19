@@ -61,7 +61,9 @@ Unlike open APIs, this tool requires Google Cloud Authentication.
 
 ## 4. USAGE EXAMPLE
 The primary way to run the tool is via the main entry point:
-$ python main.py
+```bash
+python main.py
+````
 
 However, below is a basic example of how to use the class in your 
 own script:
@@ -103,7 +105,7 @@ df.to_csv('brussels_data.csv', index=False)
 This will result in a JPEG graph showing the temperature trend with 
 statistical annotations (R^2 and p-value) and a clean CSV file.
 
-This is an example output of a JPEG graph show the temperature trend
+This is an example output of a JPEG graph showing the temperature trend
 
 ![bigquery/processed_output/graphs/graph_Belgium.jpeg](processed_output/graphs/graph_Belgium.jpeg?raw=true)
 
