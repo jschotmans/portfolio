@@ -4,6 +4,12 @@ Welcome to my central portfolio repository. This space showcases my technical pr
 
 Each folder below contains its own detailed README.md with deep-dive technical explanations, setup instructions, and visualizations.
 
+## Certificates
+
+[PCAP™ – Certified Associate Python Programmer](https://verify.openedg.org/?id=q2CL.efEU.Abrw)
+
+[PCEP™ – Certified Entry-Level Python Programmer](https://verify.openedg.org/?id=OMpz.mJPu.Zmkt)
+
 
 
 ## Projects Overview
@@ -36,6 +42,7 @@ View detailed documentation & code:
 - [ ] Next project
 
 - [ ] Next project
+
 
 
 ## Connect with Me
