@@ -6,9 +6,9 @@ Each folder below contains its own detailed README.md with deep-dive technical e
 
 ## Certifications
 
-[PCAP™ – Certified Associate Python Programmer](https://verify.openedg.org/?id=q2CL.efEU.Abrw)
+Python Institute : [PCAP™ – Certified Associate Python Programmer](https://verify.openedg.org/?id=q2CL.efEU.Abrw)
 
-[PCEP™ – Certified Entry-Level Python Programmer](https://verify.openedg.org/?id=OMpz.mJPu.Zmkt)
+Python Institute : [PCEP™ – Certified Entry-Level Python Programmer](https://verify.openedg.org/?id=OMpz.mJPu.Zmkt)
 
 
 
