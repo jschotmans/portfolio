@@ -105,8 +105,7 @@ statistical annotations (R^2 and p-value) and a clean CSV file.
 
 This is an example output of a JPEG graph show the temperature trend
 
-<img alt="Temperature trend of month February for the weather station at Brussels airport (Belgium)" 
-src="bigquery/processed_output/graphs/graph_Belgium.jpeg" width= "500" align="left">
+![bigquery/processed_output/graphs/graph_Belgium.jpeg](bigquery/processed_output/graphs/graph_Belgium.jpeg?raw=true)
 
 ## 5. HOW IT WORKS
 - Fetching: The class constructs parameterized SQL queries to extract 
