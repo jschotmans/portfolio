@@ -63,7 +63,7 @@ Unlike open APIs, this tool requires Google Cloud Authentication.
 The primary way to run the tool is via the main entry point:
 ```bash
 python main.py
-````
+```
 
 However, below is a basic example of how to use the class in your 
 own script:
