@@ -21,7 +21,7 @@ In this project, I bridge the gap between cloud data warehousing and statistical
     - Dynamic location-based filtering.
 
 View detailed documentation & code:
-[portfolio](./bigquery/)
+[Bigquery - Global Warming Trend Analyzer](./bigquery/)
 
 ### 2. Next project
 
