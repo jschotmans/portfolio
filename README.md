@@ -1,0 +1,45 @@
+# My portfolio: Data engineering and Analytics
+
+Welcome to my central portfolio repository. This space showcases my technical projects, focusing on data processing, cloud analytics, and statistical modeling.
+
+Each folder below contains its own detailed README.md with deep-dive technical explanations, setup instructions, and visualizations.
+
+
+
+## Projects Overview
+
+### 1. Bigquery - Global Warming Trend Analyzer
+
+**Tech Stack:** Python, Google BigQuery, SQL
+
+In this project, I bridge the gap between cloud data warehousing and statistical analysis.
+
+- **The Goal:** Investigate whether specific locations show a statistically significant warming trend over time.
+- **Key Features:** 
+    - Automated SQL queries to BigQuery.
+    - Time-series analysis and significance testing (p-values).
+    - Dynamic location-based filtering.
+
+View detailed documentation & code:
+[portfolio](./bigquery/)
+
+### 2. Next project
+
+
+
+## Road Map
+
+[x] Launch BigQuery - Global Warming Trend Analyzer
+
+[ ] Next project
+
+[ ] Next project
+
+[ ] Next project
+
+
+## Connect with Me
+
+- **Linkedin:** Jeroen Schotmans
+ 
+
