@@ -103,6 +103,11 @@ df.to_csv('brussels_data.csv', index=False)
 This will result in a JPEG graph showing the temperature trend with 
 statistical annotations (R^2 and p-value) and a clean CSV file.
 
+This is an example output of a JPEG graph show the temperature trend
+
+<img alt="Temperature trend of month February for the weather station at Brussels airport (Belgium)" 
+src="bigquery/processed_output/graphs/graph_Belgium.jpeg" width= "500" align="left">
+
 ## 5. HOW IT WORKS
 - Fetching: The class constructs parameterized SQL queries to extract 
   specific weather station data from the BigQuery 'noaa_gsod' tables.
