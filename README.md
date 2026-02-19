@@ -31,7 +31,18 @@ View detailed documentation & code:
 
 ### 2. Next project
 
+**Tech Stack:** Python, ..
 
+In this project, ...
+
+- **The Goal:** 
+- **Key Features:** 
+    - ...
+    - ...
+    - ...
+
+View detailed documentation & code:
+[Next Project]()
 
 ## Road Map
 
