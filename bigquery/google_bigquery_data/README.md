@@ -120,4 +120,5 @@ Distributed under the MIT License.
 
 ## 7. CONTACT
 Created by Jeroen Schotmans
+
 GitHub: https://github.com/jschotmans/portfolio
