@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 import sys
 import os
 
-#os.environ["GOOGLE_CLOUD_PROJECT"] = "your_project_id" #Enter your project_id
 
 # --- Custom Imports ---
 from google_bigquery_data.logger_setup import setup_logging
