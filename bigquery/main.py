@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import sys
 import os
 
-os.environ["GOOGLE_CLOUD_PROJECT"] = "your_project_id" #Enter your project_id
+#os.environ["GOOGLE_CLOUD_PROJECT"] = "your_project_id" #Enter your project_id
 
 # --- Custom Imports ---
 from google_bigquery_data.logger_setup import setup_logging
@@ -41,6 +41,7 @@ except KeyError as e:
 
 
 
+
 #------MAIN execution--------
 
 if __name__ == '__main__':
@@ -56,7 +57,8 @@ if __name__ == '__main__':
                 }
 
 
-    client = TemperatureClient()
+    # Initialize the client (ensure Logging is set up previously)
+    client = TemperatureClient(project_id='your-project-id') #Enter your project_id here
 
     # Add this message log to PROVE the loop is starting
     logger.info(f"Starting loop for {len(locations)} locations...")
