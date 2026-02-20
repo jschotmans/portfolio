@@ -74,8 +74,8 @@ from google_bigquery_data.temperature_client import TemperatureClient
 client = TemperatureClient(project_id='your-project-id')
 
 # Example parameters
-station_id = '064510' # Brussels Airport
-country = 'Belgium'
+station_id = '855740' # Santiago International Airport
+country = 'Chile'
 
 # 1. Generate and save the trend graph
 # This visualizes the warmest day of February from 1980 to 2020
@@ -84,7 +84,7 @@ client.visualize_trend(
     start_year=1980, 
     end_year=2020, 
     station_id=station_id, 
-    airport='Brussels Intl', 
+    airport='Santiago International Airport', 
     country=country
 )
 
@@ -94,12 +94,12 @@ df = client.export_data_table(
     start_year=1980, 
     end_year=2020, 
     station_id=station_id, 
-    airport='Brussels Intl', 
+    airport='Santiago International Airport', 
     country=country
 )
 
 # Save to CSV
-df.to_csv('brussels_data.csv', index=False)
+df.to_csv('chile_data.csv', index=False)
 ```
 
 This will result in a JPEG graph showing the temperature trend with 
@@ -107,7 +107,7 @@ statistical annotations (R^2 and p-value) and a clean CSV file.
 
 This is an example output of a JPEG graph showing the temperature trend
 
-![bigquery/processed_output/graphs/graph_Belgium.jpeg](processed_output/graphs/graph_Belgium.jpeg?raw=true)
+![bigquery/processed_output/graphs/graph_Chile.jpeg](processed_output/graphs/graph_Chile.jpeg?raw=true)
 
 ## 5. HOW IT WORKS
 - Fetching: The class constructs parameterized SQL queries to extract 
