@@ -20,9 +20,10 @@ logger = logging.getLogger(__name__)
 
 class TemperatureClient():
   def __init__(self, 
-               project_id = 'introduction-course-to-sql', 
+               project_id, 
                project_name = 'bigquery-public-data'):
     self.project_id = project_id
+    self.project_name = project_name
     self.client = bigquery.Client(project=self.project_id)
     self.start_year = None
     self.end_year = None
@@ -71,7 +72,7 @@ class TemperatureClient():
         # Select ONLY the columns you need to keep the scan cost low
         part = f"""
         SELECT year, mo, da, temp
-        FROM `bigquery-public-data.noaa_gsod.gsod{year}`
+        FROM `{self.project_name}.noaa_gsod.gsod{year}`
         WHERE stn = '{self.station_id}' AND mo = '{self.month}' AND 
         temp < 999.9 # Vital safety check for missing data
         """
