@@ -51,8 +51,8 @@ if __name__ == '__main__':
                 '430030': ['Bombay Santacruz Airport', 'India', '430030'],
                 '947670': ['Sidney International Airport', 'Australia', '642100'],
                 '642100': ['Kinshasa Airport', 'Dem. Republic of Congo', '642100'],
-                '837550': ['Galeão International Airpor', 'Brazil', '837550'],
-                '855740': ['Arturo Merino Benitez International Airport', 'Chile', '855740']
+                '837550': ['Rio de Janeiro International Airport', 'Brazil', '837550'],
+                '855740': ['Santiago International Airport', 'Chile', '855740']
                 }
 
 
