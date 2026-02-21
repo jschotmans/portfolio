@@ -49,7 +49,7 @@ if __name__ == '__main__':
                 '476710': ['Tokyo Haneda Airport', 'Japan', '476710'],
                 '725030' : ['New York La Guardia Airport', 'United States', '725030'],
                 '430030': ['Bombay Santacruz Airport', 'India', '430030'],
-                '947670': ['Sidney International Airport', 'Australia', '642100'],
+                '947670': ['Sidney International Airport', 'Australia', '947670'],
                 '642100': ['Kinshasa Airport', 'Dem. Republic of Congo', '642100'],
                 '837550': ['Rio de Janeiro International Airport', 'Brazil', '837550'],
                 '855740': ['Santiago International Airport', 'Chile', '855740']
