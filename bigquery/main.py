@@ -4,11 +4,11 @@ import matplotlib.pyplot as plt
 import sys
 import os
 
-
 # --- Custom Imports ---
 from google_bigquery_data.logger_setup import setup_logging
 from google_bigquery_data.config_loader import load_config, get_project_root
 from google_bigquery_data.temperature_client import TemperatureClient
+
 
 # 1. Initialize Logging FIRST (so we can log any setup errors)
 logger = setup_logging()
