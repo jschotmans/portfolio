@@ -65,9 +65,10 @@ The primary way to run the tool is via the main entry point:
 python main.py
 ```
 
-However, below is a basic example of how to use the class in your 
+Below is a basic example of how to use the class in your 
 own script:
 ```python
+import matplotlib.pyplot as plt
 from google_bigquery_data.temperature_client import TemperatureClient
 
 # Initialize the client (ensure Logging is set up previously)
@@ -79,14 +80,17 @@ country = 'Chile'
 
 # 1. Generate and save the trend graph
 # This visualizes the warmest day of February from 1980 to 2020
-client.visualize_trend(
+graph = client.visualize_trend(
     month=2, 
     start_year=1980, 
     end_year=2020, 
     station_id=station_id, 
     airport='Santiago International Airport', 
     country=country
-)
+    )
+
+# Save graph
+plt.savefig(graph_path, format = 'jpeg', dpi= 300)
 
 # 2. Export the underlying data
 df = client.export_data_table(

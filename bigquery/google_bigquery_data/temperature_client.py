@@ -9,6 +9,7 @@ import logging
 import matplotlib.pyplot as plt
 from scipy import stats
 from google.cloud import bigquery
+from google.api_core import exceptions
 
 # Get the logger configuration from main.py
 logger = logging.getLogger(__name__)
@@ -24,7 +25,6 @@ class TemperatureClient():
                project_name = 'bigquery-public-data'):
     self.project_id = project_id
     self.project_name = project_name
-    self.client = bigquery.Client(project=self.project_id)
     self.start_year = None
     self.end_year = None
     self.station_id = None
@@ -50,6 +50,8 @@ class TemperatureClient():
     self.airport = airport
     self.country = country
 
+
+
     #step to ensure that month is parsed in right format for SQL
     try:
       if self.month <= 9:
@@ -61,10 +63,13 @@ class TemperatureClient():
       print(f'An error ocurred by converting the month argument to a string type: {e}.')
 
     # -----------------
-    # 2. Run the Query
+    # 2. The Query part
     # ------------------
 
     try:
+      #Create a local client inside the method instead of on class level (to prevent picling errors)
+      client = bigquery.Client(project=self.project_id)
+
     # 1. Build the list of sub-queries using Python
       query_parts = []
 
@@ -87,27 +92,56 @@ class TemperatureClient():
           year, mo AS month, da AS day, temp,
           ROUND((temp - 32) * 5/9, 1) AS temp_celsius
       FROM all_years
-      QUALIFY DENSE_RANK() OVER(PARTITION BY year ORDER BY temp DESC) = 1
+      QUALIFY ROW_NUMBER() OVER(PARTITION BY year ORDER BY temp DESC) = 1
       ORDER BY year
       """
 
-      # 4. Run the query and customize the pandas dataframe
-      main_df = self.client.query(final_query).to_dataframe()
-      main_df['date'] = pd.to_datetime(main_df[['year','month', 'day']])
+      
+      # 4a. Set a quota of data to be scanned
+      safe_config = bigquery.QueryJobConfig(maximum_bytes_billed=10**10)
+      query_job = client.query(final_query, job_config=safe_config)
+
+        # 4b. Run the query and convert it to pd.DataFrame
+      raw_df = query_job.to_dataframe()
+
+            # 5. create a pandas DataFrame that contains every year 
+      # Some years might have fallen out if the query result for that year is empty
+      # The code line below keeps all years within scope
+      all_years_df = pd.DataFrame({'year': [str(y) for y in range(self.start_year, self.end_year+1)]})
+
+
+      # 6. Merge the results onto this complete list
+      # 'how=left' ensures all years from self.start_year to self.end_year exist, even if raw_df is missing them
+      main_df = pd.merge(all_years_df, raw_df, on='year', how='left')
+
+      # 7 if a certain year is not present, there are no month/day. This must be handled carefully with the date creation
+      # Let's use errors='coerce' so the year becomes "NaT" (Not a Time) instead of crashing
+      main_df['date'] = pd.to_datetime(main_df[['year','month', 'day']], errors='coerce')
+
+      # 8. Selecting the necessary columns and set year column as integer
       main_df = main_df[['date', 'year', 'temp_celsius']]
       main_df['year'] = main_df['year'].astype(int)
 
-      # -----------------------------------------
-      # 3. call the private method __plot_data()
-      # -----------------------------------------
+
+    # -----------------------------------------
+    # 3. call the private method __plot_data()
+    # -----------------------------------------
 
       self.__data_plotter(main_df)
 
+
+    except exceptions.BadRequest as e:
+        print(f'An error occured: The query was blocked to prevent unexpected costs: {e}.')
+    
+    except exceptions.BadGateway as e:
+        print(f'An error occured: SQL Syntax or Bad Request Error: {e}).')
+
     except Exception as e:
-    # .error() signals something went wrong
+      # .error() signals something went wrong
     # exc_info=True adds the full technical error trace to the file automatically
       logger.error(f"Failed to visualize {self.country}: {e}", exc_info=True)
 
+      
 
 
 
@@ -150,8 +184,9 @@ class TemperatureClient():
     self.airport = airport
     self.country = country
 
-    #step to ensure that month is parsed in right format for SQL
+
     try:
+    #step to ensure that month is parsed in right format for SQL
       if self.month <= 9:
         self.month = '0' + str(self.month)
       else:
@@ -161,10 +196,13 @@ class TemperatureClient():
       print(f'An error ocurred by converting the month argument to a string type: {e}.')
     
     # -----------------
-    # 2. Run the Query
+    # 2. The Query part
     # ------------------
 
     try:
+      #Create a local client inside the method instead of on class level (to prevent picling errors)
+      client = bigquery.Client(project=self.project_id)
+
     # 1. Build the list of sub-queries using Python
       query_parts = []
 
@@ -172,7 +210,7 @@ class TemperatureClient():
         # Select ONLY the columns you need to keep the scan cost low
         part = f"""
         SELECT year, mo, da, temp
-        FROM `bigquery-public-data.noaa_gsod.gsod{year}`
+        FROM `{self.project_name}.noaa_gsod.gsod{year}`
         WHERE stn = '{self.station_id}' AND mo = '{self.month}' AND 
         temp < 999.9 # Vital safety check for missing data
         """
@@ -187,13 +225,33 @@ class TemperatureClient():
           year, mo AS month, da AS day, temp,
           ROUND((temp - 32) * 5/9, 1) AS temp_celsius
       FROM all_years
-      QUALIFY DENSE_RANK() OVER(PARTITION BY year ORDER BY temp DESC) = 1
+      QUALIFY ROW_NUMBER() OVER(PARTITION BY year ORDER BY temp DESC) = 1
       ORDER BY year
       """
 
-      # 4. Run the query and customize the pandas dataframe
-      main_df = self.client.query(final_query).to_dataframe()
-      main_df['date'] = pd.to_datetime(main_df[['year','month', 'day']])
+      
+      # 4a. Set a quota of data to be scanned
+      safe_config = bigquery.QueryJobConfig(maximum_bytes_billed=10**10)
+      query_job = client.query(final_query, job_config=safe_config)
+
+        # 4b. Run the query and convert it to pd.DataFrame
+      raw_df = query_job.to_dataframe()
+
+            # 5. create a pandas DataFrame that contains every year 
+      # Some years might have fallen out if the query result for that year is empty
+      # The code line below keeps all years within scope
+      all_years_df = pd.DataFrame({'year': [str(y) for y in range(self.start_year, self.end_year+1)]})
+
+
+      # 6. Merge the results onto this complete list
+      # 'how=left' ensures all years from self.start_year to self.end_year exist, even if raw_df is missing them
+      main_df = pd.merge(all_years_df, raw_df, on='year', how='left')
+
+      # 7 if a certain year is not present, there are no month/day. This must be handled carefully with the date creation
+      # Let's use errors='coerce' so the year becomes "NaT" (Not a Time) instead of crashing
+      main_df['date'] = pd.to_datetime(main_df[['year','month', 'day']], errors='coerce')
+
+      # 8. Selecting the necessary columns and set year column as integer
       main_df = main_df[['date', 'year', 'temp_celsius']]
       main_df['year'] = main_df['year'].astype(int)
 
@@ -202,11 +260,20 @@ class TemperatureClient():
       # --------------------------
 
       return main_df
+
+
+    except exceptions.BadRequest as e:
+        print(f'An error occured: The query was blocked to prevent unexpected costs: {e}.')
     
+    except exceptions.BadGateway as e:
+        print(f'An error occured: SQL Syntax or Bad Request Error: {e}).')
+
     except Exception as e:
     # .error() signals something went wrong
     # exc_info=True adds the full technical error trace to the file automatically
       logger.error(f"Failed to export data table {self.country}: {e}", exc_info=True)
+      print(f'An unexpected error occured: {e}.')
+        
 
 
   def __data_plotter(self, 
@@ -233,9 +300,13 @@ class TemperatureClient():
 
       logger.info(f"Processing graph for {self.country}...\n")
 
+     # 0. drop NaN values of temp_celsius column before processing calculating statistics
+      cleaned_main_df = main_df.dropna(subset=['temp_celsius'])
+
       # 1. Calculate the Linear Regression math
-      # This returns slope, intercept, and the r_value (correlation coefficient)
-      slope, intercept, r_value, p_value, std_err = stats.linregress(main_df['year'], main_df['temp_celsius'])
+      # This returns slope, intercept, r_value (correlation coefficient), p-value (statistcally significance) and standard error of slope
+      # Here, the slope, intercept and std_err are not used, so there are displayed by underscore sign (_)
+      _, _, r_value, p_value, _  = stats.linregress(cleaned_main_df['year'], cleaned_main_df['temp_celsius'])
 
       # Calculate R-squared (which is simply r_value squared)
       r_squared = r_value**2
@@ -243,7 +314,7 @@ class TemperatureClient():
       # 2. Set the visual style
       sns.set_theme(style="whitegrid")
 
-      # 3. Create the plot
+      # 3. Create the plot: seaborn can handle NaN values (temp_celcius in main_df)
       plt.figure(figsize=(12, 6))
       sns.regplot(data=main_df, x='year', y='temp_celsius',
                   scatter_kws={'s': 50, 'alpha': 0.6},
@@ -256,7 +327,7 @@ class TemperatureClient():
       plt.ylabel('Temperature (°Celsius)', fontsize=12)
 
 
-      # 5. Add the R² text box (Top Left corner is usually best)
+      # 5. Add the R² text box 
       # Use LaTeX formatting (the $ symbols) to make the '2' a superscript
       # Use the p-value to prove the trend is real (statisically significant)
       # If p_value < 0.05, you can officially say there is a statistically significant warming trend.
