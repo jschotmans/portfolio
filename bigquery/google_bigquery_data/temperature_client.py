@@ -306,7 +306,8 @@ class TemperatureClient():
       # 1. Calculate the Linear Regression math
       # This returns slope, intercept, r_value (correlation coefficient), p-value (statistcally significance) and standard error of slope
       # Here, the slope, intercept and std_err are not used, so there are displayed by underscore sign (_)
-      _, _, r_value, p_value, _  = stats.linregress(cleaned_main_df['year'], cleaned_main_df['temp_celsius'])
+      slope, _, r_value, p_value, _  = stats.linregress(cleaned_main_df['year'], cleaned_main_df['temp_celsius'])
+      slope_decade = slope * 10
 
       # Calculate R-squared (which is simply r_value squared)
       r_squared = r_value**2
@@ -321,7 +322,7 @@ class TemperatureClient():
                   line_kws={'color': 'red'})
 
       # 4. Add labels and title (main_df['date'].dt.strftime('%B').iloc[0] --> name of the month)
-      plt.title(f'Trend of Warmest {main_df['date'].dt.strftime('%B').iloc[0]} Day ({self.start_year}-{self.end_year})\nWeather Station at {self.airport} ({self.country})', 
+      plt.title(f'Trend of Warmest {main_df['date'].dt.strftime('%B').iloc[-1]} Day ({self.start_year}-{self.end_year})\nWeather Station at {self.airport} ({self.country})', 
                 fontsize=15, fontdict={'weight': 'bold'})
       plt.xlabel('Year', fontsize=12)
       plt.ylabel('Temperature (°Celsius)', fontsize=12)
@@ -331,10 +332,10 @@ class TemperatureClient():
       # Use LaTeX formatting (the $ symbols) to make the '2' a superscript
       # Use the p-value to prove the trend is real (statisically significant)
       # If p_value < 0.05, you can officially say there is a statistically significant warming trend.
-      stats_text = stats_text = f"$R^2 = {r_squared:.3f}$\n$p = {p_value:.4f}$"
-      plt.text(0.01, 0.9, stats_text,
+      stats_text = stats_text = f"$R^2 = {r_squared:.3f}$\n$p = {p_value:.4f}$\nTemp trend: {slope_decade:+.3f} °C / 10 year"
+      plt.text(0.01, 0.87, stats_text,
               transform=plt.gca().transAxes,
-              fontsize=12, fontweight='bold',
+              fontsize=12, fontweight = 'regular',
               bbox=dict(facecolor='white', alpha=0.8, edgecolor='gray'))
 
 
