@@ -2,7 +2,7 @@
 
 Welcome to my central portfolio repository. This space showcases my technical projects, focusing on data processing, cloud analytics, and statistical modeling.
 
-Each projectlink below redirects to its own detailed README.md with deep-dive technical explanations, setup instructions, and visualizations.
+Each project link below redirects to its own detailed README.md with deep-dive technical explanations, setup instructions, and visualizations.
 
 
 
