@@ -1,7 +1,7 @@
 #!/usr/bin/env
 
 # --- Custom Imports ---
-from bigquery.processor import processor
+from bigquery.google_bigquery_data.processor import processor
 from bigquery.input_data import locations
 
 
