@@ -22,22 +22,7 @@ Please note that this tool requires a Google Cloud Platform account with
 access to BigQuery.
 
 
-## 2. REQUIREMENTS
-To run this script, you need Python 3.8+ installed along with 
-the following libraries:
-
-- google-cloud-bigquery  (for database interaction)
-- pandas                 (for data manipulation)
-- matplotlib, seaborn    (for generating the plots)
-- scipy                  (for statistical linear regression)
-- pyyaml                 (for configuration management)
-- db-dtypes              (required for BigQuery pandas support)
-
-You can install these using pip:
-pip install google-cloud-bigquery pandas matplotlib seaborn scipy pyyaml db-dtypes
-
-
-## 3. SETUP & CREDENTIALS
+## 2. SETUP & CREDENTIALS
 Unlike open APIs, this tool requires Google Cloud Authentication.
 
 1. Google Cloud Project:
@@ -59,7 +44,7 @@ Unlike open APIs, this tool requires Google Cloud Authentication.
      project_id: "your-project-id"
 
 
-## 4. USAGE EXAMPLE
+## 3. USAGE EXAMPLE
 The primary way to run the tool is via the main entry point:
 ```bash
 python main.py
@@ -113,7 +98,7 @@ This is an example output of a JPEG graph showing the temperature trend
 
 ![bigquery/example_output/graph_Chile.jpeg](example_output/graph_Chile.jpeg?raw=true)
 
-## 5. HOW IT WORKS
+## 4. HOW IT WORKS
 - Fetching: The class constructs parameterized SQL queries to extract 
   specific weather station data from the BigQuery 'noaa_gsod' tables.
 - Processing: It filters for specific months, converts units to Celsius, 
@@ -124,11 +109,11 @@ This is an example output of a JPEG graph showing the temperature trend
   scatter plot of annual temperature data.
 
 
-## 6. LICENSE
+## 5. LICENSE
 Distributed under the MIT License.
 
 
-## 7. CONTACT
+## 6. CONTACT
 Created by Jeroen Schotmans
 
 GitHub: https://github.com/jschotmans/portfolio
