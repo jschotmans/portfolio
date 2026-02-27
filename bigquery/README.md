@@ -71,7 +71,7 @@ own script:
 import matplotlib.pyplot as plt
 from google_bigquery_data.temperature_client import TemperatureClient
 
-# Initialize the client (ensure Logging is set up previously)
+# Initialize the client (ensure Logging and Paths are set up previously)
 client = TemperatureClient(project_id='your-project-id')
 
 # Example parameters
