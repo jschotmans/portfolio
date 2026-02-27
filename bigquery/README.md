@@ -100,7 +100,7 @@ df = client.export_data_table(
     station_id=station_id, 
     airport='Santiago International Airport', 
     country=country
-)
+    )
 
 # Save to CSV
 df.to_csv('chile_data.csv', index=False)
