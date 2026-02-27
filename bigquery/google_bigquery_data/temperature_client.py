@@ -83,7 +83,7 @@ class TemperatureClient():
         """
         query_parts.append(part)
 
-      # 2. Join them all with UNION ALL
+      # 2. Join them all with UNION ALL (= concatenate columns vertically)
       combined_query = " WITH all_years AS (" + " UNION ALL ".join(query_parts) + ")"
 
       # 3. Add the ranking logic on top of the combined data
