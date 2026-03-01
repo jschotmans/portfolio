@@ -31,20 +31,21 @@ In this project, I bridge the gap between cloud data warehousing and statistical
 View detailed documentation & code:
 [Bigquery - Global Warming Trend Analyzer](./bigquery/)
 
-### 2. Next project
+### 2. MeteoViz: 7-Day ICON Model Weather Visualizer
 
-**Tech Stack:** Python, ..
+**Tech Stack:** Python, Requests, Matplotlib, Pandas, Fpdf
 
-In this project, ...
+In this project, I created an automated tool to fetch, process, and visualize daily and hourly weather data from the Open-Meteo ICON model.
 
-- **The Goal:** 
+- **The Goal:** To automate the transformation of raw meteorological data into high-resolution weather reports. By leveraging the ICON global model via the Open-Meteo API, this tool provides users with actionable insights through a combination of daily tabular summaries and hourly time-series visualizations, all compiled into shareable PDFs.
 - **Key Features:** 
-    - ...
-    - ...
-    - ...
+    - Automated retrieval of real-time daily and hourly forecasts using the ICON meteorological model.
+    - Transformation of time-series data into intuitive 7-day tables and hourly trend graphs.
+    - Generation of a structured PDF report featuring three distinct views: Tabular, Graphical, and a Combined overview.
 
 View detailed documentation & code:
-[Next Project]()
+[Open_meteo - MeteoViz: 7-Day ICON Model Weather Visualizer](./open_meteo/)
+
 
 ### 3. Next project
 
