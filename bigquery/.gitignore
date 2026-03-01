@@ -16,5 +16,5 @@ Thumbs.db
 
 # Configuration/Secrets (If you ever use a .env file for API keys)
 .DS_Store
-.vscode
+.vscode/
 .env
