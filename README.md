@@ -83,7 +83,7 @@ View detailed documentation & code:
 
 - [x] Launch BigQuery - Global Warming Trend Analyzer
 
-- [ ] Next project
+- [x] Launch MeteoViz: 7-Day ICON Model Weather Visualizer
 
 - [ ] Next project
 
