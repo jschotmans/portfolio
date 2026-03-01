@@ -39,7 +39,7 @@ In this project, I created an automated tool to fetch, process, and visualize da
 
 - **The Goal:** To automate the transformation of raw meteorological data into high-resolution weather reports. By leveraging the ICON global model via the Open-Meteo API, this tool provides users with actionable insights through a combination of daily tabular summaries and hourly time-series visualizations, all compiled into shareable PDFs.
 - **Key Features:** 
-    - Automated retrieval of real-time daily and hourly forecasts using the ICON meteorological model.
+    - Automated retrieval of real-time daily and hourly forecasts using a meteorological model.
     - Transformation of time-series data into intuitive 7-day tables and hourly trend graphs.
     - Generation of a structured PDF report featuring three distinct views: Tabular, Graphical, and a Combined overview.
 
