@@ -119,86 +119,90 @@ class WeatherDataClient():
     #----------------------------------
     # processing daily data in pandas
     #----------------------------------
-    logger.info(f"Processing weekly forecast report for {self.city_name}...")
+    try:
+        logger.info(f"Processing weekly forecast report for {self.city_name}...")
 
 
-    dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
+        dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
 
-    #convert the day parameter (which is of type string) to a date object
-    dataframe_forecast_daily['time']= pd.to_datetime(dataframe_forecast_daily['time'])
+        #convert the day parameter (which is of type string) to a date object
+        dataframe_forecast_daily['time']= pd.to_datetime(dataframe_forecast_daily['time'])
 
-    #then convert the values to datetime object
-    dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%a\n%d-%m-%Y')
+        #then convert the values to datetime object
+        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%a\n%d-%m-%Y')
 
-    #Convert variables to integer values
-    dataframe_forecast_daily['precipitation_hours'] = dataframe_forecast_daily['precipitation_hours'].astype(int)
-    dataframe_forecast_daily['wind_speed_10m_max'] = dataframe_forecast_daily['wind_speed_10m_max'].astype(int)
+        #Convert variables to integer values
+        dataframe_forecast_daily['precipitation_hours'] = dataframe_forecast_daily['precipitation_hours'].astype(int)
+        dataframe_forecast_daily['wind_speed_10m_max'] = dataframe_forecast_daily['wind_speed_10m_max'].astype(int)
 
-    #Convert sunrise to datetime object --> display only the time (HH:MM)
-    dataframe_forecast_daily['sunrise']= pd.to_datetime(dataframe_forecast_daily['sunrise'])
-    dataframe_forecast_daily['sunrise'] = dataframe_forecast_daily['sunrise'].dt.strftime('%H:%M')
+        #Convert sunrise to datetime object --> display only the time (HH:MM)
+        dataframe_forecast_daily['sunrise']= pd.to_datetime(dataframe_forecast_daily['sunrise'])
+        dataframe_forecast_daily['sunrise'] = dataframe_forecast_daily['sunrise'].dt.strftime('%H:%M')
 
-    #Convert sunset to datetime object --> display only the time (HH:MM)
-    dataframe_forecast_daily['sunset']= pd.to_datetime(dataframe_forecast_daily['sunset'])
-    dataframe_forecast_daily['sunset'] = dataframe_forecast_daily['sunset'].dt.strftime('%H:%M')
+        #Convert sunset to datetime object --> display only the time (HH:MM)
+        dataframe_forecast_daily['sunset']= pd.to_datetime(dataframe_forecast_daily['sunset'])
+        dataframe_forecast_daily['sunset'] = dataframe_forecast_daily['sunset'].dt.strftime('%H:%M')
 
-    #Convert sunshine duration in seconds to a readable format (HH:MM) using pd.to_timedelta module
-    dataframe_forecast_daily['sunshine_duration']= pd.to_timedelta(dataframe_forecast_daily['sunshine_duration'], unit='s')
-    dataframe_forecast_daily['sunshine_duration']=(
-        (dataframe_forecast_daily['sunshine_duration'].dt.components.hours).astype(str).str.zfill(2) +
-        "h : " + (dataframe_forecast_daily['sunshine_duration'].dt.components.minutes.astype(str).str.zfill(2)+ "min")
-    )
+        #Convert sunshine duration in seconds to a readable format (HH:MM) using pd.to_timedelta module
+        dataframe_forecast_daily['sunshine_duration']= pd.to_timedelta(dataframe_forecast_daily['sunshine_duration'], unit='s')
+        dataframe_forecast_daily['sunshine_duration']=(
+            (dataframe_forecast_daily['sunshine_duration'].dt.components.hours).astype(str).str.zfill(2) +
+            "h : " + (dataframe_forecast_daily['sunshine_duration'].dt.components.minutes.astype(str).str.zfill(2)+ "min")
+        )
 
-        #Convert daylight duration in seconds to a readable format (HH:MM) using pd.to_timedelta module
-    dataframe_forecast_daily['daylight_duration']= pd.to_timedelta(dataframe_forecast_daily['daylight_duration'], unit='s')
-    dataframe_forecast_daily['daylight_duration']= ((dataframe_forecast_daily['daylight_duration'].dt.components.hours).astype(str).str.zfill(2)
-        + "h : " + (dataframe_forecast_daily['daylight_duration'].dt.components.minutes.astype(str).str.zfill(2)+ "min")
-    )
-
-
-    dataframe_forecast_daily['wind_direction_10m_dominant'] = dataframe_forecast_daily['wind_direction_10m_dominant'].apply(weather_utils.get_wind_direction_text)
-
-    #mapping WHO weather codes from pd.DataFrame to weather_codes dictionary and return the value of the dictionary
-    dataframe_forecast_daily['weather_code'] = dataframe_forecast_daily['weather_code'].astype(int)
-    dataframe_forecast_daily['weather_code'] = dataframe_forecast_daily['weather_code'].map(weather_utils.weather_codes)
+            #Convert daylight duration in seconds to a readable format (HH:MM) using pd.to_timedelta module
+        dataframe_forecast_daily['daylight_duration']= pd.to_timedelta(dataframe_forecast_daily['daylight_duration'], unit='s')
+        dataframe_forecast_daily['daylight_duration']= ((dataframe_forecast_daily['daylight_duration'].dt.components.hours).astype(str).str.zfill(2)
+            + "h : " + (dataframe_forecast_daily['daylight_duration'].dt.components.minutes.astype(str).str.zfill(2)+ "min")
+        )
 
 
-    #rename the pandas columns names for reability purposes
-    dataframe_forecast_daily = dataframe_forecast_daily.rename(columns= {'time': 'Day',
-                                                                            'temperature_2m_max': 'Max temperature (°C)',
-                                                                            'temperature_2m_min': 'Min temperature (°C)',
-                                                                            'apparent_temperature_max': 'Max apparent temperature (°C)',
-                                                                            'apparent_temperature_min': 'Min apparent temperature (°C)',
-                                                                            'precipitation_sum': 'Total precipitation/day (mm)',
-                                                                            'precipitation_hours': 'Total hours of precipitation (h)',
-                                                                            'weather_code': 'Weather code (WMO)',
-                                                                            'sunrise': 'Sunrise',
-                                                                            'sunset': 'Sunset',
-                                                                            'sunshine_duration': 'Sunshine duration',
-                                                                            'daylight_duration': 'Daylight duration',
-                                                                            'wind_speed_10m_max': 'Max wind speed (km/h)',
-                                                                            'wind_direction_10m_dominant': 'Wind direction'})
+        dataframe_forecast_daily['wind_direction_10m_dominant'] = dataframe_forecast_daily['wind_direction_10m_dominant'].apply(weather_utils.get_wind_direction_text)
+
+        #mapping WHO weather codes from pd.DataFrame to weather_codes dictionary and return the value of the dictionary
+        dataframe_forecast_daily['weather_code'] = dataframe_forecast_daily['weather_code'].astype(int)
+        dataframe_forecast_daily['weather_code'] = dataframe_forecast_daily['weather_code'].map(weather_utils.weather_codes)
 
 
-    dataframe_forecast_daily.set_index('Day', inplace=True) #set Day parameter as index
-    self.final_daily_table = dataframe_forecast_daily.T #transpose the dataframe (columns become rows and vice versa)
+        #rename the pandas columns names for reability purposes
+        dataframe_forecast_daily = dataframe_forecast_daily.rename(columns= {'time': 'Day',
+                                                                                'temperature_2m_max': 'Max temperature (°C)',
+                                                                                'temperature_2m_min': 'Min temperature (°C)',
+                                                                                'apparent_temperature_max': 'Max apparent temperature (°C)',
+                                                                                'apparent_temperature_min': 'Min apparent temperature (°C)',
+                                                                                'precipitation_sum': 'Total precipitation/day (mm)',
+                                                                                'precipitation_hours': 'Total hours of precipitation (h)',
+                                                                                'weather_code': 'Weather code (WMO)',
+                                                                                'sunrise': 'Sunrise',
+                                                                                'sunset': 'Sunset',
+                                                                                'sunshine_duration': 'Sunshine duration',
+                                                                                'daylight_duration': 'Daylight duration',
+                                                                                'wind_speed_10m_max': 'Max wind speed (km/h)',
+                                                                                'wind_direction_10m_dominant': 'Wind direction'})
 
 
-    self.daily_params_to_print = [
-        'Max temperature (°C)',
-        'Min temperature (°C)',
-        'Total precipitation/day (mm)',
-        'Total hours of precipitation (h)',
-        'Weather code (WMO)',
-        'Max wind speed (km/h)',
-        'Wind direction',
-        'Sunrise',
-        'Sunset',
-        'Sunshine duration',
-        'Daylight duration'
-        ] #select column names to be printed
+        dataframe_forecast_daily.set_index('Day', inplace=True) #set Day parameter as index
+        self.final_daily_table = dataframe_forecast_daily.T #transpose the dataframe (columns become rows and vice versa)
+
+
+        self.daily_params_to_print = [
+            'Max temperature (°C)',
+            'Min temperature (°C)',
+            'Total precipitation/day (mm)',
+            'Total hours of precipitation (h)',
+            'Weather code (WMO)',
+            'Max wind speed (km/h)',
+            'Wind direction',
+            'Sunrise',
+            'Sunset',
+            'Sunshine duration',
+            'Daylight duration'
+            ] #select column names to be printed
+        
+        return self.__create_weekly_forecast_report_pdf(self.final_daily_table.loc[self.daily_params_to_print])
     
-    return self.__create_weekly_forecast_report_pdf(self.final_daily_table.loc[self.daily_params_to_print])
+    except Exception as e:
+        logger.info(f"An error occured while executing function 'generate_weekly_forecast_report_pdf' for  {self.city_name}: {e}.")
 
 
   def __create_weekly_forecast_report_pdf(self, 
@@ -206,7 +210,287 @@ class WeatherDataClient():
         #----------------------------------
         # create table and graphs output
         #----------------------------------
+        try:
 
+            pdf = FPDF(orientation='L')
+            pdf.add_page()
+            pdf.set_font("helvetica", size=10)
+
+
+            # 1. ----The Title of the table----
+
+            pdf.set_font("helvetica", style="B", size=16)
+            # 0 betekent de volledige breedte van de pagina
+            title = f"7 Day Weather Forecast for {self.city_name} ({self.latitude}°N, {self.longitude}°E)"
+
+            # 0, 7: 0 means full width of page, 7 sets the distance to the table
+            pdf.cell(0, 7, title, align="LEFT",
+                        new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+            # Add some white space after the title
+            pdf.set_y(pdf.get_y() + 3)
+
+            # Reset font naar to regular font (="")
+            pdf.set_font("helvetica", style="", size=10)
+
+
+            # 2. ----The Table itself----
+
+            # Define styles
+            header_style = FontFace(
+                fill_color=(0, 100, 0),    # Darkgreen
+                color=(255, 255, 255),     # White
+                emphasis="BOLD"            
+            )
+
+            first_col_style = FontFace(
+                fill_color=(240, 240, 240), # Lightgray
+                emphasis="BOLD"             
+            )
+
+
+            # Create a table structure of the pd.DataFrame
+            with pdf.table(headings_style = header_style, col_widths=(45, 40, 40, 40, 40, 40, 40, 40, 40), text_align="CENTER") as table:
+                # Add headers (=days of week and dates)
+                header = table.row()
+                header.cell("Parameter") # set word 'parameter' in header_style
+
+
+                for col in df_daily.columns: 
+                    header.cell(col) # gets dates in header_style
+
+                # Add rows (parameters)
+                for i in range(len(df_daily)):
+                    row = table.row()
+
+                    row.cell(df_daily.index[i], style=first_col_style, align="LEFT") # name of parameter
+
+                    for val in df_daily.iloc[i]:
+                        row.cell(str(val)) # value for parameters (standard white color)
+
+
+
+            # --- 3. Add the source at bottom of the table ---
+
+            # add some white space after the table
+            pdf.set_y(pdf.get_y() + 3)
+
+            # set font smaller and in italic font
+            pdf.set_font("helvetica", style="I", size=8)
+
+            source_text = "source: https://open-meteo.com/en/docs/dwd-api ----- weather model: DWD/icon_seamless"
+
+            pdf.multi_cell(0, 5, source_text, align="LEFT",
+                            new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+
+            return pdf
+        
+        except Exception as e:
+            logger.info(f"An error occured while executing function '__create_weekly_forecast_report_pdf' for  {self.city_name}: {e}.")
+
+
+  def generate_hourly_forecast_report_pdf(self, 
+                                          ndays=7):
+    #-----------------------------------
+    # processing hourly data in pandas
+    #-----------------------------------
+
+    try:
+
+        logger.info(f"Processing hourly forecast report ({ndays} days) for {self.city_name}...")
+
+
+        dataframe_forecast_hourly = pd.DataFrame(self.weather_data['hourly'])
+
+        #Filter each 24h hours per day (ndays) from hourly dataframe
+        df_forecast_ndays = dataframe_forecast_hourly.head(ndays*24).copy()
+
+
+        # Generate n graphs (1 per day)
+        graphs_ndays = []
+        dates = [col.replace('\n', ' ') for col in self.final_daily_table.columns] # use dates from the self.final_daily_table
+
+        for i in range(ndays):
+            # Select 24h per day (ndays = total number of days)
+            day_data = df_forecast_ndays.iloc[i*24 : (i+1)*24]
+            hours = list(range(24))
+
+            fig, ax1 = plt.subplots(figsize=(11.0, 4.5))
+
+            # Axis 1: Temperature and Apparent temperature
+            ax1.plot(hours, day_data['temperature_2m'], marker = 'o', color='red', label='Temperature', linewidth=2, markersize=4)
+            ax1.plot(hours, day_data['apparent_temperature'], marker = 'o', color='orange', label='Apparent Temperature', linestyle='--', markersize=4)
+            ax1.set_ylabel('Temperature (°C)', color='black', fontweight='regular')
+            ax1.set_xlabel('Hour of the day')
+            ax1.set_xticks(hours)
+            ax1.set_ylim(day_data['apparent_temperature'].min() - 2, day_data['temperature_2m'].max() + 3)
+
+            # Axis 2: Cloud cover
+            ax2 = ax1.twinx()
+            ax2.fill_between(hours, day_data['cloud_cover'], color='gray', alpha=0.1)
+            ax2.set_ylabel('Cloud cover (%)', color='black', fontweight='regular')
+            ax2.set_ylim(0, 105)
+
+            # Axis 3: Precipitation
+            ax3 = ax1.twinx()
+
+            # keep the offset so the precipitation bars will not cross the temperature axis text
+            ax3.spines['right'].set_position(('outward', 50))
+
+            # display precipitation as bars
+            ax3.bar(hours, day_data['precipitation'], color='dodgerblue', alpha=0.7)
+            ax3.set_ylabel('Total Precipitation (mm)', color='black', fontweight='regular')
+
+            # dynamic scale for precipitation: minimum 0 to 2mm (in case of no precipitation), higher if precipitation increases
+            max_precipitation = day_data['precipitation'].max()
+            ax3.set_ylim(0, max(max_precipitation + 1, 2))
+
+            # set title
+            ax1.set_title(f"Hourly Weather Forecast for {self.city_name} - {dates[i]}",
+                    fontsize=16,
+                    fontweight='bold',
+                    pad=16,
+                    color='black',
+                    loc='center')
+
+            # set legend
+            fig.legend(['Temperature', 'Apparent temperature', 'Cloud cover', 'Total Precipitation'],
+                    loc='upper center',
+                    bbox_to_anchor=(0.5, 0.1),
+                    ncol=6,
+                    fontsize=10)
+
+            # add gridlines on both axes
+            ax1.grid(visible=True, which='major', axis='both', linestyle='-', alpha=0.2)
+
+            # create space at the header for title
+            plt.tight_layout(rect=[0, 0.1, 1, 0.95])
+
+            # Buffer storage
+            img_buf = io.BytesIO()
+            plt.savefig(img_buf, format='png', bbox_inches='tight', dpi=450)
+            plt.close(fig) # Close the graph to save memory
+            img_buf.seek(0)
+            graphs_ndays.append(img_buf)
+        
+
+        #Create hourly weather forecast graphs
+
+        pdf = FPDF(orientation='L')
+        pdf.add_page()
+        pdf.set_font("helvetica", size=10)
+
+        for img in graphs_ndays:
+            pdf.image(img, x=10, w=280)
+            pdf.ln(1)
+        
+        return pdf
+    
+    except Exception as e:
+        logger.info(f"An error occured while executing function 'generate_hourly_forecast_report_pdf' for  {self.city_name}: {e}.")
+       
+
+
+  def generate_full_forecast_report_pdf(self, 
+                                       ndays=7):
+    #-------------------------------------------
+    # processing weeky and hourly data in pandas
+    #-------------------------------------------
+    try:
+        logger.info(f"Processing full weather report (weekly and hourly) for {self.city_name}...")
+        logger.info("".center(80, '-'))
+
+
+        dataframe_forecast_hourly = pd.DataFrame(self.weather_data['hourly'])
+
+        #Filter each 24h hours per day (ndays) from hourly dataframe
+        df_forecast_ndays = dataframe_forecast_hourly.head(ndays*24).copy()
+
+
+        # Generate n graphs (1 per day)
+        graphs_ndays = []
+        dates = [col.replace('\n', ' ') for col in self.final_daily_table.columns] # use dates from the self.final_daily_table
+
+        for i in range(ndays):
+            # Select 24h per day (ndays = total number of days)
+            day_data = df_forecast_ndays.iloc[i*24 : (i+1)*24]
+            hours = list(range(24))
+
+            fig, ax1 = plt.subplots(figsize=(11.0, 4.5))
+
+            # Axis 1: Temperature and Apparent temperature
+            ax1.plot(hours, day_data['temperature_2m'], marker = 'o', color='red', label='Temperature', linewidth=2, markersize=4)
+            ax1.plot(hours, day_data['apparent_temperature'], marker = 'o', color='orange', label='Apparent Temperature', linestyle='--', markersize=4)
+            ax1.set_ylabel('Temperature (°C)', color='black', fontweight='regular')
+            ax1.set_xlabel('Hour of the day')
+            ax1.set_xticks(hours)
+            ax1.set_ylim(day_data['apparent_temperature'].min() - 2, day_data['temperature_2m'].max() + 3)
+
+            # Axis 2: Cloud cover
+            ax2 = ax1.twinx()
+            ax2.fill_between(hours, day_data['cloud_cover'], color='gray', alpha=0.1)
+            ax2.set_ylabel('Cloud cover (%)', color='black', fontweight='regular')
+            ax2.set_ylim(0, 105)
+
+            # Axis 3: Precipitation
+            ax3 = ax1.twinx()
+
+            # keep the offset so the precipitation bars will not cross the temperature axis text
+            ax3.spines['right'].set_position(('outward', 50))
+
+            # display precipitation as bars
+            ax3.bar(hours, day_data['precipitation'], color='dodgerblue', alpha=0.7)
+            ax3.set_ylabel('Total Precipitation (mm)', color='black', fontweight='regular')
+
+            # dynamic scale for precipitation: minimum 0 to 2mm (in case of no precipitation), higher if precipitation increases
+            max_precipitation = day_data['precipitation'].max()
+            ax3.set_ylim(0, max(max_precipitation + 1, 2))
+
+            # set title
+            ax1.set_title(f"Hourly Weather Forecast for {self.city_name} - {dates[i]}",
+                    fontsize=16,
+                    fontweight='bold',
+                    pad=16,
+                    color='black',
+                    loc='center')
+
+            # set legend
+            fig.legend(['Temperature', 'Apparent temperature', 'Cloud cover', 'Total Precipitation'],
+                    loc='upper center',
+                    bbox_to_anchor=(0.5, 0.1),
+                    ncol=6,
+                    fontsize=10)
+
+            # add gridlines on both axes
+            ax1.grid(visible=True, which='major', axis='both', linestyle='-', alpha=0.2)
+
+            # create space at the header for title
+            plt.tight_layout(rect=[0, 0.1, 1, 0.95])
+
+            # Buffer storage
+            img_buf = io.BytesIO()
+            plt.savefig(img_buf, format='png', bbox_inches='tight', dpi=450)
+            plt.close(fig) # Close the graph to save memory
+            img_buf.seek(0)
+            graphs_ndays.append(img_buf)
+
+
+
+        #Call private method self.__create_table_and_graph_report_pdf() with dataframe and graphs
+        return self.__create_full_forecast_report_pdf(self.final_daily_table.loc[self.daily_params_to_print], graphs_ndays)
+
+    except Exception as e:
+        logger.info(f"An error occured while executing function 'generate_full_forecast_report_pdf' for  {self.city_name}: {e}.")
+
+  def __create_full_forecast_report_pdf(self, 
+                                          df_daily: pd.DataFrame, 
+                                          graphs: list):
+    #----------------------------------
+    # create table and graphs output
+    #----------------------------------
+
+    try:
         pdf = FPDF(orientation='L')
         pdf.add_page()
         pdf.set_font("helvetica", size=10)
@@ -220,13 +504,14 @@ class WeatherDataClient():
 
         # 0, 7: 0 means full width of page, 7 sets the distance to the table
         pdf.cell(0, 7, title, align="LEFT",
-                    new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+                new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
         # Add some white space after the title
         pdf.set_y(pdf.get_y() + 3)
 
         # Reset font naar to regular font (="")
         pdf.set_font("helvetica", style="", size=10)
+
 
 
         # 2. ----The Table itself----
@@ -265,7 +550,7 @@ class WeatherDataClient():
 
 
 
-        # --- 3. Add the source at bottom of the table ---
+        # --- 3. Add source at bottom of the table ---
 
         # add some white space after the table
         pdf.set_y(pdf.get_y() + 3)
@@ -276,289 +561,23 @@ class WeatherDataClient():
         source_text = "source: https://open-meteo.com/en/docs/dwd-api ----- weather model: DWD/icon_seamless"
 
         pdf.multi_cell(0, 5, source_text, align="LEFT",
-                        new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+                    new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
+
+        # reset font naar to regular font (="")
+        pdf.set_font("helvetica", style="", size=16)
+
+
+        #  ---4. Add graphs from list ---
+        for img in graphs:
+            pdf.image(img, x=10, w=280)
+            pdf.ln(1)
+        
 
         return pdf
-
-
-  def generate_hourly_forecast_report_pdf(self, 
-                                          ndays=7):
-    #-----------------------------------
-    # processing hourly data in pandas
-    #-----------------------------------
-
-    logger.info(f"Processing hourly forecast report ({ndays} days) for {self.city_name}...")
-
-
-    dataframe_forecast_hourly = pd.DataFrame(self.weather_data['hourly'])
-
-    #Filter each 24h hours per day (ndays) from hourly dataframe
-    df_forecast_ndays = dataframe_forecast_hourly.head(ndays*24).copy()
-
-
-    # Generate n graphs (1 per day)
-    graphs_ndays = []
-    dates = [col.replace('\n', ' ') for col in self.final_daily_table.columns] # use dates from the self.final_daily_table
-
-    for i in range(ndays):
-        # Select 24h per day (ndays = total number of days)
-        day_data = df_forecast_ndays.iloc[i*24 : (i+1)*24]
-        hours = list(range(24))
-
-        fig, ax1 = plt.subplots(figsize=(11.0, 4.5))
-
-        # Axis 1: Temperature and Apparent temperature
-        ax1.plot(hours, day_data['temperature_2m'], marker = 'o', color='red', label='Temperature', linewidth=2, markersize=4)
-        ax1.plot(hours, day_data['apparent_temperature'], marker = 'o', color='orange', label='Apparent Temperature', linestyle='--', markersize=4)
-        ax1.set_ylabel('Temperature (°C)', color='black', fontweight='regular')
-        ax1.set_xlabel('Hour of the day')
-        ax1.set_xticks(hours)
-        ax1.set_ylim(day_data['apparent_temperature'].min() - 2, day_data['temperature_2m'].max() + 3)
-
-        # Axis 2: Cloud cover
-        ax2 = ax1.twinx()
-        ax2.fill_between(hours, day_data['cloud_cover'], color='gray', alpha=0.1)
-        ax2.set_ylabel('Cloud cover (%)', color='black', fontweight='regular')
-        ax2.set_ylim(0, 105)
-
-        # Axis 3: Precipitation
-        ax3 = ax1.twinx()
-
-        # keep the offset so the precipitation bars will not cross the temperature axis text
-        ax3.spines['right'].set_position(('outward', 50))
-
-        # display precipitation as bars
-        ax3.bar(hours, day_data['precipitation'], color='dodgerblue', alpha=0.7)
-        ax3.set_ylabel('Total Precipitation (mm)', color='black', fontweight='regular')
-
-        # dynamic scale for precipitation: minimum 0 to 2mm (in case of no precipitation), higher if precipitation increases
-        max_precipitation = day_data['precipitation'].max()
-        ax3.set_ylim(0, max(max_precipitation + 1, 2))
-
-        # set title
-        ax1.set_title(f"Hourly Weather Forecast for {self.city_name} - {dates[i]}",
-                  fontsize=16,
-                  fontweight='bold',
-                  pad=16,
-                  color='black',
-                  loc='center')
-
-        # set legend
-        fig.legend(['Temperature', 'Apparent temperature', 'Cloud cover', 'Total Precipitation'],
-                   loc='upper center',
-                   bbox_to_anchor=(0.5, 0.1),
-                   ncol=6,
-                   fontsize=10)
-
-        # add gridlines on both axes
-        ax1.grid(visible=True, which='major', axis='both', linestyle='-', alpha=0.2)
-
-        # create space at the header for title
-        plt.tight_layout(rect=[0, 0.1, 1, 0.95])
-
-        # Buffer storage
-        img_buf = io.BytesIO()
-        plt.savefig(img_buf, format='png', bbox_inches='tight', dpi=450)
-        plt.close(fig) # Close the graph to save memory
-        img_buf.seek(0)
-        graphs_ndays.append(img_buf)
     
-
-    #Create hourly weather forecast graphs
-
-    pdf = FPDF(orientation='L')
-    pdf.add_page()
-    pdf.set_font("helvetica", size=10)
-
-    for img in graphs_ndays:
-        pdf.image(img, x=10, w=280)
-        pdf.ln(1)
-    
-    return pdf
-
-
-  def generate_full_forecast_report_pdf(self, 
-                                       ndays=7):
-    #-------------------------------------------
-    # processing weeky and hourly data in pandas
-    #-------------------------------------------
-
-    logger.info(f"Processing full weather report (weekly and hourly) for {self.city_name}...")
-    logger.info("".center(80, '-'))
-
-
-    dataframe_forecast_hourly = pd.DataFrame(self.weather_data['hourly'])
-
-    #Filter each 24h hours per day (ndays) from hourly dataframe
-    df_forecast_ndays = dataframe_forecast_hourly.head(ndays*24).copy()
-
-
-    # Generate n graphs (1 per day)
-    graphs_ndays = []
-    dates = [col.replace('\n', ' ') for col in self.final_daily_table.columns] # use dates from the self.final_daily_table
-
-    for i in range(ndays):
-        # Select 24h per day (ndays = total number of days)
-        day_data = df_forecast_ndays.iloc[i*24 : (i+1)*24]
-        hours = list(range(24))
-
-        fig, ax1 = plt.subplots(figsize=(11.0, 4.5))
-
-        # Axis 1: Temperature and Apparent temperature
-        ax1.plot(hours, day_data['temperature_2m'], marker = 'o', color='red', label='Temperature', linewidth=2, markersize=4)
-        ax1.plot(hours, day_data['apparent_temperature'], marker = 'o', color='orange', label='Apparent Temperature', linestyle='--', markersize=4)
-        ax1.set_ylabel('Temperature (°C)', color='black', fontweight='regular')
-        ax1.set_xlabel('Hour of the day')
-        ax1.set_xticks(hours)
-        ax1.set_ylim(day_data['apparent_temperature'].min() - 2, day_data['temperature_2m'].max() + 3)
-
-        # Axis 2: Cloud cover
-        ax2 = ax1.twinx()
-        ax2.fill_between(hours, day_data['cloud_cover'], color='gray', alpha=0.1)
-        ax2.set_ylabel('Cloud cover (%)', color='black', fontweight='regular')
-        ax2.set_ylim(0, 105)
-
-        # Axis 3: Precipitation
-        ax3 = ax1.twinx()
-
-        # keep the offset so the precipitation bars will not cross the temperature axis text
-        ax3.spines['right'].set_position(('outward', 50))
-
-        # display precipitation as bars
-        ax3.bar(hours, day_data['precipitation'], color='dodgerblue', alpha=0.7)
-        ax3.set_ylabel('Total Precipitation (mm)', color='black', fontweight='regular')
-
-        # dynamic scale for precipitation: minimum 0 to 2mm (in case of no precipitation), higher if precipitation increases
-        max_precipitation = day_data['precipitation'].max()
-        ax3.set_ylim(0, max(max_precipitation + 1, 2))
-
-        # set title
-        ax1.set_title(f"Hourly Weather Forecast for {self.city_name} - {dates[i]}",
-                  fontsize=16,
-                  fontweight='bold',
-                  pad=16,
-                  color='black',
-                  loc='center')
-
-        # set legend
-        fig.legend(['Temperature', 'Apparent temperature', 'Cloud cover', 'Total Precipitation'],
-                   loc='upper center',
-                   bbox_to_anchor=(0.5, 0.1),
-                   ncol=6,
-                   fontsize=10)
-
-        # add gridlines on both axes
-        ax1.grid(visible=True, which='major', axis='both', linestyle='-', alpha=0.2)
-
-        # create space at the header for title
-        plt.tight_layout(rect=[0, 0.1, 1, 0.95])
-
-        # Buffer storage
-        img_buf = io.BytesIO()
-        plt.savefig(img_buf, format='png', bbox_inches='tight', dpi=450)
-        plt.close(fig) # Close the graph to save memory
-        img_buf.seek(0)
-        graphs_ndays.append(img_buf)
-
-
-
-    #Call private method self.__create_table_and_graph_report_pdf() with dataframe and graphs
-    return self.__create_full_forecast_report_pdf(self.final_daily_table.loc[self.daily_params_to_print], graphs_ndays)
-
-
-  def __create_full_forecast_report_pdf(self, 
-                                          df_daily: pd.DataFrame, 
-                                          graphs: list):
-    #----------------------------------
-    # create table and graphs output
-    #----------------------------------
-
-    pdf = FPDF(orientation='L')
-    pdf.add_page()
-    pdf.set_font("helvetica", size=10)
-
-
-    # 1. ----The Title of the table----
-
-    pdf.set_font("helvetica", style="B", size=16)
-    # 0 betekent de volledige breedte van de pagina
-    title = f"7 Day Weather Forecast for {self.city_name} ({self.latitude}°N, {self.longitude}°E)"
-
-    # 0, 7: 0 means full width of page, 7 sets the distance to the table
-    pdf.cell(0, 7, title, align="LEFT",
-             new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-
-    # Add some white space after the title
-    pdf.set_y(pdf.get_y() + 3)
-
-    # Reset font naar to regular font (="")
-    pdf.set_font("helvetica", style="", size=10)
-
-
-
-    # 2. ----The Table itself----
-
-    # Define styles
-    header_style = FontFace(
-        fill_color=(0, 100, 0),    # Darkgreen
-        color=(255, 255, 255),     # White
-        emphasis="BOLD"            
-    )
-
-    first_col_style = FontFace(
-        fill_color=(240, 240, 240), # Lightgray
-        emphasis="BOLD"             
-    )
-
-
-    # Create a table structure of the pd.DataFrame
-    with pdf.table(headings_style = header_style, col_widths=(45, 40, 40, 40, 40, 40, 40, 40, 40), text_align="CENTER") as table:
-        # Add headers (=days of week and dates)
-        header = table.row()
-        header.cell("Parameter") # set word 'parameter' in header_style
-
-
-        for col in df_daily.columns: 
-            header.cell(col) # gets dates in header_style
-
-        # Add rows (parameters)
-        for i in range(len(df_daily)):
-            row = table.row()
-
-            row.cell(df_daily.index[i], style=first_col_style, align="LEFT") # name of parameter
-
-            for val in df_daily.iloc[i]:
-                row.cell(str(val)) # value for parameters (standard white color)
-
-
-
-    # --- 3. Add source at bottom of the table ---
-
-    # add some white space after the table
-    pdf.set_y(pdf.get_y() + 3)
-
-    # set font smaller and in italic font
-    pdf.set_font("helvetica", style="I", size=8)
-
-    source_text = "source: https://open-meteo.com/en/docs/dwd-api ----- weather model: DWD/icon_seamless"
-
-    pdf.multi_cell(0, 5, source_text, align="LEFT",
-                   new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-
-
-    # reset font naar to regular font (="")
-    pdf.set_font("helvetica", style="", size=16)
-
-
-    #  ---4. Add graphs from list ---
-    for img in graphs:
-        pdf.image(img, x=10, w=280)
-        pdf.ln(1)
-    
-
-    return pdf
-
+    except Exception as e:
+        logger.info(f"An error occured while executing function '__create_full_forecast_report_pdf' for  {self.city_name}: {e}.")
 
 
 
