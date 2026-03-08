@@ -82,7 +82,7 @@ class WeatherDataClient():
                        ], #hourly forecast params
 
             "forecast_days": 7, #forecast for 7 days
-            "timezone": "Europe/Brussels",
+            "timezone": "auto",
             "models": "icon_seamless" #icon_seamless is used
         }
 
