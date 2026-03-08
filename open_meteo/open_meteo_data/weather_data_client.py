@@ -3,6 +3,8 @@
 #Import of libraries and modules
 import requests
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg') # To set the backend
 import matplotlib.pyplot as plt
 import io
 import logging
