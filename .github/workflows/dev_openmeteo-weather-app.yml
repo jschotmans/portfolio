@@ -39,9 +39,6 @@ jobs:
         with:
           name: python-app
           path: open_meteo/
-          path: |
-            .
-            !antenv/
 
       # 🚫 Opting Out of Oryx Build
       # If you prefer to disable the Oryx build process during deployment, follow these steps:
@@ -67,3 +64,4 @@ jobs:
           slot-name: 'Production'
 
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_538A5988B39F4CBB8F02FE99C39B65EB }}
+
