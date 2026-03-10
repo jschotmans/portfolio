@@ -118,9 +118,9 @@ class WeatherDataClient():
 
 
   def generate_weekly_forecast_report_pdf(self):
-    #----------------------------------
-    # processing daily data in pandas
-    #----------------------------------
+    #------------------------
+    # processing weekly data 
+    #------------------------
     try:
         logger.info(f"Processing weekly forecast report for {self.city_name}...")
 
@@ -294,9 +294,9 @@ class WeatherDataClient():
 
   def generate_hourly_forecast_report_pdf(self, 
                                           ndays=7):
-    #-----------------------------------
-    # processing hourly data in pandas
-    #-----------------------------------
+    #------------------------
+    # processing hourly data 
+    #------------------------
 
     try:
 
@@ -395,9 +395,9 @@ class WeatherDataClient():
 
 
   def generate_full_forecast_report_pdf(self):
-    #-----------------------------------------------------
-    # processing weeky and hourly data for 7 days in pandas
-    #-----------------------------------------------------
+    #---------------------------------------------
+    # processing weeky and hourly data for 7 days 
+    #---------------------------------------------
     try:
         logger.info(f"Processing full weather report (weekly and hourly) for {self.city_name}...")
         logger.info("".center(80, '-'))
@@ -500,7 +500,7 @@ class WeatherDataClient():
         # 1. ----The Title of the table----
 
         pdf.set_font("helvetica", style="B", size=16)
-        # 0 betekent de volledige breedte van de pagina
+
         title = f"7 Day Weather Forecast for {self.city_name} ({self.latitude}°N, {self.longitude}°E)"
 
         # 0, 7: 0 means full width of page, 7 sets the distance to the table
