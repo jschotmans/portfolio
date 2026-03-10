@@ -311,13 +311,9 @@ class WeatherDataClient():
 
         # Generate n graphs (1 per day)
         graphs_ndays = []
+        dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
+        dates = [d.strftime('%a %d-%m-%Y') for d in dataframe_forecast_daily['time']]
 
-
-        if 'daily' in self.weather_data and 'Day' in self.weather_data['daily']:
-            #Get the dates from self.weather_data['daily'] and format them
-            dates = [d.strftime('%a %d-%m-%Y') for d in self.weather_data['daily']['Day']]
-
-        #dates = [col.replace('\n', ' ') for col in self.final_daily_table.columns] # use dates from the self.final_daily_table
 
         for i in range(ndays):
             # Select 24h per day (ndays = total number of days)
@@ -397,6 +393,7 @@ class WeatherDataClient():
     
     except Exception as e:
         logger.info(f"An error occured while executing function 'generate_hourly_forecast_report_pdf' for  {self.city_name}: {e}.")
+        return None
        
 
 
