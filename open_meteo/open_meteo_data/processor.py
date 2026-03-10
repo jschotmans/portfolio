@@ -182,8 +182,8 @@ def processor_combined_report(city, latitude, longitude):
         #create weekly and hourly forecast report 
         #----------------------------------------
 
-        #retrieve full (weekly and hourly) forecast report
-        full_report = client.generate_full_forecast_report_pdf(ndays=7)
+        #retrieve full (weekly and hourly) forecast report (7 days)
+        full_report = client.generate_full_forecast_report_pdf()
 
         #define file name
         table_and_graph_name = f'weather_report_{city}_generated_on_{date.today()}.pdf'
