@@ -202,3 +202,20 @@ def processor_combined_report(city, latitude, longitude):
         logger.error(f"Failed to process weather data for {city}: {e}", exc_info=True)
 
     logger.info("--- Program Finished ---")
+
+
+if __name__ == '__main__':
+  
+  #test data
+  weekly_report = processor_weekly_table_report(city = 'Edinburgh', 
+                                                latitude= 55.95, 
+                                                longitude= 3.18)
+  
+  hourly_report = processor_hourly_graph_report(city = 'Edinburgh', 
+                                                latitude= 55.95, 
+                                                longitude= 3.18, 
+                                                ndays = 7)
+  
+  weekly_and_hourly_report = processor_combined_report(city = 'Edinburgh', 
+                                                    latitude= 55.95,
+                                                    longitude= 3.18)
