@@ -394,11 +394,10 @@ class WeatherDataClient():
        
 
 
-  def generate_full_forecast_report_pdf(self, 
-                                       ndays=7):
-    #-------------------------------------------
-    # processing weeky and hourly data in pandas
-    #-------------------------------------------
+  def generate_full_forecast_report_pdf(self):
+    #-----------------------------------------------------
+    # processing weeky and hourly data for 7 days in pandas
+    #-----------------------------------------------------
     try:
         logger.info(f"Processing full weather report (weekly and hourly) for {self.city_name}...")
         logger.info("".center(80, '-'))
@@ -406,17 +405,17 @@ class WeatherDataClient():
 
         dataframe_forecast_hourly = pd.DataFrame(self.weather_data['hourly'])
 
-        #Filter each 24h hours per day (ndays) from hourly dataframe
-        df_forecast_ndays = dataframe_forecast_hourly.head(ndays*24).copy()
+        #Filter each 24h hours for 7 days from hourly dataframe
+        df_forecast_7days = dataframe_forecast_hourly.head(7*24).copy()
 
 
-        # Generate n graphs (1 per day)
-        graphs_ndays = []
+        # Generate 7 graphs (1 per day)
+        graphs_7days = []
         dates = [col.replace('\n', ' ') for col in self.final_daily_table.columns] # use dates from the self.final_daily_table
 
-        for i in range(ndays):
-            # Select 24h per day (ndays = total number of days)
-            day_data = df_forecast_ndays.iloc[i*24 : (i+1)*24]
+        for i in range(7):
+            # Select 24h per day (7 days in total)
+            day_data = df_forecast_7days.iloc[i*24 : (i+1)*24]
             hours = list(range(24))
 
             fig, ax1 = plt.subplots(figsize=(11.0, 4.5))
@@ -475,12 +474,12 @@ class WeatherDataClient():
             plt.savefig(img_buf, format='png', bbox_inches='tight', dpi=450)
             plt.close(fig) # Close the graph to save memory
             img_buf.seek(0)
-            graphs_ndays.append(img_buf)
+            graphs_7days.append(img_buf)
 
 
 
         #Call private method self.__create_table_and_graph_report_pdf() with dataframe and graphs
-        return self.__create_full_forecast_report_pdf(self.final_daily_table.loc[self.daily_params_to_print], graphs_ndays)
+        return self.__create_full_forecast_report_pdf(self.final_daily_table.loc[self.daily_params_to_print], graphs_7days)
 
     except Exception as e:
         logger.info(f"An error occured while executing function 'generate_full_forecast_report_pdf' for  {self.city_name}: {e}.")
