@@ -184,10 +184,10 @@ class WeatherDataClient():
 
 
         dataframe_forecast_daily.set_index('Day', inplace=True) #set Day parameter as index
-        self.final_daily_table = dataframe_forecast_daily.T #transpose the dataframe (columns become rows and vice versa)
+        final_daily_table = dataframe_forecast_daily.T #transpose the dataframe (columns become rows and vice versa)
 
 
-        self.daily_params_to_print = [
+        daily_params_to_print = [
             'Max temperature (°C)',
             'Min temperature (°C)',
             'Total precipitation/day (mm)',
@@ -199,9 +199,9 @@ class WeatherDataClient():
             'Sunset',
             'Sunshine duration',
             'Daylight duration'
-            ] #select column names to be printed
+            ] #select column names to be printed in pdf table
         
-        return self.__create_weekly_forecast_report_pdf(self.final_daily_table.loc[self.daily_params_to_print])
+        return self.__create_weekly_forecast_report_pdf(final_daily_table.loc[daily_params_to_print])
     
     except Exception as e:
         logger.info(f"An error occured while executing function 'generate_weekly_forecast_report_pdf' for  {self.city_name}: {e}.")
@@ -311,7 +311,13 @@ class WeatherDataClient():
 
         # Generate n graphs (1 per day)
         graphs_ndays = []
-        dates = [col.replace('\n', ' ') for col in self.final_daily_table.columns] # use dates from the self.final_daily_table
+
+
+        if 'daily' in self.weather_data and 'Day' in self.weather_data['daily']:
+            #Get the dates from self.weather_data['daily'] and format them
+            dates = [d.strftime('%a %d-%m-%Y') for d in self.weather_data['daily']['Day']]
+
+        #dates = [col.replace('\n', ' ') for col in self.final_daily_table.columns] # use dates from the self.final_daily_table
 
         for i in range(ndays):
             # Select 24h per day (ndays = total number of days)
