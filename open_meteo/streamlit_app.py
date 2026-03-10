@@ -76,7 +76,7 @@ if st.button("Generate & Preview Report"):
                 pdf_path = processor_hourly_graph_report(city, lat, lon, ndays)
                 
             else: # Combined
-                pdf_path = processor_combined_report(city, lat, lon, ndays)
+                pdf_path = processor_combined_report(city, lat, lon)
 
             # Check if file was actually created
             if pdf_path and os.path.exists(pdf_path):
