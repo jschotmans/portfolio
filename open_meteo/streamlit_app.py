@@ -58,7 +58,7 @@ report_type = st.selectbox(
 # --- 3. Dynamic Slider ---
 # Only show the slider if the user picks Graphs or Combined
 ndays = 7
-if report_type != "7-Day Table (Daily)":
+if report_type == "Hourly Graphs":
     ndays = st.slider("Number of days for hourly data", 1, 7, 3)
 else:
     st.info("The Table report is a standard 7-day forecast.")
