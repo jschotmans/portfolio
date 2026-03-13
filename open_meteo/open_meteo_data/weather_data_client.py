@@ -396,7 +396,7 @@ class WeatherDataClient():
         return pdf
     
     except Exception as e:
-        logger.info(f"An error occured while executing function 'generate_hourly_forecast_report_pdf' for  {self.city_name}: {e}.")
+        logger.exception(f"An error occured while executing function 'generate_hourly_forecast_report_pdf' for  {self.city_name}: {e}.")
         return None
        
 
