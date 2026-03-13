@@ -418,7 +418,12 @@ class WeatherDataClient():
 
         # Generate 7 graphs (1 per day)
         graphs_7days = []
-        dates = [col.replace('\n', ' ') for col in self.final_daily_table.columns] # use dates from the self.final_daily_table
+
+        #Calculate time parameter
+        dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
+        dataframe_forecast_daily['time']= pd.to_datetime(dataframe_forecast_daily['time'])
+        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%a %d-%m-%Y')
+        dates = [d for d in dataframe_forecast_daily['time']]
 
         for i in range(7):
             # Select 24h per day (7 days in total)
