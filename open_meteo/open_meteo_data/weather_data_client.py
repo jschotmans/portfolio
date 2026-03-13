@@ -494,7 +494,7 @@ class WeatherDataClient():
         return self.__create_full_forecast_report_pdf(self.final_daily_table.loc[self.daily_params_to_print], graphs_7days)
 
     except Exception as e:
-        logger.info(f"An error occured while executing function 'generate_full_forecast_report_pdf' for  {self.city_name}: {e}.")
+        logger.exception(f"An error occured while executing function 'generate_full_forecast_report_pdf' for  {self.city_name}: {e}.")
 
   def __create_full_forecast_report_pdf(self, 
                                           df_daily: pd.DataFrame, 
