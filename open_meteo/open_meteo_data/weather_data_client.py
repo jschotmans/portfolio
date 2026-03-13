@@ -311,8 +311,12 @@ class WeatherDataClient():
 
         # Generate n graphs (1 per day)
         graphs_ndays = []
+
+        #Calculate time parameter
         dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
-        dates = dataframe_forecast_daily['time'].dt.strftime('%a %d-%m-%Y').tolist()
+        dataframe_forecast_daily['time']= pd.to_datetime(dataframe_forecast_daily['time'])
+        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%a %d-%m-%Y')
+        dates = [d for d in dataframe_forecast_daily['time']]
 
 
         for i in range(ndays):
