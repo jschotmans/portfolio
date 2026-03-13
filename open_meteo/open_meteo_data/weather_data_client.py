@@ -312,7 +312,7 @@ class WeatherDataClient():
         # Generate n graphs (1 per day)
         graphs_ndays = []
         dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
-        dates = [d.strftime('%a %d-%m-%Y') for d in dataframe_forecast_daily['time']]
+        dates = dataframe_forecast_daily['time'].dt.strftime('%a %d-%m-%Y').tolist()
 
 
         for i in range(ndays):
