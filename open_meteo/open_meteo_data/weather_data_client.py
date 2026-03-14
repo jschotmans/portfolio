@@ -409,6 +409,90 @@ class WeatherDataClient():
         logger.info(f"Processing full weather report (weekly and hourly) for {self.city_name}...")
         logger.info("".center(80, '-'))
 
+    #-------------------------------------------
+    # part 1: processing weekly data for 7 days
+    #--------------------------------------------
+
+        dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
+
+        #convert the day parameter (which is of type string) to a date object
+        dataframe_forecast_daily['time']= pd.to_datetime(dataframe_forecast_daily['time'])
+
+        #then convert the values to datetime object
+        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%a\n%d-%m-%Y')
+
+        #Convert variables to integer values
+        dataframe_forecast_daily['precipitation_hours'] = dataframe_forecast_daily['precipitation_hours'].astype(int)
+        dataframe_forecast_daily['wind_speed_10m_max'] = dataframe_forecast_daily['wind_speed_10m_max'].astype(int)
+
+        #Convert sunrise to datetime object --> display only the time (HH:MM)
+        dataframe_forecast_daily['sunrise']= pd.to_datetime(dataframe_forecast_daily['sunrise'])
+        dataframe_forecast_daily['sunrise'] = dataframe_forecast_daily['sunrise'].dt.strftime('%H:%M')
+
+        #Convert sunset to datetime object --> display only the time (HH:MM)
+        dataframe_forecast_daily['sunset']= pd.to_datetime(dataframe_forecast_daily['sunset'])
+        dataframe_forecast_daily['sunset'] = dataframe_forecast_daily['sunset'].dt.strftime('%H:%M')
+
+        #Convert sunshine duration in seconds to a readable format (HH:MM) using pd.to_timedelta module
+        dataframe_forecast_daily['sunshine_duration']= pd.to_timedelta(dataframe_forecast_daily['sunshine_duration'], unit='s')
+        dataframe_forecast_daily['sunshine_duration']=(
+            (dataframe_forecast_daily['sunshine_duration'].dt.components.hours).astype(str).str.zfill(2) +
+            "h : " + (dataframe_forecast_daily['sunshine_duration'].dt.components.minutes.astype(str).str.zfill(2)+ "min")
+        )
+
+            #Convert daylight duration in seconds to a readable format (HH:MM) using pd.to_timedelta module
+        dataframe_forecast_daily['daylight_duration']= pd.to_timedelta(dataframe_forecast_daily['daylight_duration'], unit='s')
+        dataframe_forecast_daily['daylight_duration']= ((dataframe_forecast_daily['daylight_duration'].dt.components.hours).astype(str).str.zfill(2)
+            + "h : " + (dataframe_forecast_daily['daylight_duration'].dt.components.minutes.astype(str).str.zfill(2)+ "min")
+        )
+
+
+        dataframe_forecast_daily['wind_direction_10m_dominant'] = dataframe_forecast_daily['wind_direction_10m_dominant'].apply(weather_utils.get_wind_direction_text)
+
+        #mapping WHO weather codes from pd.DataFrame to weather_codes dictionary and return the value of the dictionary
+        dataframe_forecast_daily['weather_code'] = dataframe_forecast_daily['weather_code'].astype(int)
+        dataframe_forecast_daily['weather_code'] = dataframe_forecast_daily['weather_code'].map(weather_utils.weather_codes)
+
+
+        #rename the pandas columns names for reability purposes
+        dataframe_forecast_daily = dataframe_forecast_daily.rename(columns= {'time': 'Day',
+                                                                                'temperature_2m_max': 'Max temperature (°C)',
+                                                                                'temperature_2m_min': 'Min temperature (°C)',
+                                                                                'apparent_temperature_max': 'Max apparent temperature (°C)',
+                                                                                'apparent_temperature_min': 'Min apparent temperature (°C)',
+                                                                                'precipitation_sum': 'Total precipitation/day (mm)',
+                                                                                'precipitation_hours': 'Total hours of precipitation (h)',
+                                                                                'weather_code': 'Weather code (WMO)',
+                                                                                'sunrise': 'Sunrise',
+                                                                                'sunset': 'Sunset',
+                                                                                'sunshine_duration': 'Sunshine duration',
+                                                                                'daylight_duration': 'Daylight duration',
+                                                                                'wind_speed_10m_max': 'Max wind speed (km/h)',
+                                                                                'wind_direction_10m_dominant': 'Wind direction'})
+
+
+        dataframe_forecast_daily.set_index('Day', inplace=True) #set Day parameter as index
+        final_daily_table = dataframe_forecast_daily.T #transpose the dataframe (columns become rows and vice versa)
+
+
+        daily_params_to_print = [
+            'Max temperature (°C)',
+            'Min temperature (°C)',
+            'Total precipitation/day (mm)',
+            'Total hours of precipitation (h)',
+            'Weather code (WMO)',
+            'Max wind speed (km/h)',
+            'Wind direction',
+            'Sunrise',
+            'Sunset',
+            'Sunshine duration',
+            'Daylight duration'
+            ] #select column names to be printed in pdf table
+
+
+    #-------------------------------------------
+    # part 2: processing hourly data for 7 days
+    #--------------------------------------------
 
         dataframe_forecast_hourly = pd.DataFrame(self.weather_data['hourly'])
 
@@ -491,7 +575,7 @@ class WeatherDataClient():
 
 
         #Call private method self.__create_table_and_graph_report_pdf() with dataframe and graphs
-        return self.__create_full_forecast_report_pdf(self.final_daily_table.loc[self.daily_params_to_print], graphs_7days)
+        return self.__create_full_forecast_report_pdf(final_daily_table.loc[daily_params_to_print], graphs_7days)
 
     except Exception as e:
         logger.exception(f"An error occured while executing function 'generate_full_forecast_report_pdf' for  {self.city_name}: {e}.")
