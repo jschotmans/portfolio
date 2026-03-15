@@ -1,9 +1,0 @@
-openmeteo-requests
-requests
-requests-cache
-retry-requests
-pandas
-matplotlib
-fpdf2
-streamlit
-pyyaml
