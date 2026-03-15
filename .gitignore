@@ -18,3 +18,11 @@ Thumbs.db
 .DS_Store
 .vscode/
 .env
+
+# Virtual Environment
+venv/
+.venv/
+env/
+bin/
+include/
+lib/
