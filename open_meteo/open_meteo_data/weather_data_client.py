@@ -356,7 +356,7 @@ class WeatherDataClient():
             ax3.set_ylim(0, max(max_precipitation + 1, 2))
 
             # set title
-            ax1.set_title(f"Hourly Weather Forecast for {self.city_name} - {dates[i]}",
+            ax1.set_title(f"Hourly Weather Forecast for {self.city_name} ({coordinate_formatter(self.latitude, 'N', 'S')}, {coordinate_formatter(self.longitude, 'E', 'W')} - {dates[i]}",
                     fontsize=16,
                     fontweight='bold',
                     pad=16,
