@@ -316,7 +316,7 @@ class WeatherDataClient():
         #Calculate time parameter
         dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
         dataframe_forecast_daily['time']= pd.to_datetime(dataframe_forecast_daily['time'])
-        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%A, %d-%B-%Y')
+        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%A, %d %B %Y')
         dates = [d for d in dataframe_forecast_daily['time']]
 
 
