@@ -394,7 +394,7 @@ class WeatherDataClient():
             pdf.image(img, x=10, w=280)
             pdf.ln(1)
 
-            # --- Add the source at bottom of the graph ---
+            # --- Add the source text at bottom of the graph ---
 
             # add some white space after the graph
             pdf.set_y(pdf.get_y() + 3)
@@ -520,7 +520,7 @@ class WeatherDataClient():
         #Calculate time parameter
         dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
         dataframe_forecast_daily['time']= pd.to_datetime(dataframe_forecast_daily['time'])
-        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%a %d-%m-%Y')
+        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%a, %d %B %Y')
         dates = [d for d in dataframe_forecast_daily['time']]
 
         for i in range(7):
@@ -559,7 +559,7 @@ class WeatherDataClient():
             ax3.set_ylim(0, max(max_precipitation + 1, 2))
 
             # set title
-            ax1.set_title(f"Hourly Weather Forecast for {self.city_name} - {dates[i]}",
+            ax1.set_title(f"Hourly Weather Forecast for {self.city_name} | {coordinate_formatter(self.latitude, 'N', 'S')}, {coordinate_formatter(self.longitude, 'E', 'W')} \n {dates[i]}",
                     fontsize=16,
                     fontweight='bold',
                     pad=16,
@@ -683,6 +683,19 @@ class WeatherDataClient():
         for img in graphs:
             pdf.image(img, x=10, w=280)
             pdf.ln(1)
+
+            #Add the source text at bottom of the graph
+
+            # add some white space after the graph
+            pdf.set_y(pdf.get_y() + 3)
+
+            # set font smaller and in italic font
+            pdf.set_font("helvetica", style="I", size=8)
+
+            source_text = "source: https://open-meteo.com/en/docs/dwd-api ----- weather model: DWD/icon_seamless"
+
+            pdf.multi_cell(0, 5, source_text, align="LEFT",
+                            new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         
 
         return pdf
