@@ -316,7 +316,7 @@ class WeatherDataClient():
         #Calculate time parameter
         dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
         dataframe_forecast_daily['time']= pd.to_datetime(dataframe_forecast_daily['time'])
-        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%a %d-%m-%Y')
+        dataframe_forecast_daily['time'] = dataframe_forecast_daily['time'].dt.strftime('%A, %d-%B-%Y')
         dates = [d for d in dataframe_forecast_daily['time']]
 
 
@@ -356,7 +356,7 @@ class WeatherDataClient():
             ax3.set_ylim(0, max(max_precipitation + 1, 2))
 
             # set title
-            ax1.set_title(f"Hourly Weather Forecast for {self.city_name} ({coordinate_formatter(self.latitude, 'N', 'S')}, {coordinate_formatter(self.longitude, 'E', 'W')} - {dates[i]}",
+            ax1.set_title(f"Hourly Weather Forecast for {self.city_name} | {coordinate_formatter(self.latitude, 'N', 'S')}, {coordinate_formatter(self.longitude, 'E', 'W')} \n {dates[i]}",
                     fontsize=16,
                     fontweight='bold',
                     pad=16,
