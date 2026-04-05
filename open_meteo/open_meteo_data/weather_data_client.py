@@ -224,7 +224,7 @@ class WeatherDataClient():
 
             pdf.set_font("helvetica", style="B", size=16)
             # 0 betekent de volledige breedte van de pagina
-            title = f"7 Day Weather Forecast for {self.city_name} ({coordinate_formatter(self.latitude, 'N', 'S')}, {coordinate_formatter(self.longitude, 'E', 'W')})"
+            title = f"7 Day Weather Forecast for {self.city_name} | {coordinate_formatter(self.latitude, 'N', 'S')}, {coordinate_formatter(self.longitude, 'E', 'W')}"
 
             # 0, 7: 0 means full width of page, 7 sets the distance to the table
             pdf.cell(0, 7, title, align="LEFT",
@@ -611,7 +611,7 @@ class WeatherDataClient():
 
         pdf.set_font("helvetica", style="B", size=16)
 
-        title = f"7 Day Weather Forecast for {self.city_name} ({coordinate_formatter(self.latitude, 'N', 'S')}, {coordinate_formatter(self.longitude, 'E', 'W')})"
+        title = f"7 Day Weather Forecast for {self.city_name} | {coordinate_formatter(self.latitude, 'N', 'S')}, {coordinate_formatter(self.longitude, 'E', 'W')}"
 
         # 0, 7: 0 means full width of page, 7 sets the distance to the table
         pdf.cell(0, 7, title, align="LEFT",
