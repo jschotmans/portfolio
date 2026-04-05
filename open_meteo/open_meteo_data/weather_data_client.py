@@ -393,6 +393,19 @@ class WeatherDataClient():
         for img in graphs_ndays:
             pdf.image(img, x=10, w=280)
             pdf.ln(1)
+
+            # --- Add the source at bottom of the graph ---
+
+            # add some white space after the graph
+            pdf.set_y(pdf.get_y() + 3)
+
+            # set font smaller and in italic font
+            pdf.set_font("helvetica", style="I", size=8)
+
+            source_text = "source: https://open-meteo.com/en/docs/dwd-api ----- weather model: DWD/icon_seamless"
+
+            pdf.multi_cell(0, 5, source_text, align="LEFT",
+                            new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         
         return pdf
     
