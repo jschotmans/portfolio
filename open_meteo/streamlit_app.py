@@ -10,6 +10,12 @@ from open_meteo_data.processor import (processor_weekly_table_report,
 from open_meteo_data import geocoding
 
 
+# --- Define the Reset Function (The Callback) ---
+def reset_app():
+    # This runs BEFORE the script renders anything
+    st.session_state.city_input = ""
+    st.session_state.pdf_path = None
+
 # --- 0. PAGE CONFIG ---
 st.set_page_config(page_title="Weather Report Generator", page_icon="🌤️")
 
@@ -92,11 +98,11 @@ if st.button("Generating Report"):
             st.error(f"An error occurred: {e}")
 
 
-# --- 6. Download Section (OUTSIDE the generate button block) ---
+# --- 6. Download & restart ---
 # If a PDF path exists in our "memory" (session_state), show the download button
 if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
     st.divider() # Adds a visual line
-    st.success("Your report is ready for download!")
+    st.success("Your report is ready for download.")
 
     
     with open(st.session_state.pdf_path, "rb") as f:
@@ -107,11 +113,6 @@ if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
             mime="application/pdf"
         )
     
-    # Clear the path if the user wants to start over
-    if st.button("Restart"):
-        # Clear the PDF path
-        st.session_state.pdf_path = None
-        # Clear the text input field
-        st.session_state.city_input = "" 
-        # Rerun the app to show changes
-        st.rerun()
+    # 
+    # use on_click to trigger the callback function defined at the top
+    st.button("Restart", on_click=reset_app)
