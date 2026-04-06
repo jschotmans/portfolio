@@ -53,7 +53,7 @@ report_type = st.selectbox(
 ndays = 7
 if report_type == "Hourly Graphs":
     ndays = st.slider("Select number of days for hourly data", 1, 7, 3)
-elif report_type == "7-Day table (Daily)":
+elif report_type == "7-Day Table (Daily)":
     st.info("The table report is a standard 7-day forecast.")
 elif report_type == "Combined (Table + Hourly Graphs)":
     st.info("The combined report is a standard 7-day forecast.")
