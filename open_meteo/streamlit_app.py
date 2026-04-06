@@ -102,3 +102,7 @@ if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
             mime="application/pdf"
         )
     
+    # Clear the path if the user wants to start over
+    if st.button("Restart"):
+        st.session_state.pdf_path = None
+        st.rerun()
