@@ -7,11 +7,16 @@ from open_meteo_data.processor import (processor_weekly_table_report,
                                        processor_hourly_graph_report, 
                                        processor_combined_report
                                        )
-
+from open_meteo_data import geocoding
 
 
 
 st.set_page_config(page_title="Weather Report Generator", page_icon="🌤️")
+
+# --- 0. INITIALIZE SESSION STATE ---
+if "pdf_path" not in st.session_state:
+    st.session_state.pdf_path = None
+
 
 st.title("Weather Report Generator")
 st.markdown("Enter details below to generate a PDF weather forecast report.")
@@ -23,28 +28,6 @@ label="City Name",
 placeholder="e.g. London",
 help="Enter the name of the city for which you like to receive a weather forecast report."
 )
-
-col1, col2 = st.columns(2)
-
-with col1:
-    lat = st.number_input(
-        label="Latitude", 
-        min_value=-90.0, 
-        max_value=90.0, 
-        value=0.0, 
-        format="%.2f",
-        help="Geographical decimal value between -90 and 90."
-    )
-
-with col2:
-    lon = st.number_input(
-        label="Longitude", 
-        min_value=-180.0, 
-        max_value=180.0, 
-        value=0.0, 
-        format="%.2f",
-        help="Geographical decimal value between -180 and 180."
-    )
 
 
 # --- 2. Report Type Selection ---
@@ -64,32 +47,58 @@ else:
 
 # --- 4. Execution ---
 if st.button("Generating Report"):
-    try:
-        with st.spinner("Fetching data and generating PDF report..."):
-            
-            # Route to the correct function based on selection
-            if report_type == "7-Day Table (Daily)":
-                pdf_path = processor_weekly_table_report(city, lat, lon)
-                
-            elif report_type == "Hourly Graphs":
-                pdf_path = processor_hourly_graph_report(city, lat, lon, ndays)
-                
-            else: # Combined report (table + graphs)
-                pdf_path = processor_combined_report(city, lat, lon)
+    if not city:
+        st.warning("Please enter a city name first.")
 
-            # Check if file was actually created
-            if pdf_path and os.path.exists(pdf_path):
-                st.success("Report was generated successfully!")
+    else:
+        # Reset previous path so old reports don't show up if this one fails
+        st.session_state.pdf_path = None 
+
+        try:
+            with st.spinner("Finding location and generating PDF report..."):
+                # Get coordinates ONLY when button is clicked
+                coordinates = geocoding.get_coordinates(city)
+
+                if coordinates is not None:
+                    lat, lon = coordinates #unpack coordinates lat, lon
+                    
                 
-                with open(pdf_path, "rb") as f:
-                    st.download_button(
-                        label="Download PDF Report",
-                        data=f,
-                        file_name=os.path.basename(pdf_path),
-                        mime="application/pdf"
-                    )
-            else:
-                st.error("The PDF was not created. Check logs for details.")
-                
-    except Exception as e:
-        st.error(f"An error occurred: {e}")
+                    # Route to the correct function based on selection
+                    if report_type == "7-Day Table (Daily)":
+                        st.session_state.pdf_path = processor_weekly_table_report(city, lat, lon)
+                        
+                    elif report_type == "Hourly Graphs":
+                        st.session_state.pdf_path = processor_hourly_graph_report(city, lat, lon, ndays)
+                        
+                    else: # Combined report (table + graphs)
+                        st.session_state.pdf_path = processor_combined_report(city, lat, lon)
+
+                    # Check if file was actually created
+                    if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
+                        st.success("PDF Report was generated successfully!")
+                    else:
+                        st.error("Could not generate PDF report. Please contact your IT support (check logs for details.)")
+
+               
+                else:
+                    st.error(f"Could not find coordinates for '{city}'.")
+                    
+        except Exception as e:
+            st.error(f"An error occurred: {e}")
+
+
+# --- 5. Download Section (OUTSIDE the generate button block) ---
+# If a PDF path exists in our "memory" (session_state), show the download button
+if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
+    st.divider() # Adds a visual line
+    st.success("Your report is ready for download!")
+
+    
+    with open(st.session_state.pdf_path, "rb") as f:
+        st.download_button(
+            label="📥 Download PDF Report",
+            data=f,
+            file_name=os.path.basename(st.session_state.pdf_path),
+            mime="application/pdf"
+        )
+    
