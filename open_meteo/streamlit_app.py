@@ -10,34 +10,39 @@ from open_meteo_data.processor import (processor_weekly_table_report,
 from open_meteo_data import geocoding
 
 
-
+# --- 0. PAGE CONFIG ---
 st.set_page_config(page_title="Weather Report Generator", page_icon="🌤️")
 
-# --- 0. INITIALIZE SESSION STATE ---
+# --- 1. INITIALIZE SESSION STATE ---
 if "pdf_path" not in st.session_state:
     st.session_state.pdf_path = None
+
+# add a key for the city input
+if "city_input" not in st.session_state:
+    st.session_state.city_input = ""
 
 
 st.title("Weather Report Generator")
 st.markdown("Enter details below to generate a PDF weather forecast report.")
 
-# --- 1. User Inputs (Manual Entry) ---
-st.header("1. Location Details")
+# --- 2. User Inputs (Manual Entry) ---
+st.header("1. Location")
 city = st.text_input(
-label="City Name", 
-placeholder="e.g. London",
-help="Enter the name of the city for which you like to receive a weather forecast report."
-)
+    label="Point of interest", 
+    placeholder="e.g. London, Eiffel Tower Paris, Nieuwstraat Brussel, ...",
+    help="Enter the name of a city or point of interest for which you like to receive a weather forecast report.",
+    key = "city_input"
+ )
 
 
-# --- 2. Report Type Selection ---
+# --- 3. Report Type Selection ---
 st.header("2. Report Options")
 report_type = st.selectbox(
     "Select Report Type",
     ["7-Day Table (Daily)", "Hourly Graphs", "Combined (Table + Hourly Graphs)"]
 )
 
-# --- 3. Dynamic Slider ---
+# --- 4. Dynamic Slider ---
 # Only show the slider if the user picks Graphs
 ndays = 7
 if report_type == "Hourly Graphs":
@@ -45,7 +50,7 @@ if report_type == "Hourly Graphs":
 else:
     st.info("The Table report is a standard 7-day forecast.")
 
-# --- 4. Execution ---
+# --- 5. Execution ---
 if st.button("Generating Report"):
     if not city:
         st.warning("Please enter a city name first.")
@@ -87,7 +92,7 @@ if st.button("Generating Report"):
             st.error(f"An error occurred: {e}")
 
 
-# --- 5. Download Section (OUTSIDE the generate button block) ---
+# --- 6. Download Section (OUTSIDE the generate button block) ---
 # If a PDF path exists in our "memory" (session_state), show the download button
 if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
     st.divider() # Adds a visual line
@@ -104,5 +109,9 @@ if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
     
     # Clear the path if the user wants to start over
     if st.button("Restart"):
+        # Clear the PDF path
         st.session_state.pdf_path = None
+        # Clear the text input field
+        st.session_state.city_input = "" 
+        # Rerun the app to show changes
         st.rerun()
