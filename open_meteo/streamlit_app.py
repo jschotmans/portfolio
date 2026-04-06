@@ -35,7 +35,7 @@ st.markdown("Enter details below to generate a PDF weather forecast report.")
 st.header("1. Location")
 city = st.text_input(
     label="Point of interest", 
-    placeholder="e.g. London, Eiffel Tower Paris, Nieuwstraat Brussel, ...",
+    placeholder="e.g. Grote Markt 1, Antwerpen",
     help="Enter the name of a city or point of interest for which you like to receive a weather forecast report.",
     key = "city_input"
  )
