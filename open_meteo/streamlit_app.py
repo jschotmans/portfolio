@@ -52,9 +52,11 @@ report_type = st.selectbox(
 # Only show the slider if the user picks Graphs
 ndays = 7
 if report_type == "Hourly Graphs":
-    ndays = st.slider("Number of days for hourly data", 1, 7, 3)
-else:
-    st.info("The Table report is a standard 7-day forecast.")
+    ndays = st.slider("Select number of days for hourly data", 1, 7, 3)
+elif report_type == "7-Day table (Daily)":
+    st.info("The table report is a standard 7-day forecast.")
+elif report_type == "Combined (Table + Hourly Graphs)":
+    st.info("The combined report is a standard 7-day forecast.")
 
 # --- 5. Execution ---
 if st.button("Generating Report"):
@@ -66,12 +68,12 @@ if st.button("Generating Report"):
         st.session_state.pdf_path = None 
 
         try:
-            with st.spinner("Finding location and generating PDF report..."):
+            with st.spinner("Finding location and generating PDF report. This might take 60 to 120 seconds..."):
                 # Get coordinates ONLY when button is clicked
                 coordinates = geocoding.get_coordinates(city)
 
                 if coordinates is not None:
-                    lat, lon = coordinates #unpack coordinates lat, lon
+                    lat, lon = [round(x, 2) for x in coordinates] #unpack coordinates tuple into lat, lon variables and round them to 2 decimals
                     
                 
                     # Route to the correct function based on selection
