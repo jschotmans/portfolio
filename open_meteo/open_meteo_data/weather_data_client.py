@@ -28,7 +28,7 @@ class WeatherDataClient():
 
   BASE_URL = 'https://api.open-meteo.com/v1/forecast'
 
-  def __init__(self, timeout = (3, 5)):
+  def __init__(self, timeout = (3, 20)):
     self.timeout = timeout
     self._session = self.__path_session()
     self.weather_data = None 
@@ -334,6 +334,7 @@ class WeatherDataClient():
             ax1.set_xlabel('Hour of the day')
             ax1.set_xticks(hours)
             ax1.set_ylim(day_data['apparent_temperature'].min() - 2, day_data['temperature_2m'].max() + 3)
+
 
             # Axis 2: Cloud cover
             ax2 = ax1.twinx()
