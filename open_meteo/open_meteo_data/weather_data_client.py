@@ -333,7 +333,13 @@ class WeatherDataClient():
             ax1.set_ylabel('Temperature (°C)', color='black', fontweight='regular')
             ax1.set_xlabel('Hour of the day')
             ax1.set_xticks(hours)
-            ax1.set_ylim(day_data['apparent_temperature'].min() - 2, day_data['temperature_2m'].max() + 3)
+            # Find the lowest value between temperature an apparent temperature columns
+            y_min = min(day_data['temperature_2m'].min(), day_data['apparent_temperature'].min())
+            # Find the highest value between temperature an apparent temperature columns
+            y_max = max(day_data['temperature_2m'].max(), day_data['apparent_temperature'].max())
+            # Set limits with a small padding (3 degrees)
+            ax1.set_ylim(y_min - 3, y_max + 3)
+
 
 
             # Axis 2: Cloud cover
@@ -537,7 +543,12 @@ class WeatherDataClient():
             ax1.set_ylabel('Temperature (°C)', color='black', fontweight='regular')
             ax1.set_xlabel('Hour of the day')
             ax1.set_xticks(hours)
-            ax1.set_ylim(day_data['apparent_temperature'].min() - 2, day_data['temperature_2m'].max() + 3)
+            # Find the lowest value between temperature an apparent temperature columns
+            y_min = min(day_data['temperature_2m'].min(), day_data['apparent_temperature'].min())
+            # Find the highest value between temperature an apparent temperature columns
+            y_max = max(day_data['temperature_2m'].max(), day_data['apparent_temperature'].max())
+            # Set limits with a small padding (3 degrees)
+            ax1.set_ylim(y_min - 3, y_max + 3)
 
             # Axis 2: Cloud cover
             ax2 = ax1.twinx()
