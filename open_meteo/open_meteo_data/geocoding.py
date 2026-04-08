@@ -10,7 +10,7 @@ from geopy.exc import GeocoderTimedOut, GeocoderServiceError
 
 
 # Initialize Nominatim API 
-geolocator = Nominatim(user_agent="openmeteo-weather-app")
+geolocator = Nominatim(user_agent="MeteoDataPipeline_PortfolioProject_v1")
 
 def get_coordinates(location_name, retries=3):
     """
