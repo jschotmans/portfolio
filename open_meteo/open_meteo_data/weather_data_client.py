@@ -385,7 +385,7 @@ class WeatherDataClient():
 
             # Buffer storage
             img_buf = io.BytesIO()
-            plt.savefig(img_buf, format='png', bbox_inches='tight', dpi=450)
+            plt.savefig(img_buf, format='png', bbox_inches='tight', dpi=150)
             plt.close(fig) # Close the graph to save memory
             img_buf.seek(0)
             graphs_ndays.append(img_buf)
@@ -593,7 +593,7 @@ class WeatherDataClient():
 
             # Buffer storage
             img_buf = io.BytesIO()
-            plt.savefig(img_buf, format='png', bbox_inches='tight', dpi=450)
+            plt.savefig(img_buf, format='png', bbox_inches='tight', dpi=150)
             plt.close(fig) # Close the graph to save memory
             img_buf.seek(0)
             graphs_7days.append(img_buf)
