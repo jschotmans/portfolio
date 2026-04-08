@@ -61,7 +61,7 @@ elif report_type == "Combined (Table + Hourly Graphs)":
     st.info("The combined report is a standard 7-day forecast.")
 
 # --- 5. Execution ---
-if st.button("Generate Report"):
+if st.button("Generating Report"):
     if not city:
         st.warning("Please enter a city name first.")
 
