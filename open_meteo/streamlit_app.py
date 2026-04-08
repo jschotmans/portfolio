@@ -17,7 +17,7 @@ def reset_app():
     st.session_state.pdf_path = None
 
 # --- 0. PAGE CONFIG ---
-st.set_page_config(page_title="Weather Report Generator", page_icon="🌤️")
+st.set_page_config(page_title="Open-Meteo Data Pipeline & Reporting Tool", page_icon="🌤️")
 
 # --- 1. INITIALIZE SESSION STATE ---
 if "pdf_path" not in st.session_state:
@@ -28,7 +28,9 @@ if "city_input" not in st.session_state:
     st.session_state.city_input = ""
 
 
-st.title("Weather Report Generator")
+st.title("Meteo Data Pipeline")
+st.subheader("Automated Weather Reporting Tool")
+st.markdown("---")
 st.markdown("Enter details below to generate a PDF weather forecast report.")
 
 # --- 2. User Inputs (Manual Entry) ---
@@ -109,7 +111,7 @@ if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
     
     with open(st.session_state.pdf_path, "rb") as f:
         st.download_button(
-            label="📥 Download PDF Report",
+            label="Download PDF Report",
             data=f,
             file_name=os.path.basename(st.session_state.pdf_path),
             mime="application/pdf"
@@ -118,3 +120,7 @@ if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
     # 
     # use on_click to trigger the callback function defined at the top
     st.button("Restart", on_click=reset_app)
+
+
+st.markdown("---")
+st.caption("Powered by [Open-Meteo API](https://open-meteo.com/) | Weather data provided under the [Non-Commercial License](https://open-meteo.com/en/terms)")
