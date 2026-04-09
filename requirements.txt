@@ -1,5 +1,6 @@
 openmeteo-requests
 requests
+urllib3<2.0
 requests-cache
 retry-requests
 pandas
