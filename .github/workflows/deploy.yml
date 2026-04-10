@@ -1,0 +1,45 @@
+name: Build and Deploy to Azure Container Apps
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout the code
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      # 2. Log in to Azure
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      # 3. Log in to Azure Container Registry (ACR)
+      - name: Login to ACR
+        uses: azure/docker-login@v1
+        with:
+          login-server: ${{ secrets.REGISTRY_USERNAME }}.azurecr.io
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      # 4. Build and Push Docker Image
+      - name: Build and Push Image
+        run: |
+          docker build -t ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }} .
+          docker push ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }}
+
+      # 5. Deploy to Azure Container Apps
+      - name: Deploy to Container App
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          appSourcePath: ${{ github.workspace }}
+          acrName: ${{ secrets.REGISTRY_USERNAME }}
+          containerAppName: meteoportfolio
+          resourceGroup: meteo-data-pipeline
+          imageToDeploy: ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }}
