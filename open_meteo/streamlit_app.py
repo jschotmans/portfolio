@@ -29,7 +29,7 @@ if "city_input" not in st.session_state:
 
 
 st.title("Meteo Data Pipeline")
-st.subheader("Automated Weather Reporting Tool")
+st.subheader("Automated Weather Forecast Reporting Tool")
 st.markdown("---")
 st.markdown("Enter details below to generate a PDF weather forecast report.")
 
