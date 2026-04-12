@@ -16,11 +16,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the rest of your code
 COPY . .
 
-# Streamlit uses port 8501 by default
-EXPOSE 8501
+# Use port 80
+EXPOSE 80
 
 # Healthcheck to tell Azure the app is alive
-HEALTHCHECK CMD curl --fail http://localhost:8501/_stcore/health
+HEALTHCHECK CMD curl --fail http://localhost:80/_stcore/health
 
 # Command to run the app
-ENTRYPOINT ["streamlit", "run", "open_meteo/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+ENTRYPOINT ["streamlit", "run", "open_meteo/streamlit_app.py", "--server.port=80", "--server.address=0.0.0.0"]
