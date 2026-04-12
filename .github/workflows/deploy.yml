@@ -38,7 +38,6 @@ jobs:
       - name: Deploy to Container App
         uses: azure/container-apps-deploy-action@v1
         with:
-          appSourcePath: ${{ github.workspace }}
           acrName: ${{ secrets.REGISTRY_USERNAME }}
           containerAppName: meteoportfolio
           resourceGroup: meteo-data-pipeline
