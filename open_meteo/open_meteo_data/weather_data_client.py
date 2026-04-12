@@ -371,7 +371,7 @@ class WeatherDataClient():
                     loc='center')
 
             # set legend
-            fig.legend(['Temperature', 'Apparent temperature', 'Cloud cover', 'Total Precipitation'],
+            fig.legend(['Temperature', 'Feels like temperature', 'Cloud cover', 'Total Precipitation'],
                     loc='upper center',
                     bbox_to_anchor=(0.5, 0.1),
                     ncol=6,
@@ -579,7 +579,7 @@ class WeatherDataClient():
                     loc='center')
 
             # set legend
-            fig.legend(['Temperature', 'Apparent temperature', 'Cloud cover', 'Total Precipitation'],
+            fig.legend(['Temperature', 'Feels like temperature', 'Cloud cover', 'Total Precipitation'],
                     loc='upper center',
                     bbox_to_anchor=(0.5, 0.1),
                     ncol=6,
