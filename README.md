@@ -18,7 +18,7 @@ Python Institute : [PCEP™ – Certified Entry-Level Python Programmer](https:/
 
 ### 1. Bigquery - Global Warming Trend Analyzer
 
-**Tech Stack:** Python, Google BigQuery, SQL
+**Tech Stack:** Python | Google BigQuery | SQL
 
 In this project, I bridge the gap between cloud data warehousing and statistical analysis.
 
@@ -31,9 +31,9 @@ In this project, I bridge the gap between cloud data warehousing and statistical
 View detailed documentation & code:
 [Bigquery - Global Warming Trend Analyzer](./bigquery/)
 
-### 2. MeteoViz: 7-Day ICON Model Weather Visualizer
+### 2. Meteo Data Pipeline - Automated Weather Forecast Reporting Tool
 
-**Tech Stack:** Python, Requests, Matplotlib, Pandas, Fpdf
+**Tech Stack:** Python | Docker | Azure Container Apps | Open-Meteo API
 
 In this project, I created an automated tool to fetch, process, and visualize daily and hourly weather data from the Open-Meteo ICON model.
 
@@ -44,7 +44,7 @@ In this project, I created an automated tool to fetch, process, and visualize da
     - Generation of a structured PDF report featuring three distinct views: Tabular, Graphical, and a Combined overview.
 
 View detailed documentation & code:
-[Open_meteo - MeteoViz: 7-Day ICON Model Weather Visualizer](./open_meteo/)
+[Meteo Data Pipeline - Automated Weather Forecast Reporting Tool](./open_meteo/)
 
 
 ### 3. Next project
