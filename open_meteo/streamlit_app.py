@@ -109,7 +109,7 @@ if st.button("Generate Report", on_click=start_processing, disabled=button_disab
 
                     # Check if file was actually created
                     if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
-                        st.success()
+                        pass
                     else:
                         st.error("Could not generate PDF report. Please contact your IT support (check logs for details.)")
 
