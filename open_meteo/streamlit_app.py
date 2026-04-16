@@ -64,17 +64,17 @@ city = st.text_input(
 st.header("2. Report Options")
 report_type = st.selectbox(
     "Select Report Type",
-    ["7-Day Table (Daily)", "Hourly Graphs", "Combined (Table + Hourly Graphs)"]
+    ["Daily", "Hourly", "Combined (Daily + Hourly)"]
 )
 
 # --- 4. Dynamic Slider ---
-# Only show the slider if the user picks Graphs
+# Only show the slider if the user picks Hourly graphs
 ndays = 7
-if report_type == "Hourly Graphs":
+if report_type == "Hourly":
     ndays = st.slider("Select number of days for hourly data", 1, 7, 3)
-elif report_type == "7-Day Table (Daily)":
-    st.info("The table report is a standard 7-day forecast.")
-elif report_type == "Combined (Table + Hourly Graphs)":
+elif report_type == "Daily":
+    st.info("The daily report is a standard 7-day forecast.")
+elif report_type == "Combined (Daily + Hourly)":
     st.info("The combined report is a standard 7-day forecast.")
 
 # --- 5. Execution ---
@@ -89,7 +89,7 @@ if st.button("Generate Report", on_click=start_processing, disabled=button_disab
         st.session_state.pdf_path = None 
 
         try:
-            with st.spinner("Finding location and generating PDF report. This might take 60 to 120 seconds..."):
+            with st.spinner("Finding location and generating PDF report. This might take 60 seconds..."):
                 # Get coordinates ONLY when button is clicked
                 coordinates = geocoding.get_coordinates(city)
 
@@ -98,13 +98,13 @@ if st.button("Generate Report", on_click=start_processing, disabled=button_disab
                     
                 
                     # Route to the correct function based on selection
-                    if report_type == "7-Day Table (Daily)":
+                    if report_type == "Daily":
                         st.session_state.pdf_path = processor_weekly_table_report(city, lat, lon)
                         
-                    elif report_type == "Hourly Graphs":
+                    elif report_type == "Hourly":
                         st.session_state.pdf_path = processor_hourly_graph_report(city, lat, lon, ndays)
                         
-                    else: # Combined report (table + graphs)
+                    else: # Combined report (Daily + Hourly)
                         st.session_state.pdf_path = processor_combined_report(city, lat, lon)
 
                     # Check if file was actually created
