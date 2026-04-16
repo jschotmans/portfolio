@@ -9,6 +9,9 @@ from open_meteo_data.processor import (processor_weekly_table_report,
                                        )
 from open_meteo_data import geocoding
 
+#---------------------------
+# Define Callback functions
+#---------------------------
 
 # --- Define the Reset Function (The Callback) ---
 def reset_app():
@@ -16,8 +19,22 @@ def reset_app():
     st.session_state.city_input = ""
     st.session_state.pdf_path = None
 
+
+# --- Initialize session state ---
+if 'processing' not in st.session_state:
+    st.session_state.processing = False
+
+def start_processing():
+    st.session_state.processing = True
+
+
+#-----------------------------------------
+# Setup and Configuration of Streamlit app
+#-----------------------------------------
+
+
 # --- 0. PAGE CONFIG ---
-st.set_page_config(page_title="Open-Meteo Data Pipeline & Reporting Tool", page_icon="🌤️")
+st.set_page_config(page_title="Meteo Data Pipeline", page_icon="🌤️")
 
 # --- 1. INITIALIZE SESSION STATE ---
 if "pdf_path" not in st.session_state:
@@ -61,11 +78,13 @@ elif report_type == "Combined (Table + Hourly Graphs)":
     st.info("The combined report is a standard 7-day forecast.")
 
 # --- 5. Execution ---
-if st.button("Generate Report"):
-    if not city:
-        st.warning("Please enter a city name first.")
 
-    else:
+# The button is disabled if:
+# 1. The script is currently processing OR
+# 2. The city input is empty
+button_disabled = st.session_state.processing or not city
+
+if st.button("Generate Report", on_click=start_processing, disabled=button_disabled):
         # Reset previous path so old reports don't show up if this one fails
         st.session_state.pdf_path = None 
 
@@ -90,7 +109,7 @@ if st.button("Generate Report"):
 
                     # Check if file was actually created
                     if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
-                        st.success("PDF Report was generated successfully!")
+                        st.success()
                     else:
                         st.error("Could not generate PDF report. Please contact your IT support (check logs for details.)")
 
@@ -100,6 +119,9 @@ if st.button("Generate Report"):
                     
         except Exception as e:
             st.error(f"An error occurred: {e}")
+        
+        finally:
+            st.session_state.processing = False
 
 
 # --- 6. Download & restart ---
