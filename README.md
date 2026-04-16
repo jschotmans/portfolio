@@ -1,6 +1,6 @@
 # My portfolio: Data engineering and Analytics
 
-Welcome to my portfolio repository. On this page find my technical projects, focusing on data processing, cloud analytics, and statistical modeling.
+Welcome to my portfolio repository. On this page you find my technical projects, focusing on data processing, cloud analytics, and statistical modeling.
 
 Each project link below redirects to its own detailed README.md with more elaborate technical explanations, setup instructions, and visualizations.
 
