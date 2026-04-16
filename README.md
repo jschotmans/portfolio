@@ -84,7 +84,7 @@ View detailed documentation & code:
 
 - [x] Launch BigQuery - Global Warming Trend Analyzer
 
-- [x] Launch MeteoViz: 7-Day ICON Model Weather Visualizer 
+- [x] Launch Meteo Data Pipeline - Automated Weather Forecast Reporting Tool
 
 - [ ] Next project
 
