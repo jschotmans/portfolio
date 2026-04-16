@@ -66,8 +66,6 @@ class WeatherDataClient():
             "longitude": self.longitude,
             "daily": ["temperature_2m_max",
                       "temperature_2m_min",
-                      "apparent_temperature_max",
-                      "apparent_temperature_min",
                       "precipitation_sum",
                       "precipitation_hours",
                       "weather_code",
@@ -120,7 +118,7 @@ class WeatherDataClient():
 
   def generate_weekly_forecast_report_pdf(self):
     #------------------------
-    # processing weekly data 
+    # processing daily data 
     #------------------------
     try:
         logger.info(f"Processing weekly forecast report for {self.city_name}...")
@@ -171,8 +169,6 @@ class WeatherDataClient():
         dataframe_forecast_daily = dataframe_forecast_daily.rename(columns= {'time': 'Day',
                                                                                 'temperature_2m_max': 'Max temperature (°C)',
                                                                                 'temperature_2m_min': 'Min temperature (°C)',
-                                                                                'apparent_temperature_max': 'Max apparent temperature (°C)',
-                                                                                'apparent_temperature_min': 'Min apparent temperature (°C)',
                                                                                 'precipitation_sum': 'Total precipitation/day (mm)',
                                                                                 'precipitation_hours': 'Total hours of precipitation (h)',
                                                                                 'weather_code': 'Weather code (WMO)',
@@ -430,9 +426,9 @@ class WeatherDataClient():
         logger.info(f"Processing full weather report (weekly and hourly) for {self.city_name}...")
         logger.info("".center(80, '-'))
 
-    #-------------------------------------------
-    # part 1: processing weekly data for 7 days
-    #--------------------------------------------
+    #------------------------------------------
+    # part 1: processing daily data for 7 days
+    #------------------------------------------
 
         dataframe_forecast_daily = pd.DataFrame(self.weather_data['daily'])
 
@@ -479,8 +475,6 @@ class WeatherDataClient():
         dataframe_forecast_daily = dataframe_forecast_daily.rename(columns= {'time': 'Day',
                                                                                 'temperature_2m_max': 'Max temperature (°C)',
                                                                                 'temperature_2m_min': 'Min temperature (°C)',
-                                                                                'apparent_temperature_max': 'Max apparent temperature (°C)',
-                                                                                'apparent_temperature_min': 'Min apparent temperature (°C)',
                                                                                 'precipitation_sum': 'Total precipitation/day (mm)',
                                                                                 'precipitation_hours': 'Total hours of precipitation (h)',
                                                                                 'weather_code': 'Weather code (WMO)',
