@@ -45,12 +45,11 @@ This is an example output of an hourly weather forecast report (number of days =
 
 ![open-meteo/example_output/20260416_hourly_weather_report_Rome.png](example_output/20260416_hourly_weather_report_Rome.png?raw=true)
 
-To start a new search, the user presses first the restart button to empty the input field.
 
 ## 4. HOW IT WORKS
 - Graphical User Interface: the streamlit package is used to create the look and feel of the web application.
 - Fetching: When the user enters a valid location and presses the button Generate Report in the web application, the geopy package calculates the coordinates (LAT LON format) for the given location.
-- Processing: The class weather_data_client performs an Open-Meteo API request using the received coordinates and builds
+- Processing: The class WeatherDataClient() in weather_data_client.py performs an Open-Meteo API request using the received coordinates and builds
 the selected weather forecast report.
 - Download: A message is shown to the user when the report is ready for download. If an error occurred, a notification is sent to the screen.
 
