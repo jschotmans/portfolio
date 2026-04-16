@@ -1,8 +1,8 @@
 # My portfolio: Data engineering and Analytics
 
-Welcome to my central portfolio repository. This space showcases my technical projects, focusing on data processing, cloud analytics, and statistical modeling.
+Welcome to my portfolio repository. On this page find my technical projects, focusing on data processing, cloud analytics, and statistical modeling.
 
-Each project link below redirects to its own detailed README.md with deep-dive technical explanations, setup instructions, and visualizations.
+Each project link below redirects to its own detailed README.md with more elaborate technical explanations, setup instructions, and visualizations.
 
 
 
@@ -35,13 +35,14 @@ View detailed documentation & code:
 
 **Tech Stack:** Python | Docker | Azure Container Apps | Open-Meteo API
 
-In this project, I created an automated tool to fetch, process, and visualize daily and hourly weather data from the Open-Meteo ICON model.
+In this project, I created a cloud-based web application where the user can download 3 different types of weather forecast reports (daily, hourly and combined) for a given location.
 
-- **The Goal:** To automate the transformation of raw meteorological data into high-resolution weather reports. By leveraging the ICON global model via the Open-Meteo API, this tool provides users with actionable insights through a combination of daily tabular summaries and hourly time-series visualizations, all compiled into shareable PDFs.
+- **The Goal:** To automate the transformation of raw meteorological data into usable weather reports. By using the German ICON global model via the Open-Meteo API, this tool provides users with insights through a combination of daily, hourly or combined weather forecast reports, all compiled into shareable PDFs.
 - **Key Features:** 
-    - Automated retrieval of real-time daily and hourly forecasts using a meteorological model.
-    - Transformation of time-series data into intuitive 7-day tables and hourly trend graphs.
-    - Generation of a structured PDF report featuring three distinct views: Tabular, Graphical, and a Combined overview.
+    - Automated retrieval of real-time weather forecast data using the Open-Meteo API.
+    - Transformation of time-series data into an intuitive 7-day table and hourly weather graphs.
+    - Generation of a structured PDF report featuring three distinct views: Daily, Hourly, and a Combined overview.
+    - Hosted as a Streamlit application within an Azure Container App.
 
 View detailed documentation & code:
 [Meteo Data Pipeline - Automated Weather Forecast Reporting Tool](./open_meteo/)
