@@ -37,7 +37,7 @@ This is a printscreen of the GUI of the web application
 
 The user can select between 3 different weather forecast report types.
 
-This is an example output of daily weather forecast report for Korenmarkt, Gent (Belgium) on 16 April 2026.
+This is an example output of daily weather forecast report for Korenmarkt, Gent on 16 April 2026.
 
 ![open-meteo/example_output/20260416_daily_weather_report_Gent.png](example_output/20260416_daily_weather_report_Gent.png?raw=true)
 
