@@ -89,7 +89,7 @@ if st.button("Generate Report", on_click=start_processing, disabled=button_disab
         st.session_state.pdf_path = None 
 
         try:
-            with st.spinner("Finding location and generating PDF report. This might take 60 seconds..."):
+            with st.spinner("Finding location and generating PDF report. This might take 20 seconds..."):
                 # Get coordinates ONLY when button is clicked
                 coordinates = geocoding.get_coordinates(city)
 
