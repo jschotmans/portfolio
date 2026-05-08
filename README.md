@@ -8,6 +8,8 @@ Each project link below redirects to its own detailed README.md with more elabor
 
 ## Certifications
 
+Microsoft : [Microsoft Certified: Azure Fundamentals](https://learn.microsoft.com/api/credentials/share/en-gb/JeroenSchotmans-8478/985533F0711CA0B?sharingId=D29D2885E44E4A52)
+
 Python Institute : [PCAP™ – Certified Associate Python Programmer](https://verify.openedg.org/?id=q2CL.efEU.Abrw)
 
 Python Institute : [PCEP™ – Certified Entry-Level Python Programmer](https://verify.openedg.org/?id=OMpz.mJPu.Zmkt)
