@@ -84,7 +84,7 @@ View detailed documentation & code:
 
 ## Road Map
 
-- [x] Launch BigQuery - Global Warming Trend Analyzer
+- [x] Launch Bigquery - Global Warming Trend Analyzer
 
 - [x] Launch Meteo Data Pipeline - Automated Weather Forecast Reporting Tool
 
