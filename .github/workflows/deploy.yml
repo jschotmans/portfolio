@@ -45,3 +45,4 @@ jobs:
           resourceGroup: weather-forecasting
           imageToDeploy: ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }}
           containerAppEnvironment: openmeteo-env
+          targetPort: 80
