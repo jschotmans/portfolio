@@ -39,6 +39,8 @@ jobs:
         uses: azure/container-apps-deploy-action@v1
         with:
           acrName: ${{ secrets.REGISTRY_USERNAME }}
+          acrUsername: ${{ secrets.REGISTRY_USERNAME }}
+          acrPassword: ${{ secrets.REGISTRY_PASSWORD }}
           containerAppName: openmeteo-webapp
           resourceGroup: weather-forecasting
           imageToDeploy: ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }}
