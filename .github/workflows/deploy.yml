@@ -42,7 +42,7 @@ jobs:
           acrUsername: ${{ secrets.REGISTRY_USERNAME }}
           acrPassword: ${{ secrets.REGISTRY_PASSWORD }}
           containerAppName: openmeteo-webapp
-          resourceGroup: weather-forecasting
+          resourceGroup: meteodata-pipeline
           imageToDeploy: ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }}
           containerAppEnvironment: openmeteo-env
           targetPort: 80
