@@ -4,8 +4,7 @@ import matplotlib.pyplot as plt
 import datetime as dt
 from matplotlib.ticker import MaxNLocator
 from matplotlib.lines import Line2D
-from kaggle.kaggle_data.connect_to_az_sql_db import get_azure_sql_data 
-
+from connect_to_az_sql_db import get_azure_sql_data
 
 
 class ElectricityPriceAnalyzer:
