@@ -32,5 +32,5 @@ lib/
 #Specific to kaggle project
 
 input_data/
-kaggle/output/
+output/
 terraform_templates/
