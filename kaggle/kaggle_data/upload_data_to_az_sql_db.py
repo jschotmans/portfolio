@@ -1,7 +1,6 @@
 import pandas as pd
 from sqlalchemy import create_engine
 import urllib
-import os #--> this module can be removed
 
 # Libraries for Azure Key Vault
 from azure.identity import DefaultAzureCredential
