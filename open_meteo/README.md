@@ -1,7 +1,6 @@
 # Meteo Data Pipeline - Automated Weather Forecast Reporting Tool
 
 ## 1. DESCRIPTION
-
 This cloud-based web application allows a user to download three different types of 
 weather forecast reports. The program fetches meteorological data from Open-Meteo API,
 using the German DWD ICON model.
