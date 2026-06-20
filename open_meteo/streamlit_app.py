@@ -67,19 +67,26 @@ report_type = st.selectbox(
     ["Daily", "Hourly", "Combined (Daily + Hourly)"]
 )
 
-# --- 4. Dynamic Slider ---
+# --- 4. Logic for Disabling UI ---
+# Calculate this upfront so it can be used for both the hourly slider and the generate button
+is_disabled = st.session_state.processing or not city
+
+
+# --- 5. Dynamic Slider ---
 # Only show the slider if the user picks Hourly graphs
 ndays = 7
 if report_type == "Hourly":
-    ndays = st.slider("Select number of days for hourly data", 1, 7, 3)
+    # Pass the disabled parameter here
+    ndays = st.slider("Select number of days for hourly data", 
+                      1, 7, 3,
+                      disabled=is_disabled)
 elif report_type == "Daily":
     st.info("The daily report is a standard 7-day forecast.")
 elif report_type == "Combined (Daily + Hourly)":
     st.info("The combined report is a standard 7-day forecast.")
 
-# --- 5. Execution ---
-
-# The button is disabled if:
+# --- 6. Execution ---
+# The generate button and hourly slider are disabled if:
 # 1. The script is currently processing OR
 # 2. The city input is empty
 button_disabled = st.session_state.processing or not city
@@ -124,7 +131,7 @@ if st.button("Generate Report", on_click=start_processing, disabled=button_disab
             st.session_state.processing = False
 
 
-# --- 6. Download & restart ---
+# --- 7. Download & restart ---
 # If a PDF path exists in our "memory" (session_state), show the download button
 if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
     st.divider() # Adds a visual line
