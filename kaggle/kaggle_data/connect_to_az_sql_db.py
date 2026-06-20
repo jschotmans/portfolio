@@ -47,7 +47,7 @@ def get_azure_sql_data():
         with engine.connect() as conn:
             # Access the underlying pyodbc cursor to set arraysize
             cursor = conn.connection.cursor()
-            cursor.arraysize = 20000  # Fetch 20000 rows at a time instead of the default (usually 1)
+            cursor.arraysize = 15000  # Fetch 15000 rows at a time instead of the default (usually 1)
             
             cursor.execute(query)
             rows = cursor.fetchall()
