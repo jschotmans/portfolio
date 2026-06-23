@@ -2,9 +2,19 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 import datetime as dt
+import logging
 from matplotlib.ticker import MaxNLocator
 from matplotlib.lines import Line2D
 from connect_to_az_sql_db import get_azure_sql_data
+
+
+# Get the logger configuration from main.py
+logger = logging.getLogger(__name__)
+
+
+#--------------------------------------
+# define class ElectricityProceAnalyzer
+#--------------------------------------
 
 
 class ElectricityPriceAnalyzer:
@@ -20,6 +30,9 @@ class ElectricityPriceAnalyzer:
                         ):
 
     try:
+
+      logger.info(f"Processing interannual line graph for state {chosen_state}...")
+
       # 1. Make copy of the sql_df
       sql_df = self.sql_df.copy()
 
@@ -30,7 +43,7 @@ class ElectricityPriceAnalyzer:
       return self.__visualisation_interannual_trend(df_filtered, chosen_state)
 
     except Exception as e:
-      print(f'An unexpected error occured during state filtering for interannual trend analysis: {e}.')
+      logger.info(f'An unexpected error occured during state filtering for interannual trend analysis: {e}.')
 
 
   def __visualisation_interannual_trend(self,
@@ -128,16 +141,13 @@ class ElectricityPriceAnalyzer:
                 'Source:\nU.S. Electricity Prices dataset available on Kaggle [https://www.kaggle.com/datasets/alistairking/electricity-prices]\nReal Price adjusted for inflation/deflation using The Consumer Price Index for All Urban Consumers [https://fred.stlouisfed.org/series/CPIAUCSL]',
                 color='gray', style='italic', fontsize=9)
 
-      # Save the graph to jpeg-format >> always written BEFORE plt.show()
-      save_path = f'./output/lineplot_{chosen_state}.jpeg' # new save_path for testing purpose
-      plt.savefig(save_path, format = 'jpeg', dpi = 300, bbox_inches = 'tight')
-      plt.close()
 
-      print(f'\nINFO: The graph for {chosen_state} was created successfully.\n')
+      logger.info(f'\nINFO: The line graph for {chosen_state} was created successfully.\n')
 
+      return g #return the FacetGrid object with all modifications
 
     except Exception as e:
-      print(f'An unexpected error occured during data visualisation of interannual trend: {e}.')
+      logger.info(f'An unexpected error occured during data visualisation of interannual trend: {e}.')
 
 
 
@@ -147,6 +157,9 @@ class ElectricityPriceAnalyzer:
                           ):
 
     try:
+
+      logger.info(f"Processing interseasonal heatmap for state {chosen_state} - {chosen_sector} sector...")
+
       # 1. Make copy of the sql_df
       sql_df = self.sql_df.copy()
 
@@ -161,7 +174,7 @@ class ElectricityPriceAnalyzer:
 
 
     except Exception as e:
-      print(f'An unexpected error occured during state/sector filtering for interseasonal trend analysis: {e}.')
+      logger.info(f'An unexpected error occured during state/sector filtering for interseasonal trend analysis: {e}.')
 
   def __visualisation_interseasonal_trend(self,
                       df: pd.DataFrame,
@@ -236,15 +249,14 @@ class ElectricityPriceAnalyzer:
 
       plt.tight_layout(rect=[0.05, 0, 1, 0.93])
 
-      # Save the graph to jpeg-format >> always written BEFORE plt.show()
-      save_path = f'./output/heatmap_{chosen_state}_{chosen_sector}.jpeg' #new save path
-      plt.savefig(save_path, format = 'jpeg', dpi = 300, bbox_inches = 'tight')
-      plt.close()
+      logger.info(f'\nINFO: The heatmap for {chosen_state} (sector: {chosen_sector}) was created successfully.\n')
 
-      print(f'\nINFO: The heatmap for {chosen_state} (sector: {chosen_sector}) was created successfully.\n')
+      #Store hidden active canvas in variable current_heatmap
+      current_heatmap = plt.gcf()
+      return current_heatmap
 
     except Exception as e:
-       print(f'An unexpected error occured during data visualisation of interseasonal trend: {e}.')
+       logger.info(f'An unexpected error occured during data visualisation of interseasonal trend: {e}.')
 
 
 
@@ -254,6 +266,8 @@ class ElectricityPriceAnalyzer:
                     ):
 
     try:
+
+      logger.info(f"Processing state ranking barchart for {chosen_sector} sector ({chosen_year})...")
 
       # 1. Use the pre-calculated data from your SQL View
       df = self.sql_df.copy()
@@ -288,7 +302,7 @@ class ElectricityPriceAnalyzer:
 
 
     except Exception as e:
-      print(f'An unexpected error occured during the processing of state ranking: {e}.')
+      logger.info(f'An unexpected error occured during the processing of state ranking: {e}.')
 
   def __visualisation_state_ranking(self,
                       summary: pd.DataFrame,
@@ -396,32 +410,27 @@ class ElectricityPriceAnalyzer:
 
       plt.tight_layout(rect=[0, 0.05, 1, 0.92])
 
-      # Save the barchart to jpeg-format >> always written BEFORE plt.show()
-      save_path = f'./output/barchart_{chosen_sector}_{chosen_year}.jpeg' #new save path
-      plt.savefig(save_path, format = 'jpeg', dpi = 300, bbox_inches = 'tight')
+      logger.info(f'\nINFO: The barchart for {chosen_sector} ({chosen_year}) was created successfully.\n')
 
-      print(f'\nINFO: The barchart for {chosen_sector} ({chosen_year}) was created successfully.\n')
-
-      plt.tight_layout()
-      plt.close()
+    #Store hidden active canvas in variable current_barchart
+      current_barchart = plt.gcf()
+      return current_barchart
+    
 
     except Exception as e:
-      print(f'An unexpected error occured during the visualisation of state ranking: {e}.')
+      logger.info(f'An unexpected error occured during the visualisation of state ranking: {e}.')
 
 
 
 if __name__ == '__main__':
-  import time
 
   #test data  
   state_selection = ['Hawaii', 'Texas', 'Louisiana', 'Washington']
   sector_selection = ['residential', 'commercial', 'industrial', 'transportation']
   year_selection = [2002, 2007, 2016, 2022]
 
-  print("Fetching data...")
-  start = time.time()
   sql_df = get_azure_sql_data()
-  print("Fetched data. Took:", (time.time() - start), "s")
+
   analyzer = ElectricityPriceAnalyzer(sql_df=sql_df)
 
   for i in range(len(state_selection)):
