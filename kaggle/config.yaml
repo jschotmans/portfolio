@@ -1,0 +1,7 @@
+
+#Project File Paths:
+paths:
+  input_path: 'kaggle/kaggle_data'
+  output_path_interannual: 'output/interannual_graphs'
+  output_path_interseasonal: 'output/interseasonal_heatmaps'
+  output_path_state_ranking: 'output/state_ranking_barcharts'
