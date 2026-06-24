@@ -4,7 +4,7 @@ from pathlib import Path
 
 # Calculate the Project Root (the file is 2 levels deep: root/package/file.py)
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-LOG_FILE_PATH = PROJECT_ROOT / "application.log"
+LOG_FILE_PATH = PROJECT_ROOT / "open_meteo_application.log"
 
 def setup_logging() -> logging.Logger:
     """
