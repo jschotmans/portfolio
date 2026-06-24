@@ -3,10 +3,10 @@ import sys
 from datetime import date
 
 # --- Custom Imports ---
-from logger_setup import setup_logging
-from config_loader import load_config, get_project_root
-from connect_to_az_sql_db import get_azure_sql_data
-from electricity_price_analyzer import ElectricityPriceAnalyzer
+from kaggle.kaggle_data.logger_setup import setup_logging
+from kaggle.kaggle_data.config_loader import load_config, get_project_root
+from kaggle.kaggle_data.connect_to_az_sql_db import get_azure_sql_data
+from kaggle.kaggle_data.electricity_price_analyzer import ElectricityPriceAnalyzer
 
 
 def processor_interannual_trend(chosen_state: str):
