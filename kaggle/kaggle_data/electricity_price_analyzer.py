@@ -5,7 +5,7 @@ import datetime as dt
 import logging
 from matplotlib.ticker import MaxNLocator
 from matplotlib.lines import Line2D
-from connect_to_az_sql_db import get_azure_sql_data
+from kaggle.kaggle_data.connect_to_az_sql_db import get_azure_sql_data
 
 
 # Get the logger configuration from main.py
