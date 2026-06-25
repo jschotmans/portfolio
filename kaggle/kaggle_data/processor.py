@@ -50,16 +50,16 @@ def processor_interannual_trend(chosen_state: str):
         #-----------------------------
 
         #retrieve interannual line graph
-        line_graph = analyzer.interannual_trend(chosen_state)
+        fig = analyzer.interannual_trend(chosen_state)
 
         #define file name
         line_graph_name = f'line_graph_{chosen_state}_generated_on_{date.today()}.pdf'
         line_graph_path = output_interannual_trend / line_graph_name
 
         #save the file
-        line_graph.savefig(line_graph_path)
+        fig.savefig(line_graph_path)
 
-        return line_graph_path #return line_graph_path so streamlit_app knows where to find it
+        return line_graph_path, fig #return line_graph_path and fig so streamlit_app knows where to find it
 
         
     except Exception as e:
@@ -113,16 +113,16 @@ def processor_interseasonal_trend(chosen_state: str,
         #-----------------------------
 
         #retrieve interseasonal heatmap
-        heatmap = analyzer.interseasonal_trend(chosen_state, chosen_sector)
+        fig = analyzer.interseasonal_trend(chosen_state, chosen_sector)
 
         #define file name
         heatmap_name = f'heatmap_{chosen_state}_generated_on_{date.today()}.pdf'
         heatmap_path = output_intersasonal_trend / heatmap_name
 
         #save the file
-        heatmap.savefig(heatmap_path)
+        fig.savefig(heatmap_path)
 
-        return heatmap_path #return heatmap_path so streamlit_app knows where to find it
+        return heatmap_path, fig #return heatmap_path and fig so streamlit_app knows where to find it
 
         
     except Exception as e:
@@ -176,16 +176,16 @@ def processor_state_ranking(chosen_year: int,
         #------------------------------
 
         #retrieve state ranking barchart
-        barchart = analyzer.state_ranking(chosen_year, chosen_sector)
+        fig = analyzer.state_ranking(chosen_year, chosen_sector)
 
         #define file name
         barchart_name = f'barchart_{chosen_year}_generated_on_{date.today()}.pdf'
         barchart_path = output_state_ranking / barchart_name
 
         #save the file
-        barchart.savefig(barchart_path)
+        fig.savefig(barchart_path)
 
-        return barchart_path #return barchart_path so streamlit_app knows where to find it
+        return barchart_path, fig #return barchart_path and fig so streamlit_app knows where to find it
 
         
     except Exception as e:
