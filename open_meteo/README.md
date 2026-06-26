@@ -34,7 +34,7 @@ This is a printscreen of the GUI of the web application
 
 ![open-meteo/example_output/printscreen_gui_webapp.png](example_output/printscreen_gui_webapp.png?raw=true)
 
-The user can select between 3 different weather forecast report types.
+The user can choose between 3 different weather forecast report types.
 
 This is an example output of daily weather forecast report for Korenmarkt, Gent on 16 April 2026.
 
