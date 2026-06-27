@@ -159,13 +159,13 @@ YEARS = list(range(2001, 2023))
 help_texts = {
     'analysis over time': "**Interannual Trend**: View how electricity prices have changed year-by-year for a specific state.",
     'analysis through seasonality': "**Seasonality**: Analyze price fluctuations across different months to identify seasonal patterns for a specific state/sector combination.",
-    'state ranking': "**State Ranking**: Compare all 50 states for a specific year and sector to see which had the highest/lowest prices."
+    'state ranking': "**State Ranking**: Compare all 50 states for a specific year and sector to see which had the highest/lowest price changes."
 }
 
 # 2. Style your header area
 st.header("Type of Analysis")
 analysis_type = st.selectbox(
-    "Choose the type of analysis you wish to perform:",
+    "Analysis:",
     options=list(help_texts.keys()),
     index=None,  
     placeholder="Please select an analysis type",
@@ -195,7 +195,7 @@ if analysis_type:
 
     # Logic based on selection
     if analysis_type == 'analysis over time':
-        chosen_state = st.selectbox("Select a State:", 
+        chosen_state = st.selectbox("State:", 
                                     options=STATES, 
                                     index=None, 
                                     placeholder="Please choose a state",
@@ -208,7 +208,7 @@ if analysis_type:
     elif analysis_type == 'analysis through seasonality':
         col1, col2 = st.columns(2)
         with col1:
-            chosen_state = st.selectbox("Select a State:", 
+            chosen_state = st.selectbox("State:", 
                                         options=STATES, 
                                         index=None, 
                                         placeholder="Please choose a state",
@@ -216,7 +216,7 @@ if analysis_type:
                                         key=f"state_season_{st.session_state.reset_counter}" #Streamlit requires unique key to reset input field
                                         )
         with col2:
-            chosen_sector = st.selectbox("Select a Sector:", 
+            chosen_sector = st.selectbox("Sector:", 
                                          options=SECTORS, 
                                          index=None, 
                                          placeholder="Please choose a sector",
@@ -229,7 +229,7 @@ if analysis_type:
     elif analysis_type == 'state ranking':
         col1, col2 = st.columns(2)
         with col1:
-            chosen_year = st.selectbox("Select a Year:", 
+            chosen_year = st.selectbox("Year:", 
                                        options=YEARS, 
                                        index=None, 
                                        placeholder="Please choose a year",
@@ -237,7 +237,7 @@ if analysis_type:
                                        key=f"year_rank_{st.session_state.reset_counter}" #Streamlit requires unique key to reset input field
                                        )
         with col2:
-            chosen_sector = st.selectbox("Select a Sector:", 
+            chosen_sector = st.selectbox("Sector:", 
                                          options=SECTORS, 
                                          index=None, placeholder="Please choose a sector",
                                          disabled=st.session_state.processing,
