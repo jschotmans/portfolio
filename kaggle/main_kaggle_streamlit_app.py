@@ -10,6 +10,7 @@ if str(root_dir) not in sys.path:
     sys.path.append(str(root_dir))
 
 
+
 import streamlit as st
 import os
 
@@ -19,302 +20,81 @@ from kaggle.kaggle_data.processor import (processor_interannual_trend,
                                         processor_state_ranking
                                         )   
 
-# --- 1. THEME SELECTION (Top Left Corner) ---
-# 2. DEFINE THE DARK THEME ONLY
-dark_theme = {
-    "bg": "#0E1117",
-    "text": "#FAFAFA",
-    "sub": "#E0E0E0",  # Bright off-white
-    "border": "#3d444d"
-}
+# --- 1. ROBUST CSS LOADING FUNCTION ---
+def load_css(file_path):
+    # This finds the folder where main.py lives, then looks for the subfolder
+    css_file = Path(__file__).parent / file_path
+    if css_file.exists():
+        with open(css_file) as f:
+            st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
+    else:
+        st.error(f"CSS file not found at: {css_file}")
 
-# 3. THEME SELECTION DROPDOWN (Top Left)# 3. THEME SELECTION DROPDOWN (Top Left)
+
+#def local_css(file_name):
+    # This reads the CSS file and injects it into the app
+#    with open(file_name) as f:
+#        st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
+
+# 1. Load the external CSS file
+load_css("styling/style_kaggle_webapp.css")
+
+# --- THEME SELECTION ---
 col_theme, _ = st.columns([0.2, 0.8])
 with col_theme:
-    theme_mode = st.selectbox(
-        "Mode",
-        options=["Default", "Dark"],
-        index=0
-    )
+    theme_mode = st.selectbox("Mode", options=["Light", "Dark"], index=0)
 
-# 4. APPLY THEME CSS
+# --- DYNAMIC VARIABLE INJECTION ---
+# We only inject the COLORS here. The "Style" is handled by the .css file.
 if theme_mode == "Dark":
-    t = dark_theme
-    st.markdown(f"""
+    st.markdown("""
         <style>
-        /* A. Main App Background & Text */
-        .stApp {{
-            background-color: {t['bg']} !important;
-            color: {t['text']} !important;
-        }}
-
-        /* B. SELECTBOX (CLOSED STATE) */
-        .stSelectbox div[data-baseweb="select"] > div {{
-            background-color: {t['bg']} !important;
-            color: {t['text']} !important;
-            border: 1px solid {t['border']} !important;
-        }}
-        
-        .stSelectbox div[data-baseweb="select"] span {{
-            color: {t['text']} !important;
-        }}
-
-        /* FIX FOR THE DROPDOWN ARROW */
-        div[data-baseweb="select"] svg {{
-            fill: {t['text']} !important;
-            color: {t['text']} !important;
-        }}
-
-        /* C. FIX FOR PLACEHOLDERS (HIGH VISIBILITY) */
-        div[data-baseweb="select"] > div:first-child > div {{
-            color: {t['sub']} !important;
-            -webkit-text-fill-color: {t['sub']} !important;
-            opacity: 1 !important;
-        }}
-
-        div[data-baseweb="select"] [aria-hidden="true"] {{
-            color: {t['sub']} !important;
-            -webkit-text-fill-color: {t['sub']} !important;
-            opacity: 1 !important;
-        }}
-
-        [data-baseweb="popover"] input::placeholder {{
-            color: {t['sub']} !important;
-            -webkit-text-fill-color: {t['sub']} !important;
-            opacity: 1 !important;
-        }}
-
-        /* D. DROPDOWN LIST (OPEN STATE) */
-        [data-baseweb="popover"] [role="listbox"] {{
-            background-color: {t['bg']} !important;
-            border: 1px solid {t['border']} !important;
-        }}
-
-        [data-baseweb="popover"] li {{
-            background-color: {t['bg']} !important;
-            color: {t['text']} !important;
-        }}
-
-        [data-baseweb="popover"] li:hover {{
-            background-color: {t['border']} !important; 
-            color: {t['text']} !important;
-        }}
-
-        /* E. GENERAL UI */
-        h1, h2, h3, h4, h5, h6, p, label {{
-            color: {t['text']} !important;
-        }}
-        
-        hr {{ border-color: {t['sub']} !important; opacity: 0.3; }}
-
-        /* F. SPINNER FIX (SMOOTH WHITE COMET - NO FLICKER) */
-        
-        /* 1. Define a smoother animation */
-        @keyframes smooth-spin {{
-            from {{ transform: rotate(0deg); }}
-            to {{ transform: rotate(360deg); }}
-        }}
-
-        /* 2. Target the spinner element */
-        div[data-testid="stSpinner"] > div {{
-            border: none !important;
-            width: 40px !important;
-            height: 40px !important;
-            border-radius: 50% !important;
-            
-            /* The solid white comet gradient */
-            background: conic-gradient(from 0deg, transparent 50%, #FFFFFF 100%) !important;
-            
-            /* The mask to create the thick ring shape */
-            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #fff 0) !important;
-            mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #fff 0) !important;
-            
-            /* --- THE FLICKER FIXES --- */
-            will-change: transform !important;       /* Tells browser to use GPU */
-            backface-visibility: hidden !important;  /* Prevents painting glitches */
-            -webkit-backface-visibility: hidden !important;
-            transform-style: preserve-3d !important;
-            
-            /* Smooth rotation */
-            animation: smooth-spin 0.9s linear infinite !important;
-            
-            /* Subtle glow that doesn't cause lag */
-            box-shadow: 0 0 8px rgba(255, 255, 255, 0.3) !important;
-        }}
-
-        /* 3. Text styling */
-        div[data-testid="stSpinner"] {{
-            color: #FFFFFF !important;
-            font-family: inherit !important;
-            font-weight: 600 !important;
-            display: flex !important;
-            align-items: center !important;
-            gap: 15px !important;
-        }}
-
-        /* G. BUTTONS FIX FOR DARK MODE */
-
-        /* 1. GENERATE (Primary) - DISABLED STATE */
-        button[kind="primary"]:disabled {{
-            background-color: #000000 !important;
-            background-image: none !important;
-            color: #888888 !important;
-            -webkit-text-fill-color: #888888 !important;
-            border: 1px solid #333333 !important;
-            opacity: 1 !important;
-            cursor: not-allowed !important;
-        }}
-
-        /* 2. GENERATE & DOWNLOAD - ENABLED STATE */
-        button[kind="primary"]:not(:disabled), 
-        div[data-testid="stDownloadButton"] button {{
-            color: white !important;
-            -webkit-text-fill-color: white !important;
-            border: 1px solid white !important;
-            background-color: transparent !important;
-            background-image: none !important;
-            transition: all 0.3s ease;
-        }}
-
-        /* 3. GENERATE & DOWNLOAD - HOVER (Turn Green) */
-        button[kind="primary"]:not(:disabled):hover, 
-        div[data-testid="stDownloadButton"] button:hover {{
-            background-color: #1E5128 !important; 
-            border-color: #1E5128 !important;
-            color: white !important;
-            -webkit-text-fill-color: white !important;
-        }}
-
-        /* --- 4. RESTART BUTTON (Secondary) --- */
-        
-        /* Default State: Black Background + White Text */
-        button[kind="secondary"] {{
-            background-color: #000000 !important;
-            background-image: none !important;
-            color: white !important;
-            -webkit-text-fill-color: white !important;
-            border: 1px solid white !important;
-            transition: all 0.3s ease;
-        }}
-
-        /* Hover & Click State: White Background + Black Text */
-        button[kind="secondary"]:hover,
-        button[kind="secondary"]:active {{
-            background-color: white !important;
-            background-image: none !important;
-            color: black !important;
-            -webkit-text-fill-color: black !important; /* Forces black text */
-            border-color: white !important;
-        }}
-
-        /* H. FOOTER FIX (LIGHT BLUE CAPTION) */
-        
-        /* Targets the text inside st.caption */
-        .stCaption {{
-            color: #24ffee !important; /* Sky Blue */
-            font-size: 0.9rem !important;
-            opacity: 1 !important;
-        }}
-
-        /* Targets the hyperlink specifically so it is also Light Blue */
-        .stCaption a {{
-            color: #24ffee !important;
-            text-decoration: underline !important;
-            font-weight: 500 !important;
-        }}
-
-        .stCaption a:hover {{
-            color: #ADD8E6 !important; /* Slightly lighter blue on hover */
-        }}
+        :root {
+            --bg-color: #0E1117;
+            --text-color: #FAFAFA;
+            --sub-color: #E0E0E0;
+            --border-color: #3d444d;
+            --primary-green: #1E5128;
+                
+            --footer-blue: #24ffee/* Spinner Variables - Dark */
+            --spinner-color: #FFFFFF;
+            --spinner-glow: rgba(255, 255, 255, 0.3);
+                
+            /* Spinner - Comet Look */
+            --spinner-size: 20px;
+            --spinner-bg: conic-gradient(from 0deg, transparent 50%, #FFFFFF 100%);
+            --spinner-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #fff 0);
+            --spinner-border: none;
+            --spinner-animation: smooth-spin 0.9s linear infinite;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+else:
+    st.markdown("""
+        <style>
+        :root {
+            --bg-color: #FFFFFF;
+            --text-color: #262730;
+            --sub-color: #666666;
+            --border-color: #d3d3d3;
+            --primary-green: #2E8B57;
+            --footer-blue: #0000FF;
+                
+            /* Spinner Variables - Light */
+            --spinner-color: #000000;
+            --spinner-glow: rgba(0, 0, 0, 0.1);
+                
+            /* Spinner - Standard Small Black Look */
+            --spinner-size: 20px;
+            --spinner-bg: none;
+            --spinner-mask: none;
+            --spinner-border: 2px solid rgba(0,0,0,0.1);
+            --spinner-border-top: 2px solid #000000;
+            --spinner-icon-anim: smooth-spin 0.6s linear infinite;
+        }
         </style>
     """, unsafe_allow_html=True)
 
-
-# --- 4. YOUR EXISTING TITLE & APP LOGIC STARTS HERE ---
-# st.title("Kaggle Data Pipeline") ...
-
-
-# --- SET SCROLLBAR VISISBLE IN SELECTION BOXES ---
-st.markdown("""
-    <style>
-    /* 1. Force the container to always show the scrollbar gutter */
-    [data-baseweb="popover"] [role="listbox"] {
-        overflow-y: scroll !important;
-    }
-
-    /* 2. Target any scrollbar that appears inside a popover (dropdown) */
-    [data-baseweb="popover"] *::-webkit-scrollbar {
-        width: 14px !important; /* Wider, like a sidebar */
-        display: block !important;
-    }
-
-    /* 3. The Track (the background of the sidebar) */
-    [data-baseweb="popover"] *::-webkit-scrollbar-track {
-        background: #eeeeee !important; 
-        border-radius: 0px !important;
-        box-shadow: inset 0 0 5px grey !important; /* Gives it depth */
-    }
-
-    /* 4. The Thumb (the moving bar) */
-    [data-baseweb="popover"] *::-webkit-scrollbar-thumb {
-        background: #0072B2 !important; /* Blue to match your theme */
-        border-radius: 0px !important;
-    }
-
-    /* 5. Hover effect on the scrollbar handle */
-    [data-baseweb="popover"] *::-webkit-scrollbar-thumb:hover {
-        background: #005a8d !important;
-    }
-
-    /* Firefox Support */
-    [data-baseweb="popover"] * {
-        scrollbar-width: thick !important;
-        scrollbar-color: #0072B2 #eeeeee !important;
-    }
-    </style>
-""", unsafe_allow_html=True)
-
-
-# --- CUSTOM CSS FOR BUTTON COLORS ---
-st.markdown("""
-    <style>
-    /* --- 1. GENERATE BUTTON (Primary) --- */
-    
-    /* When NOT READY (Disabled) */
-    button[kind="primary"]:disabled {
-        background-color: #f0f2f6 !important; /* Standard Gray */
-        color: #a0a0a0 !important; /* Muted Text */
-        border-color: #d3d3d3 !important;
-        cursor: not-allowed;
-    }
-    
-    /* When READY (Enabled) - TURN GREEN IMMEDIATELY */
-    button[kind="primary"]:not(:disabled) {
-        background-color: #1E5128 !important; /* Dark Green */
-        color: white !important;
-        border-color: #1E5128 !important;
-        transition: transform 0.2s ease;
-    }
-
-    /* Optional: Slight pulse or shadow when ready to click, but no color change */
-    button[kind="primary"]:not(:disabled):hover {
-        opacity: 0.9; /* Slight brightness change just for feedback */
-        transform: scale(1.01);
-    }
-
-    /* --- 2. DOWNLOAD BUTTON (Stays Green on Hover) --- */
-    div[data-testid="stDownloadButton"] button:hover {
-        background-color: #1E5128 !important;
-        color: white !important;
-    }
-
-    /* --- 3. RESTART BUTTON (Secondary) --- */
-    button[kind="secondary"]:hover {
-        background-color: #f0f2f6 !important; 
-        color: black !important;
-    }
-    </style>
-""", unsafe_allow_html=True)
 
 
 #---------------------------
@@ -340,9 +120,6 @@ if "pdf_path" not in st.session_state:
     st.session_state.pdf_path = None
 
 
-
-
-
 def start_processing():
     st.session_state.processing = True
 
@@ -357,8 +134,8 @@ st.set_page_config(
 )
 
 # --- TITLE & SUBTITLE ---
-st.title("Kaggle Data Pipeline")
-st.markdown("### Historical Electricity Price Analyzer for United States of America")
+st.title("Azure-Native US Energy Analytics")
+st.markdown("### An End-to-End Data Pipeline & Visualization Tool")
 st.divider()
 
 # --- CONSTANTS / DATA OPTIONS ---
@@ -520,7 +297,7 @@ if analysis_type:
 
 
     # --- SECTION 4: DISPLAY RESULTS ---
-    st.header("Ouput Preview")
+    st.header("Output Preview")
 
     if st.session_state.current_fig is None:
         # This only shows BEFORE a graph is generated
