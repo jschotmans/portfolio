@@ -1,0 +1,251 @@
+/* ==========================================
+   1. THEME VARIABLES (DARK MODE VALUES)
+   ========================================== */
+:root {
+    --bg-color: #0E1117;
+    --text-color: #FAFAFA;
+    --sub-color: #E0E0E0;
+    --border-color: #3d444d;
+    --primary-green: #1E5128;
+    --restart-grey: #3d444d;
+    --footer-blue: #24ffee;
+}
+
+/* ==========================================
+   A. Main App Background & Text 
+   ========================================== */
+.stApp {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* ==========================================
+   B. SELECTBOX (CLOSED STATE) 
+   ========================================== */
+.stSelectbox div[data-baseweb="select"] > div {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.stSelectbox div[data-baseweb="select"] span {
+    color: var(--text-color) !important;
+}
+
+/* FIX FOR THE DROPDOWN ARROW */
+div[data-baseweb="select"] svg {
+    fill: var(--text-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* ==========================================
+   C. FIX FOR PLACEHOLDERS (HIGH VISIBILITY) 
+   ========================================== */
+div[data-baseweb="select"] > div:first-child > div {
+    color: var(--sub-color) !important;
+    -webkit-text-fill-color: var(--sub-color) !important;
+    opacity: 1 !important;
+}
+
+div[data-baseweb="select"] [aria-hidden="true"] {
+    color: var(--sub-color) !important;
+    -webkit-text-fill-color: var(--sub-color) !important;
+    opacity: 1 !important;
+}
+
+[data-baseweb="popover"] input::placeholder {
+    color: var(--sub-color) !important;
+    -webkit-text-fill-color: var(--sub-color) !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================
+   D. DROPDOWN LIST (OPEN STATE) 
+   ========================================== */
+[data-baseweb="popover"] [role="listbox"] {
+    background-color: var(--bg-color) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+[data-baseweb="popover"] li {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+[data-baseweb="popover"] li:hover {
+    background-color: var(--border-color) !important; 
+    color: var(--text-color) !important;
+}
+
+/* ==========================================
+   E. GENERAL UI 
+   ========================================== */
+h1, h2, h3, h4, h5, h6, p, label {
+    color: var(--text-color) !important;
+}
+
+hr { 
+    border-color: var(--sub-color) !important; 
+    opacity: 0.3; 
+}
+
+/* ==========================================
+   F. DYNAMIC SPINNER FIX (NO TEXT SPINNING) 
+   ========================================== */
+
+/* Rotation animation used for both modes */
+@keyframes smooth-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 1. The Parent Container (Holds both Icon and Text) */
+div[data-testid="stSpinner"] {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    color: var(--text-color) !important;
+    /* Ensure the parent DOES NOT spin */
+    animation: none !important;
+    transform: none !important;
+}
+
+/* 2. The Icon (The first child div - ONLY THIS SHOULD SPIN) */
+div[data-testid="stSpinner"] > div:first-child {
+    width: var(--spinner-icon-size) !important;
+    height: var(--spinner-icon-size) !important;
+    border-radius: 50% !important;
+    
+    /* Animation ONLY applied here */
+    animation: var(--spinner-icon-anim) !important;
+    
+    /* Background & Mask (Used for Dark Comet) */
+    background: var(--spinner-icon-bg) !important;
+    -webkit-mask: var(--spinner-icon-mask) !important;
+    mask: var(--spinner-icon-mask) !important;
+    
+    /* Borders (Used for Light Standard) */
+    border: var(--spinner-icon-border) !important;
+    border-top: var(--spinner-icon-border-top) !important;
+    
+    /* Performance Fixes */
+    will-change: transform !important;
+    backface-visibility: hidden !important;
+}
+
+/* 3. The Text (Ensure it stays static) */
+div[data-testid="stSpinner"] > div:last-child {
+    animation: none !important;
+    transform: none !important;
+    font-weight: 600 !important;
+    /* Prevent any clipping from masks */
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+/* ==========================================
+   G. BUTTONS FIX (CONSOLIDATED)
+   ========================================== */
+
+/* 1. GENERATE (Primary) - DISABLED STATE */
+button[kind="primary"]:disabled {
+    background-color: #b5b0b0 !important;
+    background-image: none !important;
+    color: #b5b0b0 !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #333333 !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+}
+
+/* 2. GENERATE & DOWNLOAD - ENABLED STATE (Outline) */
+button[kind="primary"]:not(:disabled), 
+div[data-testid="stDownloadButton"] button {
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+    border: var(--primary-green) !important;
+    background-color: var(--primary-green) !important;
+    background-image: none !important;
+    transition: all 0.3s ease, transform 0.2s ease;
+}
+
+/* 3. GENERATE & DOWNLOAD - HOVER (Green) */
+button[kind="primary"]:not(:disabled):hover, 
+div[data-testid="stDownloadButton"] button:hover {
+    background-color: var(--primary-green) !important; 
+    border-color: var(--primary-green) !important;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+    opacity: 1.0 !important;
+    transform: scale(1.01);
+}
+
+/* 4. RESTART BUTTON (Secondary) */
+button[kind="secondary"] {
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+    border: 1px solid white !important;
+    transition: all 0.3s ease;
+}
+
+button[kind="secondary"]:hover,
+button[kind="secondary"]:active {
+    background-color: white !important;
+    background-image: none !important;
+    color: black !important;
+    -webkit-text-fill-color: black !important;
+    border-color: black !important;
+}
+
+/* ==========================================
+   H. FOOTER FIX (LIGHT BLUE CAPTION) 
+   ========================================== */
+.stCaption {
+    color: var(--footer-blue) !important;
+    font-size: 0.9rem !important;
+    opacity: 1 !important;
+}
+
+.stCaption a {
+    color: var(--footer-blue) !important;
+    text-decoration: underline !important;
+    font-weight: 500 !important;
+}
+
+.stCaption a:hover {
+    color: #ADD8E6 !important;
+}
+
+/* ==========================================
+   I. SCROLLBAR VISIBLE IN SELECTION BOXES 
+   ========================================== */
+[data-baseweb="popover"] [role="listbox"] {
+    overflow-y: scroll !important;
+}
+
+[data-baseweb="popover"] *::-webkit-scrollbar {
+    width: 14px !important;
+}
+
+[data-baseweb="popover"] *::-webkit-scrollbar-track {
+    background: #eeeeee !important; 
+    border-radius: 0px !important;
+    box-shadow: inset 0 0 5px grey !important;
+}
+
+[data-baseweb="popover"] *::-webkit-scrollbar-thumb {
+    background: #0072B2 !important;
+    border-radius: 0px !important;
+}
+
+[data-baseweb="popover"] *::-webkit-scrollbar-thumb:hover {
+    background: #005a8d !important;
+}
+
+/* Firefox Support */
+[data-baseweb="popover"] * {
+    scrollbar-width: thick !important;
+    scrollbar-color: #0072B2 #eeeeee !important;
+}
