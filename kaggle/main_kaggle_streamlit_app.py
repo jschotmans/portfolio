@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 
+
 # 1. Locate the 'portfolio' directory (the one containing the 'kaggle' folder)
 # __file__ is this script
 # .parent is the 'kaggle' folder
@@ -9,16 +10,22 @@ root_dir = Path(__file__).resolve().parent.parent
 if str(root_dir) not in sys.path:
     sys.path.append(str(root_dir))
 
-
-
 import streamlit as st
 import os
-
 #custom imports
 from kaggle.kaggle_data.processor import (processor_interannual_trend,
                                         processor_interseasonal_trend,
                                         processor_state_ranking
                                         )   
+from kaggle.kaggle_data.kaggle_data_constants import (STATES,
+                                                      states_with_no_transportation_sector,
+                                                      SECTORS,
+                                                      SECTORS_no_transportation, 
+                                                      YEARS)
+
+
+
+
 
 # --- 1. ROBUST CSS LOADING FUNCTION ---
 def load_css(file_path):
@@ -152,28 +159,6 @@ st.title("Azure-Native US Energy Analytics")
 st.markdown("### An End-to-End Data Pipeline & Visualization Tool")
 st.divider()
 
-# --- CONSTANTS / DATA OPTIONS ---
-STATES = [
-    "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", 
-    "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", 
-    "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", 
-    "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", 
-    "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", 
-    "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", 
-    "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", 
-    "Wisconsin", "Wyoming"
-]
-
-states_with_no_transportation_sector = [
-     'Alabama', 'Alaska', 'Delaware', 'Hawaii', 
-    'Idaho', 'Kansas', 'Kentucky', 'Maine', 'Mississippi',
-    'Montana', 'Nebraska', 'New Hampshire', 'New Mexico', 'North Dakota',
-    'Oklahoma', 'South Carolina', 'South Dakota', 'Vermont', 'Wyoming'
-]
-
-SECTORS = ['residential', 'commercial', 'transportation', 'industrial']
-SECTORS_no_transportation = ['residential', 'commercial', 'industrial']
-YEARS = list(range(2001, 2023))
 
 # --- SECTION 1: TYPE OF ANALYSIS ---#
 
