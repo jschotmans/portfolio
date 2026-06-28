@@ -216,8 +216,6 @@ if analysis_type:
                                     disabled=st.session_state.processing,
                                     key=f"state_interannual_{st.session_state.reset_counter}" #Streamlit requires unique key to reset input field
                                     )
-        if chosen_state:
-            st.info(f"Ready to analyze trends over time for **{chosen_state}**.")
 
     elif analysis_type == 'analysis through seasonality':
         col1, col2 = st.columns(2)
@@ -237,8 +235,6 @@ if analysis_type:
                                          disabled=st.session_state.processing,
                                          key=f"sector_season_{st.session_state.reset_counter}" #Streamlit requires unique key to reset input field
                                          )
-        if chosen_state and chosen_sector:
-            st.info(f"Ready to analyze seasonality for **{chosen_state}** in the **{chosen_sector}** sector.")
 
     elif analysis_type == 'state ranking':
         col1, col2 = st.columns(2)
@@ -257,8 +253,6 @@ if analysis_type:
                                          disabled=st.session_state.processing,
                                          key=f"sector_rank_{st.session_state.reset_counter}" #Streamlit requires unique key to reset input field
                                          )
-        if chosen_year and chosen_sector:
-            st.info(f"Ready to rank states for the year **{chosen_year}** in the **{chosen_sector}** sector.")
 
 
   # Check if we are ready to show the button
