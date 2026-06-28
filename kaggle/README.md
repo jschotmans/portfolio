@@ -1,4 +1,4 @@
-# Electricity Price Analyzer - a historical analysis for the United States (2001-2023)
+# Azure-Native US Electricity Price Analytics: An End-to-End Data Pipeline & Visualization Tool
 
 ## 1. DESCRIPTION
 
