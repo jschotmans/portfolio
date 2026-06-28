@@ -164,7 +164,15 @@ STATES = [
     "Wisconsin", "Wyoming"
 ]
 
+states_with_no_transportation_sector = [
+     'Alabama', 'Alaska', 'Delaware', 'Hawaii', 
+    'Idaho', 'Kansas', 'Kentucky', 'Maine', 'Mississippi',
+    'Montana', 'Nebraska', 'New Hampshire', 'New Mexico', 'North Dakota',
+    'Oklahoma', 'South Carolina', 'South Dakota', 'Vermont', 'Wyoming'
+]
+
 SECTORS = ['residential', 'commercial', 'transportation', 'industrial']
+SECTORS_no_transportation = ['residential', 'commercial', 'industrial']
 YEARS = list(range(2001, 2023))
 
 # --- SECTION 1: TYPE OF ANALYSIS ---#
@@ -173,7 +181,12 @@ YEARS = list(range(2001, 2023))
 help_texts = {
     'analysis over time': "**Interannual Trend**: View how electricity prices have changed year-by-year for a specific state.",
     'analysis through seasonality': "**Seasonality**: Analyze price fluctuations across different months to identify seasonal patterns for a specific state/sector combination.",
-    'state ranking': "**State Ranking**: Compare all 50 states for a specific year and sector to see which had the highest/lowest price changes."
+    'state ranking': (
+        "**State Ranking**: Compare all 50 states* for a specific year and sector "
+        "to see which had the highest/lowest price changes.\n\n"
+        "$\\scriptsize \\text{*: The transportation sector is not available for each state. "
+        "If you choose the transportation sector below, the resulting graph will contain less than 50 states.}$"
+    )
 }
 
 # 2. Style your header area
@@ -227,14 +240,26 @@ if analysis_type:
                                         disabled=st.session_state.processing,
                                         key=f"state_season_{st.session_state.reset_counter}" #Streamlit requires unique key to reset input field
                                         )
-        with col2:
-            chosen_sector = st.selectbox("Sector:", 
-                                         options=SECTORS, 
-                                         index=None, 
-                                         placeholder="Please choose a sector",
-                                         disabled=st.session_state.processing,
-                                         key=f"sector_season_{st.session_state.reset_counter}" #Streamlit requires unique key to reset input field
-                                         )
+            if chosen_state in states_with_no_transportation_sector:
+                 with col2:
+                    chosen_sector = st.selectbox("Sector:", 
+                                                options=SECTORS_no_transportation, 
+                                                index=None, 
+                                                placeholder="Please choose a sector",
+                                                disabled=st.session_state.processing,
+                                                key=f"sector_season_{st.session_state.reset_counter}" #Streamlit requires unique key to reset input field
+                                                )
+                    st.info(f"The transportation sector is not available for **{chosen_state}**.")
+            else:
+                 
+                with col2:
+                    chosen_sector = st.selectbox("Sector:", 
+                                                options=SECTORS, 
+                                                index=None, 
+                                                placeholder="Please choose a sector",
+                                                disabled=st.session_state.processing,
+                                                key=f"sector_season_{st.session_state.reset_counter}" #Streamlit requires unique key to reset input field
+                                                )
 
     elif analysis_type == 'state ranking':
         col1, col2 = st.columns(2)
