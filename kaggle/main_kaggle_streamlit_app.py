@@ -66,6 +66,13 @@ if theme_mode == "Dark":
             --spinner-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #fff 0);
             --spinner-border: none;
             --spinner-animation: smooth-spin 0.9s linear infinite;
+                
+            /* Tooltip settings in dark mode */
+            --help-icon-bg: #000000;
+            --help-icon-fg: #FFFFFF;
+            --tooltip-bg: #000000;
+            --tooltip-text: #FFFFFF;
+            --tooltip-border: #FFFFFF;
         }
         </style>
     """, unsafe_allow_html=True)
@@ -91,6 +98,13 @@ else:
             --spinner-border: 2px solid rgba(0,0,0,0.1);
             --spinner-border-top: 2px solid #000000;
             --spinner-icon-anim: smooth-spin 0.6s linear infinite;
+                
+            /* Tooltip settings in light mode */
+            --help-icon-bg: #f0f2f6;
+            --help-icon-fg: #262730;
+            --tooltip-bg: #FFFFFF;
+            --tooltip-text: #262730;
+            --tooltip-border: #d3d3d3;
         }
         </style>
     """, unsafe_allow_html=True)
