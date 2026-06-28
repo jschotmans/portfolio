@@ -249,3 +249,68 @@ button[kind="secondary"]:active {
     scrollbar-width: thick !important;
     scrollbar-color: #0072B2 #eeeeee !important;
 }
+
+/* ==========================================
+   J. TOOLTIP & HELP ICON (DARK MODE FIX)
+   ========================================== */
+
+/* 1. THE HELP ICON (The circular "?" button) */
+/* This targets the button and its icon wrapper */
+[data-testid="stTooltipIcon"] {
+    background-color: #FFFFFF !important; /* Black circle background */
+    border-radius: 85% !important;
+    border: 0.5px solid #FFFFFF !important; /* White border to define the circle */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+
+/* 2. THE TOOLTIP TEXTBOX (The popup content) */
+div[data-testid="stTooltipContent"] {
+    /* --- SIZE ADJUSTMENTS --- */
+    width: 400px !important;      /* Forces a specific width */
+    max-width: 450px !important;  /* Limits how wide it can get on large screens */
+    padding: 15px !important;     /* Adds space inside the box for the text */
+}
+
+/* This targets the "?" symbol (SVG) inside the circle */
+[data-testid="stTooltipIcon"] svg {
+    fill: #FFFFFF !important; /* White question mark */
+    color: #FFFFFF !important;
+    width: 14px !important;
+    height: 14px !important;
+}
+
+/* 2. THE TOOLTIP TEXTBOX (The popup content) */
+div[data-testid="stTooltipContent"] {
+    /* --- THE FIX: Hug the text instead of a fixed width --- */
+    width: fit-content !important; 
+    min-width: 50px !important;    /* Ensures it doesn't disappear */
+    max-width: 400px !important;   /* Prevents it from getting too wide on long text */
+    
+    padding: 16px 10px !important;  /* Balanced padding: top/bottom 16px, left/right 10px */
+}
+
+/* Ensures any paragraphs inside the tooltip are black */
+div[data-testid="stTooltipContent"] p {
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 1.5px !important;
+}
+
+/* Text inside the box */
+div[data-testid="stTooltipContent"] p {
+    color: #000000 !important;   /* black text */
+    font-size: 14px !important;
+    line-height: 1.5 !important; /* Improves readability of long text */
+    margin: 0 !important;
+}
+/* 3. THE TOOLTIP ARROW (The little triangle) */
+/* Streamlit tooltips use a child div for the arrow */
+div[data-testid="stTooltipContent"] ~ div {
+    background-color: #000000 !important;
+    border-left: 1px solid #FFFFFF !important;
+    border-top: 1px solid #FFFFFF !important;
+}
