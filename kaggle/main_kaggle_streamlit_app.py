@@ -155,7 +155,7 @@ st.set_page_config(
 )
 
 # --- TITLE & SUBTITLE ---
-st.title("Azure-Native US Energy Analytics")
+st.title("Azure-Native US Electricity Price Analytics")
 st.markdown("### An End-to-End Data Pipeline & Visualization Tool")
 st.divider()
 
