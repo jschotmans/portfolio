@@ -63,7 +63,7 @@ resource "azurerm_key_vault_secret" "sql_pass_secret" {
 
 # 6. Create the SQL Server
 resource "azurerm_mssql_server" "sql_server" {
-  name                         = "sql-server-electricity-prices"
+  name                         = "sql-server-electricity-prices-jsc"
   resource_group_name          = azurerm_resource_group.my_rg.name
   location                     = azurerm_resource_group.my_rg.location
   version                      = "12.0"
