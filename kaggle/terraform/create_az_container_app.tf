@@ -44,6 +44,11 @@ resource "azurerm_container_app" "app" {
   }
 
   template {
+
+    # Add min and max replicas in azure
+    min_replicas = 0
+    max_replicas = 2
+
     container {
       name   = "kaggle-container"
       image  = "${azurerm_container_registry.acr.login_server}/kaggle-webapp:latest"
