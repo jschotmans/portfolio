@@ -1,0 +1,10 @@
+pandas
+azure-identity
+azure-keyvault-secrets
+pyodbc
+seaborn
+matplotlib
+sqlalchemy
+streamlit
+pytest
+pyyaml
