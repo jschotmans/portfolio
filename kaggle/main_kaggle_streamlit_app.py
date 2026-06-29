@@ -287,7 +287,7 @@ if analysis_type:
             st.session_state.current_fig = None 
 
             try:
-                with st.spinner("Retrieving data and generating graph. This may take 30 seconds..."):
+                with st.spinner("Retrieving data and generating graph. This may take a few seconds..."):
                     
                     # Route to the correct function based on selection: Unpack BOTH the figure and the path from the processor.py
 
