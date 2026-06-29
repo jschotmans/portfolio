@@ -51,7 +51,7 @@ resource "azurerm_container_app" "app" {
 
     container {
       name   = "kaggle-container"
-      image  = "${azurerm_container_registry.acr.login_server}/kaggle-webapp:latest"
+      image  = "${azurerm_container_registry.acr.login_server}/kaggle-webapp:v2"
       cpu    = 0.5
       memory = "1Gi"
 
