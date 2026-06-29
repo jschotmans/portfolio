@@ -13,7 +13,7 @@ resource "azurerm_log_analytics_workspace" "logs" {
   name                = "kaggle-logs"
   location            = azurerm_resource_group.my_rg.location
   resource_group_name = azurerm_resource_group.my_rg.name
-  sku                 = "PerGB2018"
+  sku                 = "PerGB2018" #pay-as-you-go pricing model
   retention_in_days   = 30
   tags                = local.common_tags
 }
@@ -35,7 +35,7 @@ resource "azurerm_container_app" "app" {
 
   secret {
     name  = "db-password"
-    value = azurerm_key_vault_secret.sql_pass_secret.value # Link to SQL file
+    value = azurerm_key_vault_secret.sql_pass_secret.value
   }
 
   secret {
@@ -50,16 +50,38 @@ resource "azurerm_container_app" "app" {
       cpu    = 0.5
       memory = "1Gi"
 
-      env { name = "DB_SERVER", value = azurerm_mssql_server.sql_server.fully_qualified_domain_name }
-      env { name = "DB_NAME", value = azurerm_mssql_database.sql_db.name }
-      env { name = "DB_USER", value = "sqladmin" }
-      env { name = "DB_PASSWORD", secret_name = "db-password" }
+      # Re-formatted environment variables (one argument per line)
+      env {
+        name  = "ENVIRONMENT"
+        value = var.app_environment
+      }
+
+      env {
+        name  = "DB_SERVER"
+        value = azurerm_mssql_server.sql_server.fully_qualified_domain_name
+      }
+
+      env {
+        name  = "DB_NAME"
+        value = azurerm_mssql_database.sql_db.name
+      }
+
+      env {
+        name  = "DB_USER"
+        value = "sqladmin"
+      }
+
+      env {
+        name        = "DB_PASSWORD"
+        secret_name = "db-password"
+      }
     }
   }
 
   ingress {
-    external_enabled = true
-    target_port      = 80
+    allow_insecure_connections = false
+    external_enabled           = true
+    target_port                = 80
     traffic_weight {
       percentage      = 100
       latest_revision = true
