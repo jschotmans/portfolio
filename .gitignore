@@ -1,36 +1,39 @@
-
-# Python bytecode (compiled files)
+# --- Python & Virtual Environments ---
 __pycache__/
 *.py[cod]
-
-# Log files 
-*.log
-application.log
-
-# Data Output 
-processed_output/
-
-# OS generated files
-.DS_Store
-Thumbs.db
-
-# Configuration/Secrets (If you ever use a .env file for API keys)
-.DS_Store
-.vscode/
-.env
-
-# Virtual Environment
-venv/
+*$py.class
+.pytest_cache/
 .venv/
+venv/
 env/
 bin/
 include/
 lib/
+.ipynb_checkpoints/
 
 
-#-------------------------------------------------------------------
-#Specific to kaggle project
-
+# --- kaggle-project-pipeline ---
+# --- Kaggle Data & Logs ---
 input_data/
 output/
-terraform_templates/
+processed_output/
+*.log
+application.log
+
+# --- Terraform (Infrastructure) ---
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+*.tfvars.json
+.terraform.lock.hcl
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+.streamlit/config.toml
+
+# --- IDEs & OS ---
+.vscode/
+.env
+.DS_Store
+Thumbs.db
