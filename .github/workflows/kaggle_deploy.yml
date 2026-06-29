@@ -1,0 +1,62 @@
+name: Kaggle Project Pipeline Deployment
+
+on:
+  push:
+    branches: 
+      - dev
+    paths:
+      - 'kaggle/**'
+      - 'kaggle.Dockerfile'
+      - '.github/workflows/kaggle_deploy.yml'
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Install system dependencies needed to compile pyodbc
+      - name: Install System Dependencies for SQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unixodbc-dev
+
+      - name: Install dependencies
+        run: |
+          pip install -r kaggle/requirements.txt
+          pip install pytest
+
+      # Provide dummy env variables so code doesn't crash during testing
+      - name: Run Tests
+        env:
+          DB_SERVER: "localhost"
+          DB_NAME: "testdb"
+          DB_USER: "user"
+          DB_PASSWORD: "password"
+        run: pytest tests/
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.KAGGLE_AZURE_CREDENTIALS }}
+
+      - name: ACR Login
+        run: az acr login --name ${{ secrets.KAGGLE_ARC_NAME }}
+
+      - name: Build and Push Image
+        run: |
+          docker build -f kaggle.Dockerfile -t ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }} .
+          docker push ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }}
+
+      - name: Deploy to Azure Container App
+        run: |
+          az containerapp update \
+            --name kaggle-webapp \
+            --resource-group ${{ secrets.KAGGLE_RESOURCE_GROUP }} \
+            --image ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }}
