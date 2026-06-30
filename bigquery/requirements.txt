@@ -1,0 +1,6 @@
+pandas
+matplotlib
+google-cloud-bigquery 
+seaborn 
+scipy 
+db-dtypes
