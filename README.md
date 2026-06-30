@@ -44,7 +44,8 @@ In this project, I created a cloud-based web application where the user can down
     - Automated retrieval of real-time weather forecast data using the Open-Meteo API.
     - Transformation of time-series data into an intuitive 7-day table and hourly weather graphs.
     - Generation of a structured PDF report featuring three distinct views: Daily, Hourly, and a Combined overview.
-    - Hosted as a Streamlit application within an Azure Container App.
+    - Hosted as a Streamlit application within an **Azure Container App**.
+    - **IaC:** Managed via **Azure Resource Manager (ARM) template**.
 
 View detailed documentation & code:
 [Meteo Data Pipeline - Automated Weather Forecast Reporting Tool](./open_meteo/)
