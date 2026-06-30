@@ -115,7 +115,7 @@ st.info("""
     across the United States from **2001 to 2023**. 
 
     All trends are expressed in **Real Prices** (inflation-adjusted) to provide a meaningful 
-    comparison of purchasing power over time.
+    comparison.
 
     **You can generate three different types of analysis:**
     *   **Track** _price evolution year-over-year._
