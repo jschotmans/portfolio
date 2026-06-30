@@ -45,7 +45,7 @@ View detailed documentation & code:
 
 ### 2. Meteo Data Pipeline - Automated Weather Forecast Reporting Tool
 
-**Tech Stack:** Python | Docker | Azure Container Apps | Open-Meteo API
+**Tech Stack:** Python | Docker | Azure Resource Manager | Azure Container Apps | Open-Meteo API
 
 In this project, I created a cloud-based web application where the user can download 3 different types of weather forecast reports (daily, hourly and combined) for a given location.
 
