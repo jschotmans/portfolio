@@ -120,7 +120,7 @@ st.info("""
     **You can generate three different types of analysis:**
     *   **Track** _price evolution year-over-year._
     *   **Identify** _seasonal fluctuations._
-    *   **Compare** _price rankings for a chosen sector across different states._
+    *   **Compare** _price change rankings across different states._
     """)
 
 
