@@ -7,6 +7,7 @@ on:
     paths:
       - 'open_meteo/**'
       - 'open_meteo.Dockerfile'
+      - 'open_meteo/infrastructure/**'
       - '.github/workflows/open_meteo_deploy.yml'
 
 jobs:
