@@ -35,7 +35,7 @@ jobs:
       # 4. Build and Push Docker Image
       - name: Build and Push Image
         run: |
-          docker build -f app.Dockerfile -t ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }} .
+          docker build -f open_meteo.Dockerfile -t ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }} .
           docker push ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }}
 
       # 5. Deploy to Azure Container Apps
