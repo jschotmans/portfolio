@@ -20,9 +20,9 @@ It processes these parameters into 3 different weather forecast reports in PDF f
 Since this web application uses a free tier of the Open-Meteo API, there is no API key required to authenticate.
 The daily limit is set to 10.000 calls/day. This tool cannot be used for commercial purpose.
 
-An app.Dockerfile is created to setup the Container App on Azure.
+An open_meteo.Dockerfile is created to setup the Container App on Azure.
 
-Under .github/workflows/ a deploy.yml is created to enable the deployment of the application on Azure.
+Under .github/workflows/ a open_meteo_deploy.yml is created to enable the deployment of the application on Azure (CI/CD).
 
 The project structure is shown in the diagram below.
 
