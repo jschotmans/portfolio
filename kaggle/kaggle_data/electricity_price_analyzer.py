@@ -242,11 +242,11 @@ class ElectricityPriceAnalyzer:
       #-------------------------
 
       # Add Footnote at the bottom of the whole figure
-      plt.figtext(0.05, -0.05,
+      plt.figtext(0.05, 0.02,
                 'Source:\nU.S. Electricity Prices dataset availaible on Kaggle [https://www.kaggle.com/datasets/alistairking/electricity-prices]\nReal Price adjusted for inflation/deflation using The Consumer Price Index for All Urban Consumers [https://fred.stlouisfed.org/series/CPIAUCSL]',
-                color='gray', style='italic', fontsize=9)
+                color='gray', style='italic', fontsize=8)
 
-      plt.tight_layout(rect=[0.05, 0, 1, 0.93])
+      plt.tight_layout(rect=[0, 0.10, 0.95, 0.93])
 
       logger.info(f'\nINFO: The heatmap for {chosen_state} (sector: {chosen_sector}) was created successfully.\n')
 
@@ -403,11 +403,11 @@ class ElectricityPriceAnalyzer:
       #-------------------------
 
       # Add Footnote at the bottom of the whole figure
-      plt.figtext(0.05, 0,
+      plt.figtext(0.05, 0.02,
                 'Source:\nU.S. Electricity Prices dataset availaible on Kaggle [https://www.kaggle.com/datasets/alistairking/electricity-prices]\nReal Price adjusted for inflation/deflation using The Consumer Price Index for All Urban Consumers [https://fred.stlouisfed.org/series/CPIAUCSL]',
-                color='gray', style='italic', fontsize=9)
+                color='gray', style='italic', fontsize=8)
 
-      plt.tight_layout(rect=[0, 0.05, 1, 0.92])
+      plt.tight_layout(rect=[0, 0.10, 0.95, 0.93])
 
       logger.info(f'\nINFO: The barchart for {chosen_sector} ({chosen_year}) was created successfully.\n')
 
