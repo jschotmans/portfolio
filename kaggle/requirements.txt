@@ -8,3 +8,4 @@ sqlalchemy
 streamlit
 pytest
 pyyaml
+python-dotenv
