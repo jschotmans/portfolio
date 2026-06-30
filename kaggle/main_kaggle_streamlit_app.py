@@ -38,11 +38,6 @@ def load_css(file_path):
         st.error(f"CSS file not found at: {css_file}")
 
 
-#def local_css(file_name):
-    # This reads the CSS file and injects it into the app
-#    with open(file_name) as f:
-#        st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
-
 # 1. Load the external CSS file
 load_css("styling/style_kaggle_webapp.css")
 
