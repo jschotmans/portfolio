@@ -169,10 +169,11 @@ help_texts = {
     'state ranking': (
         "**State Ranking**: Compare all 50 states* for a specific year and sector "
         "to see which had the highest/lowest price changes.\n\n"
-        "$\\scriptsize \\text{*: The transportation sector is not available for each state. "
-        "If you choose the transportation sector below, the resulting graph will contain less than 50 states.}$"
-    )
-}
+        "*: _The transportation sector is not available for each state. "
+        "If you choose the transportation sector below, the resulting graph "
+        "will contain less than 50 states._"
+        )
+    }
 
 # 2. Style your header area
 st.header("Type of Analysis")
