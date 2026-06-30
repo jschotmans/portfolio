@@ -1,4 +1,4 @@
-# My portfolio: Data engineering and Analytics
+# My portfolio: Cloud-Native Data engineering and Analytics
 
 Welcome to my portfolio repository. On this page you find my technical projects, focusing on data processing, cloud analytics, and statistical modeling.
 
@@ -13,6 +13,16 @@ Microsoft : [Microsoft Certified: Azure Fundamentals](https://learn.microsoft.co
 Python Institute : [PCAP™ – Certified Associate Python Programmer](https://verify.openedg.org/?id=q2CL.efEU.Abrw)
 
 Python Institute : [PCEP™ – Certified Entry-Level Python Programmer](https://verify.openedg.org/?id=OMpz.mJPu.Zmkt)
+
+
+
+## Azure Cloud skills
+
+- **IaC:** Terraform, ARM Templates
+- **Compute:** Azure Container Apps
+- **Registry:** Azure Container Registry (ACR)
+- **CI/CD:** GitHub Actions (Monorepo-optimized)
+- **Security:** Azure Key Vault, Managed Identity
 
 
 
@@ -51,9 +61,9 @@ View detailed documentation & code:
 [Meteo Data Pipeline - Automated Weather Forecast Reporting Tool](./open_meteo/)
 
 
-### 3. Next project
+### 3. Azure-Native US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
 
-**Tech Stack:** Python, ..
+**Tech Stack:** Python (Pandas/Pytest) | Docker | Terraform | Azure Container Apps | Azure SQL Database | Azure Key Vault 
 
 In this project, ...
 
@@ -89,7 +99,7 @@ View detailed documentation & code:
 
 - [x] Launch Meteo Data Pipeline - Automated Weather Forecast Reporting Tool
 
-- [ ] Next project
+- [x] Launch Azure-Native US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
 
 - [ ] Next project
 
