@@ -2,7 +2,13 @@ import pandas as pd
 import urllib
 import os
 from sqlalchemy import create_engine
+from dotenv import load_dotenv
 # The azure.identity and azure.keyvault are removed since Terraform handles this now
+
+#Function to load variables from .env if the file exists for local testing
+#In Azure, this line does nothing because .env is not there (part of .gitignore files),
+#so it falls back on the Azure envrionment variables (Terraform)
+load_dotenv()
 
 def get_azure_sql_data():
     try:
