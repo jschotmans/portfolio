@@ -38,13 +38,29 @@ def load_css(file_path):
         st.error(f"CSS file not found at: {css_file}")
 
 
-# 1. Load the external CSS file
+# Load the external CSS file
 load_css("styling/style_kaggle_webapp.css")
 
-# --- THEME SELECTION ---
+# --- PERSISTENCE (CACHING) LOGIC ---
+# This ensures the choice stays even if the page refreshes
+if "theme" not in st.session_state:
+    st.session_state.theme = st.query_params.get("theme", "Light")
+
+def update_theme_params():
+    st.session_state.theme = st.session_state.theme_selector
+    st.query_params["theme"] = st.session_state.theme_selector
+
+# --- 3. THEME SELECTION ---
 col_theme, _ = st.columns([0.2, 0.8])
 with col_theme:
-    theme_mode = st.selectbox("Mode", options=["Light", "Dark"], index=0)
+    # We link this to the persistence logic
+    theme_mode = st.selectbox(
+        "Mode", 
+        options=["Light", "Dark"], 
+        index=0 if st.session_state.theme == "Light" else 1,
+        key="theme_selector",
+        on_change=update_theme_params
+    )
 
 # --- DYNAMIC VARIABLE INJECTION ---
 # We only inject the COLORS here. The "Style" is handled by the .css file.
@@ -58,7 +74,9 @@ if theme_mode == "Dark":
             --border-color: #3d444d;
             --primary-green: #1E5128;
                 
-            --footer-blue: #24ffee/* Spinner Variables - Dark */
+            --footer-blue: #FFD700; /* Footer-blue is now YELLOW in Dark Mode */
+                
+            /* Spinner Variables - Dark */
             --spinner-color: #FFFFFF;
             --spinner-glow: rgba(255, 255, 255, 0.3);
                 
@@ -76,6 +94,11 @@ if theme_mode == "Dark":
             --tooltip-text: #FFFFFF;
             --tooltip-border: #FFFFFF;
         }
+        
+         /* Target Bold, Italics, Links, and Bullets to display in yellow in dark mode only */
+        strong, b, em, i, a, ul li::marker {
+            color: var(--footer-blue) !important;
+        }
         </style>
     """, unsafe_allow_html=True)
 else:
@@ -87,7 +110,7 @@ else:
             --sub-color: #666666;
             --border-color: #d3d3d3;
             --primary-green: #2E8B57;
-            --footer-blue: #0000FF;
+            --footer-blue: #0000FF;  /* KEEP: Footer-blue is BLUE in Light Mode */
                 
             /* Spinner Variables - Light */
             --spinner-color: #000000;
@@ -153,6 +176,20 @@ st.set_page_config(
 st.title("Azure-Native US Electricity Price Analytics")
 st.markdown("### An End-to-End Data Pipeline & Visualization Tool")
 st.divider()
+
+# Introduction to the user
+st.info("""
+    This interactive dashboard allows you to explore and gain insights into historical electricity price trends 
+    across the United States between **2001 and 2023**. 
+
+    All trends are expressed in **Real Prices** (inflation-adjusted) to provide a meaningful 
+    comparison of purchasing power over time.
+
+    **You can generate three different types of analysis:**
+    *   **Track** _price evolution year-over-year._
+    *   **Identify** _seasonal fluctuations._
+    *   **Compare** _price rankings for a chosen sector across different states._
+    """)
 
 
 # --- SECTION 1: TYPE OF ANALYSIS ---#
