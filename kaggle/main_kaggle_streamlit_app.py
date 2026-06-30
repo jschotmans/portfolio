@@ -112,7 +112,7 @@ st.divider()
 # Introduction to the user
 st.info("""
     This interactive dashboard allows you to explore and gain insights into historical electricity price trends 
-    across the United States between **2001 and 2023**. 
+    across the United States from **2001 to 2023**. 
 
     All trends are expressed in **Real Prices** (inflation-adjusted) to provide a meaningful 
     comparison of purchasing power over time.
