@@ -96,7 +96,7 @@ class ElectricityPriceAnalyzer:
 
 
       # Add a Main Title above the subplots
-      g.fig.suptitle(f'Evolution of Electricity Prices per sector in the state {chosen_state}\n2001-2023',
+      g.fig.suptitle(f'Evolution of Electricity Prices per sector in the state of {chosen_state}\n2001-2023',
                     fontweight='bold', fontsize=18)
 
 
@@ -228,7 +228,7 @@ class ElectricityPriceAnalyzer:
       # Labels and Titles
       # The Main Title (Large size)
       # Suptitle (Super Title) for the top line
-      plt.suptitle(f'Seasonal Variations in Electricity Prices: {chosen_sector.title()} sector in the state {chosen_state}\n{min_year}-{max_year}',
+      plt.suptitle(f'Seasonal Variations in Electricity Prices: {chosen_sector.title()} sector in the state of {chosen_state}\n{min_year}-{max_year}',
                   fontsize=18,
                   fontweight='bold',
                   y=0.96, # 'y' moves it slightly up to make room for the subtitle
