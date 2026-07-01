@@ -78,19 +78,19 @@ The user can choose between three different types of analysis:
 
 ![kaggle/UI_printscreens/UI_webapp_analysis_choice.png](UI_printscreens/UI_webapp_analysis_choice.png?raw=true)
 
-This is an example output of the interannual trend for the State of Louisiana.
+This is an example output of the **interannual trend** for the State of Louisiana.
 
 The graph shows a steep increase in the average electricity price for the transportation sector in 2005. A possible explanation for this observation is the impact of hurricane Katrina which hit large parts of the State of Louisiana in August 2005. 
 
 ![kaggle/example_output/interannual_trend_louisiana.png](example_output/interannual_trend_louisiana.png?raw=true)
 
-An example output of the interseasonal trend for the residential sector in the State of New Mexico is shown below.
+An example output of the **interseasonal trend** for the residential sector in the State of New Mexico is shown below.
 
 The heatmap clearly shows that since 2008, average electricity prices in New Mexico have a seasonal pattern, with higher prices during the summer months and lower prices in winter. A possible explanation for this observation is the higher temperatures during summer, which lead to increased use of air conditioning.
 
 ![kaggle/example_output/interseasonal_trend_new_mexico.png](example_output/interseasonal_trend_new_mexico.png?raw=true)
 
-Below is an example of the state ranking analysis for the commercial sector, comparing 2008 against the 2023 base year.
+Below is an example of the **state ranking** analysis for the commercial sector, comparing 2008 against the 2023 base year.
 
 The barchart illustrates that for approximately 66% of states, the average real electricity price decreased. Conversely, the remaining 33% exhibited an opposite trend, showing an increase in average real electricity prices.
 
@@ -99,11 +99,11 @@ The barchart illustrates that for approximately 66% of states, the average real 
 
 ## 4. HOW IT WORKS
 
-- User Interface: The front-end is built by the streamlit package integrated with a custom CSS styling module to provide a responsive look and feel with a Light/Dark mode option.
-- Fetching: When the user enters a valid value in the input fields and presses the Generate Graph button, the Python file *connect_to_az_sql_db.py* is activated and connects with the Azure SQL database to retrieve the data.
-- Processing: The Python file *electricity_price_analyzer.py* performs calculations and creates the requested visualization. The result is passed to the Python file *processor.py* which assigns a PDF extension to the graph. Finally, the result is passed to the Python file *main_kaggle_streamlit_app.py* which makes the graph available for the user.
-- Download: A preview of the resulting graph is shown to the user in the web browser. The download button enables the user to download the graph in PDF format. 
-- Restart: the restart button resets all fields back to the default state.
+- **User Interface:** The front-end is built by the streamlit package integrated with a custom CSS styling module to provide a responsive look and feel with a Light/Dark mode option.
+- **Fetching:** When the user enters a valid value in the input fields and presses the Generate Graph button, the Python file *connect_to_az_sql_db.py* is activated and connects with the Azure SQL database to retrieve the data.
+- **Processing:** The Python file *electricity_price_analyzer.py* performs calculations and creates the requested visualization. The result is passed to the Python file *processor.py* which assigns a PDF extension to the graph. Finally, the result is passed to the Python file *main_kaggle_streamlit_app.py* which makes the graph available for the user.
+- **Download:** A preview of the resulting graph is shown to the user in the web browser. The download button enables the user to download the graph in PDF format. 
+- **Restart:** the restart button resets all fields back to the default state.
 
 
 ## 5. LICENSE
