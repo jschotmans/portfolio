@@ -16,16 +16,6 @@ Python Institute : [PCEP™ – Certified Entry-Level Python Programmer](https:/
 
 
 
-## Azure Cloud skills
-
-- **IaC:** Terraform, ARM Templates
-- **Compute:** Azure Container Apps
-- **Registry:** Azure Container Registry (ACR)
-- **CI/CD:** GitHub Actions (Monorepo-optimized)
-- **Security:** Azure Key Vault, Managed Identity
-
-
-
 ## Projects Overview
 
 ### 1. Bigquery - Global Warming Trend Analyzer
@@ -54,8 +44,9 @@ In this project, I created a cloud-based web application where the user can down
     - Automated retrieval of real-time weather forecast data using the Open-Meteo API.
     - Transformation of time-series data into an intuitive 7-day table and hourly weather graphs.
     - Generation of a structured PDF report featuring three distinct views: Daily, Hourly, and a Combined overview.
-    - Hosted as a Streamlit application within an **Azure Container App**.
-    - **IaC:** Managed via **Azure Resource Manager (ARM) template**.
+    - The use of **Github Actions** as a CI/CD engine.
+    - Containerized with **Docker** and hosted as a Streamlit application within an **Azure Container App**.
+    - Managed via **Azure Resource Manager (ARM) template (IaC)**.
 
 View detailed documentation & code:
 [Meteo Data Pipeline - Automated Weather Forecast Reporting Tool](./open_meteo/)
@@ -63,18 +54,32 @@ View detailed documentation & code:
 
 ### 3. Azure-Native US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
 
-**Tech Stack:** Python (Pandas/Pytest) | Docker | Terraform | Azure Container Apps | Azure SQL Database | Azure Key Vault 
+**Tech Stack:** Python (incl. Pytest) | Docker | Terraform | Azure Container Apps | Azure SQL Database | Azure Key Vault 
 
-In this project, ...
+This project features a cloud-native web application deployed on Azure, designed to analyze historical price trends across the United States from 2001 to 2023.
 
-- **The Goal:** 
+To ensure analytical accuracy, I integrated **two distinct data sources**:
+
+- Primary Data: [US Electricity Price dataset](https://www.kaggle.com/datasets/alistairking/electricity-prices) (Kaggle).
+
+- Economic Context: [Consumer Price Index (CPI)](https://fred.stlouisfed.org/series/CPIAUCSL) from FRED (Federal Reserve Bank of St. Louis). 
+
+I calculated the **Real Prices (inflation-adjusted)** so electricity prices can be compared in a meaningful way.
+
+
+- **The Goal:** To provide an interactive dashboard which allows the user to explore historical US Electricity price data across different states, sectors and years. The tool provides 3 different visual outputs: line graphs, heatmaps and barcharts.
 - **Key Features:** 
-    - ...
-    - ...
-    - ...
+    - Relational data hosted in an **Azure SQL Database** with SQL views.
+    - The use of an **Azure Key Vault** to safely store SQL DB credentials.
+    - Automatic generation of a PDF report featuring three distinct visual outputs: interannual trend, interseasonal trend and a state ranking.
+    - The use of **Github Actions** as a CI/CD engine.
+    - Containerized with **Docker** and hosted as a Streamlit application within an **Azure Container App**.
+    - Managed via **Terraform (Iac)**.
+
 
 View detailed documentation & code:
-[Next Project]()
+[Azure-Native US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool](./kaggle/)
+
 
 ### 4. Next project
 
