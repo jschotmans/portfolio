@@ -1,4 +1,4 @@
-# Azure-Native US Electricity Price Analytics: An End-to-End Data Pipeline & Visualization Tool
+# US Electricity Price Analytics: An End-to-End Data Pipeline & Visualization Tool
 
 ## 1. DESCRIPTION
 
