@@ -56,7 +56,7 @@ View detailed documentation & code:
 [Meteo Data Pipeline - Automated Weather Forecast Reporting Tool](./open_meteo/)
 
 
-### 3. Azure-Native US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
+### 3. US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
 
 **Tech Stack:** Python (incl. Pytest) | Docker | Terraform | Azure Container Apps | Azure SQL Database | Azure Key Vault 
 
@@ -83,7 +83,7 @@ To provide an interactive dashboard which allows the user to explore historical 
 
 
 View detailed documentation & code:
-[Azure-Native US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool](./kaggle/)
+[US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool](./kaggle/)
 
 
 ### 4. Next project
