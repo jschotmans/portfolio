@@ -44,7 +44,7 @@ A *kaggle.Dockerfile* file is used to create an **Image** for the **Container Ap
 Under .github/workflows/ a *kaggle_deploy.yml* file is created to enable the **deployment of the application** on Azure (CI/CD).
 
 The full project structure is shown in the diagram below.
-
+```text
 kaggle/
 ├── kaggle_data/                   # Core Data Logic Package
 │   ├── __init__.py                # Makes folder a Python package
@@ -65,6 +65,7 @@ kaggle/
 ├── main_kaggle_streamlit_app.py   # Main Streamlit UI entry point
 ├── README.md                      # Detailed Kaggle project documentation
 └── requirements.txt               # Project dependencies
+````
 
 
 ## 3. USAGE EXAMPLE
