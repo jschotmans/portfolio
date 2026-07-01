@@ -211,6 +211,9 @@ class ElectricityPriceAnalyzer:
                 cmap="YlOrRd",    # Yellow-Orange-Red (darker = more expensive)
                 linewidths=.5,    # Add small gaps between boxes
                 cbar_kws={'label': 'Average Price (USD / kWh)'})
+      
+      # Make sure that years on y-axis are positioned horizontally
+      plt.yticks(rotation=0) 
 
       # Assign the colorbar from the heatmap to variable cbar
       cbar = heatmap.collections[0].colorbar
@@ -218,11 +221,14 @@ class ElectricityPriceAnalyzer:
       # Set the fontweight (and size if you want) manually
       cbar.set_label('Average Price (USD / kWh)', fontweight='bold', fontsize=11)
 
+      # Define min and max year for heatmap title
+      min_year = df_heat['Year'].min()
+      max_year = df_heat['Year'].max()
 
       # Labels and Titles
       # The Main Title (Large size)
       # Suptitle (Super Title) for the top line
-      plt.suptitle(f'Seasonal Variations in Electricity Prices: {chosen_sector.title()} sector in the state {chosen_state}\n2001-2023',
+      plt.suptitle(f'Seasonal Variations in Electricity Prices: {chosen_sector.title()} sector in the state {chosen_state}\n{min_year}-{max_year}',
                   fontsize=18,
                   fontweight='bold',
                   y=0.96, # 'y' moves it slightly up to make room for the subtitle
