@@ -21,7 +21,7 @@ It processes these parameters into three different weather forecast reports in P
 Since this web application uses a free tier of the Open-Meteo API, there is no API key required to authenticate.
 The daily limit is set to 10.000 calls/day. This tool cannot be used for commercial purpose.
 
-Via **Azure Resource Manager ** the infrastructure is created for this project on Azure:
+Via **Azure Resource Manager** the infrastructure is created for this project on Azure:
 * a Container App
 
 A *open_meteo.Dockerfile* file is used to create an **Image** for the **Container App** on Azure.
