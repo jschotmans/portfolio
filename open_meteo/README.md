@@ -10,31 +10,54 @@ The application specifically fetches:
 
 * Hourly forecast parameters: temperature (2m), apparent temperature, cloud cover and precipitation.
 
-It processes these parameters into 3 different weather forecast reports in PDF format:
-1. A daily report: a standard 7-day forecast (present day plus six following days)
-2. An hourly report: selection between 1 and 7 days with hourly forecast (1 = present day, 7 = present day plus six following days)
-3. A combined report (daily + hourly): a standard 7-day forecast (present day plus six following days)
+It processes these parameters into three different weather forecast reports in PDF format:
+1. **A daily report:** a standard 7-day forecast (present day plus six following days)
+2. **An hourly report:** selection between 1 and 7 days with hourly forecast (1 = present day, 7 = present day plus six following days)
+3. **A combined report (daily + hourly):** a standard 7-day forecast (present day plus six following days)
 
 
 ## 2. SETUP & CREDENTIALS
+
 Since this web application uses a free tier of the Open-Meteo API, there is no API key required to authenticate.
 The daily limit is set to 10.000 calls/day. This tool cannot be used for commercial purpose.
 
-An open_meteo.Dockerfile is created to setup the Container App on Azure.
+Via **Azure Resource Manager ** the infrastructure is created for this project on Azure:
+* a Container App
 
-Under .github/workflows/ a open_meteo_deploy.yml is created to enable the deployment of the application on Azure (CI/CD).
+A *open_meteo.Dockerfile* file is used to create an **Image** for the **Container App** on Azure.
 
-The project structure is shown in the diagram below.
+Under .github/workflows/ a *open_meteo_deploy.yml* is created to enable the **deployment of the application** on Azure (CI/CD).
 
-![open-meteo/diagram_project_structure/open_meteo_project.png](diagram_project_structure/open_meteo_project.png?raw=true)
+The full project structure is shown in the diagram below.
+```text
+open_meteo/
+├── .vscode/                        # Editor-specific settings
+├── example_output/                 # Sample data previews
+├── infrastructure/                 # ARM template for Azure deployment
+├── open_meteo_data/                # Core Data Logic Package
+│   ├── __init__.py                 # Makes the folder a Python package
+│   ├── config_loader.py            # Logic to parse the config.yaml file
+│   ├── format_coordinates.py       # Latitude/Longitude string formatting
+│   ├── geocoding.py                # City-to-coordinate transformation logic
+│   ├── logger_setup.py             # Centralized logging configuration
+│   ├── processor.py                # Data transformation and PDF generation
+│   ├── weather_data_client.py      # Open–Meteo API connection
+│   └── weather_utils.py            # Meteorological helper functions
+├── processed_output/               # Storage for generated PDF files
+├── application.log                 # Runtime logs for troubleshooting
+├── config.yaml                     # Application paths
+├── main_open_meteo_streamlit_app.py # Main Streamlit UI entry point
+├── README.md                       # Project overview and documentation
+└── requirements.txt                # Project dependencies
+````
 
 
 ## 3. USAGE EXAMPLE
-This is a printscreen of the GUI of the web application 
+This is a printscreen of the User Interface (UI) of the web application 
 
-![open-meteo/example_output/printscreen_gui_webapp.png](example_output/printscreen_gui_webapp.png?raw=true)
+![open-meteo/example_output/printscreen_ui_webapp.png](example_output/printscreen_ui_webapp.png?raw=true)
 
-The user can choose between 3 different weather forecast report types.
+The user can choose between three different weather forecast report types.
 
 This is an example output of daily weather forecast report for Korenmarkt, Gent on 16 April 2026.
 
@@ -46,12 +69,11 @@ This is an example output of an hourly weather forecast report (number of days =
 
 
 ## 4. HOW IT WORKS
-- Graphical User Interface: the streamlit package is used to create the look and feel of the web application.
-- Fetching: When the user enters a valid location and presses the button Generate Report in the web application, the geopy package calculates the coordinates (LAT LON format) for the given location.
-- Processing: The class WeatherDataClient() in weather_data_client.py performs an Open-Meteo API request using the received coordinates and builds
-the selected weather forecast report.
-- Download: A message is shown to the user when the report is ready for download. If an error occurred, a notification is sent to the screen.
-
+- **User Interface:** The front-end is built by the streamlit package to provide a responsive look and feel.
+- **Fetching:** When the user enters a valid location and presses the button Generate Report, the Python file *geocoding.py* calculates the coordinates (LAT LON format) for the given location.
+- **Processing:** The Python file *weather_data_client.py* performs an Open-Meteo API request using the received coordinates and builds the requested weather forecast report. The result is passed to the Python file *processor.py* which assigns a PDF extension to the report. Finally, the result is passed to the Python file *main_open_meteo_streamlit_app.py* which makes the report available for the user.
+- **Download:** A message is shown to the user when the report is ready for download. If an error occurred, a notification is sent to the screen.
+- **Restart:** the restart button resets the input field back to the default state.
 
 ## 5. LICENSE
 Distributed under the MIT License.
