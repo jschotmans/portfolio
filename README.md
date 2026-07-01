@@ -24,7 +24,9 @@ Python Institute : [PCEP™ – Certified Entry-Level Python Programmer](https:/
 
 In this project, I bridge the gap between cloud data warehousing and statistical analysis.
 
-- **The Goal:** Investigate whether specific locations show a statistically significant warming trend over time.
+- **The Goal:** 
+Investigate whether specific locations show a statistically significant warming trend over time.
+
 - **Key Features:** 
     - Automated SQL queries to BigQuery.
     - Time-series analysis and significance testing (p-values).
@@ -39,10 +41,12 @@ View detailed documentation & code:
 
 In this project, I created a cloud-based web application where the user can download 3 different types of weather forecast reports (daily, hourly and combined) for a given location.
 
-- **The Goal:** To automate the transformation of raw meteorological data into usable weather reports. By using the German ICON global model via the Open-Meteo API, this tool provides users with insights through a combination of daily, hourly or combined weather forecast reports, all compiled into shareable PDFs.
+- **The Goal:** 
+To automate the transformation of raw meteorological data into usable weather reports. By using the German ICON global model via the Open-Meteo API, this tool provides users with insights through a combination of daily, hourly or combined weather forecast reports, all compiled into shareable PDFs.
+
 - **Key Features:** 
     - Automated retrieval of real-time weather forecast data using the Open-Meteo API.
-    - Transformation of time-series data into an intuitive 7-day table and hourly weather graphs.
+    - Transformation of time-series data into a 7-day table and hourly weather graphs.
     - Generation of a structured PDF report featuring three distinct views: Daily, Hourly, and a Combined overview.
     - The use of **Github Actions** as a CI/CD engine.
     - Containerized with **Docker** and hosted as a Streamlit application within an **Azure Container App**.
@@ -66,8 +70,9 @@ To ensure analytical accuracy, I integrated **two distinct data sources**:
 
 I calculated the **Real Prices (inflation-adjusted)** so electricity prices can be compared in a meaningful way.
 
+- **The Goal:** 
+To provide an interactive dashboard which allows the user to explore historical US Electricity price data across different states, sectors and years. The tool provides 3 different visual outputs: line graphs, heatmaps and barcharts.
 
-- **The Goal:** To provide an interactive dashboard which allows the user to explore historical US Electricity price data across different states, sectors and years. The tool provides 3 different visual outputs: line graphs, heatmaps and barcharts.
 - **Key Features:** 
     - Relational data hosted in an **Azure SQL Database** with SQL views.
     - The use of an **Azure Key Vault** to safely store SQL DB credentials.
@@ -88,6 +93,7 @@ View detailed documentation & code:
 In this project, ...
 
 - **The Goal:** 
+
 - **Key Features:** 
     - ...
     - ...
