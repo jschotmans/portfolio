@@ -4,13 +4,14 @@ import matplotlib.pyplot as plt
 import sys
 
 # --- Custom Imports ---
-from google_bigquery_data.logger_setup import setup_logging
-from google_bigquery_data.config_loader import load_config, get_project_root
-from google_bigquery_data.temperature_client import TemperatureClient
+from bigquery.google_bigquery_data.logger_setup import setup_logging
+from bigquery.google_bigquery_data.config_loader import load_config, get_project_root
+from bigquery.google_bigquery_data.temperature_client import TemperatureClient
 
 
 # Processor function collects all subcomponents and is called by main.py
-def processor(locations):
+def processor(locations: dict, 
+              your_project_id: str):
 
     # 1. Initialize Logging FIRST (so we can log any setup errors)
     logger = setup_logging()
@@ -41,7 +42,7 @@ def processor(locations):
 
 
     # Initialize the client (ensure Logging is set up previously)
-    client = TemperatureClient(project_id='your-project-id') #Enter your project_id here
+    client = TemperatureClient(project_id=your_project_id) #your GCP project_id
 
     # Add this message log to PROVE the loop is starting
     logger.info(f"Starting loop for {len(locations)} locations...")
@@ -99,3 +100,13 @@ def processor(locations):
             logger.error(f"Failed to process {country}: {e}", exc_info=True)
 
     logger.info("--- Program Finished ---")
+
+
+if __name__ == '__main__':
+
+    location = {'064510': 
+                ['Brussels International Airport', 'Belgium', '064510']}
+
+    engine = processor(locations=location, 
+                       your_project_id='your-GCP-project-id' #GCP project-id
+                       ) 
