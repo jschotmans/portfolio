@@ -124,7 +124,7 @@ This is an example output of a JPEG graph showing the temperature trend
 - **Analysis:** The private method `__data_plotter()` inside `temperature_client.py` uses the 
   `scipy` package to calculate the linear regression slope to determine if temperatures 
   are rising or falling.
-- **Plotting:** The `__data_plotter()` method also utilizes the `seaborn` package to draw a 
+- **Plotting:** The `__data_plotter()` method also utilizes the the `seaborn` package to draw a 
   regression line over the scatter plot of the temperature data.
 
 
