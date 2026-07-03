@@ -99,9 +99,9 @@ The barchart illustrates that for approximately 66% of states, the average real 
 
 ## 4. HOW IT WORKS
 
-- **User Interface:** The front-end is built by the streamlit package integrated with a custom CSS styling module to provide a responsive look and feel with a Light/Dark mode option.
-- **Fetching:** When the user enters a valid value in the input fields and presses the Generate Graph button, the Python file *connect_to_az_sql_db.py* is activated and connects with the Azure SQL database to retrieve the data.
-- **Processing:** The Python file *electricity_price_analyzer.py* performs calculations and creates the requested visualization. The result is passed to the Python file *processor.py* which assigns a PDF extension to the graph. Finally, the result is passed to the Python file *main_kaggle_streamlit_app.py* which makes the graph available for the user.
+- **User Interface:** The front-end is built by the `streamlit` package integrated with a custom CSS styling module to provide a responsive look and feel with a Light/Dark mode option.
+- **Fetching:** When the user enters a valid value in the input fields and presses the Generate Graph button, the Python file `connect_to_az_sql_db.py` is activated and connects with the Azure SQL database to retrieve the data.
+- **Processing:** The Python file `electricity_price_analyzer.py` performs calculations and creates the requested visualization. The result is passed to the Python file `processor.py` which assigns a PDF extension to the graph. Finally, the result is passed to the Python file `main_kaggle_streamlit_app.py` which makes the graph available for the user.
 - **Download:** A preview of the resulting graph is shown to the user in the web browser. The download button enables the user to download the graph in PDF format. 
 - **Restart:** the restart button resets all fields back to the default state.
 
