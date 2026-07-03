@@ -69,9 +69,9 @@ This is an example output of an hourly weather forecast report (number of days =
 
 
 ## 4. HOW IT WORKS
-- **User Interface:** The front-end is built by the streamlit package to provide a responsive look and feel.
-- **Fetching:** When the user enters a valid location and presses the button Generate Report, the Python file *geocoding.py* calculates the coordinates (LAT LON format) for the given location.
-- **Processing:** The Python file *weather_data_client.py* performs an Open-Meteo API request using the received coordinates and builds the requested weather forecast report. The result is passed to the Python file *processor.py* which assigns a PDF extension to the report. Finally, the result is passed to the Python file *main_open_meteo_streamlit_app.py* which makes the report available for the user.
+- **User Interface:** The front-end is built by the `streamlit` package to provide a responsive look and feel.
+- **Fetching:** When the user enters a valid location and presses the button Generate Report, the Python file `geocoding.py` calculates the coordinates (LAT LON format) for the given location.
+- **Processing:** The Python file `weather_data_client.py` performs an Open-Meteo API request using the received coordinates and builds the requested weather forecast report. The result is passed to the Python file `processor.py` which assigns a PDF extension to the report. Finally, the result is passed to the Python file `main_open_meteo_streamlit_app.py` which makes the report available for the user.
 - **Download:** A message is shown to the user when the report is ready for download. If an error occurred, a notification is sent to the screen.
 - **Restart:** the restart button resets the input field back to the default state.
 
