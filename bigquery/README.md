@@ -62,7 +62,7 @@ bigquery/
 ## 3. USAGE EXAMPLE
 The primary way to run the tool is via the main entry point:
 ```bash
-python main.py
+python -m bigquery.main
 ```
 
 Below is a basic example of how to use the class in your 
