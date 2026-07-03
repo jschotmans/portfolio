@@ -1,4 +1,4 @@
-# GLOBAL WARMING TREND ANALYZER
+# GLOBAL WARMING ANALYZER
 
 ## 1. DESCRIPTION
 
@@ -6,16 +6,16 @@ This Python program consists of a custom class designed to
 interact with the Google BigQuery Public Data (NOAA GSOD dataset)
 to visualize historical temperature trends for specific international airports.
 
-The tool specifically fetches:
-* Daily Mean Temperature data (converted from Fahrenheit to Celsius)
-* Historical weather station data from the 'noaa_gsod' table
+The tool fetches historical weather station data, more specifically:
+* Daily Mean Temperature data from the 'noaa_gsod' table
 
-It processes a 40-year period (default 1980-2020) of historical data for 
-specified airport locations and generates:
-1. A linear regression trend plot using Matplotlib and Seaborn
-2. A processed CSV data table for further analysis
+It processes a 40-year period (default 1980-2020) of historical temperature data for 
+specified airport locations and returns following output:
+1. **Regression plot:** view how temperature values evolve over time
+2. **CSV table:** processed data in table format for further analysis
 
-It calculates statistical significance (p-value) and correlation (R-squared)
+Originally, the temperature values are expressed in degrees Fahrenheit. The python program converts the temperature to degrees Celcius.
+Futhermore, the Python program calculates a statistical significance (p-value) and correlation (R-squared)
 to scientifically determine if a warming trend is present.
 
 Please note that this tool requires a Google Cloud Platform account with 
@@ -33,15 +33,30 @@ Unlike open APIs, this tool requires Google Cloud Authentication.
    $ gcloud auth application-default login
 
 3. Configuration:
-   This project uses a 'config.yaml' file to manage paths and settings.
-   Ensure this file exists in the root directory with the following structure:
-   
-   paths:
-     input_path: "data/input"
-     output_path_graphs: "processed_output/graphs"
-     output_path_tables: "processed_output/tables"
-   gcp:
-     project_id: "your-project-id"
+   This project uses a 'config.yaml' file to manage paths.
+
+The full project structure is shown in the diagram below.
+
+````text
+bigquery/
+├── __pycache__/             # Automatically generated Python bytecode (compiled files)
+├── .vscode/                 # Editor-specific settings (debugger configs, linting, etc.)
+├── example_output/          # Folder containing sample results
+├── google_bigquery_data/    # Sub-package containing the core logic
+│   ├── __pycache__/         # Compiled Python files for this sub-module
+│   ├── __init__.py          # Marks this folder as a Python package
+│   ├── config_loader.py     # Script to read and parse the config.yaml file
+│   ├── logger_setup.py      # Sets up how errors and info are logged to application.log
+│   ├── processor.py         # The main logic for processing the BigQuery data
+│   └── temperature_client.py# Client for interacting with specific BigQuery table
+├── processed_output/        # Destination folder where the final results are saved
+├── application.log          # Text file containing runtime messages and error logs
+├── config.yaml              # Application paths
+├── input_data.py            # Dictionary with raw data inputs
+├── main.py                  # The main entry point script that runs the entire program
+├── README.md                # Project documentation and setup instructions
+└── requirements.txt         # Project dependencies
+```
 
 
 ## 3. USAGE EXAMPLE
@@ -54,10 +69,10 @@ Below is a basic example of how to use the class in your
 own script:
 ```python
 import matplotlib.pyplot as plt
-from google_bigquery_data.temperature_client import TemperatureClient
+from bigquery.google_bigquery_data.temperature_client import TemperatureClient
 
-# Initialize the client (ensure Logging and Paths are set up previously)
-client = TemperatureClient(project_id='your-project-id')
+# Initialize the client 
+client = TemperatureClient(project_id='your-project-id': str) #enter your GCP project-id
 
 # Example parameters
 station_id = '855740' # Santiago International Airport
@@ -99,14 +114,17 @@ This is an example output of a JPEG graph showing the temperature trend
 ![bigquery/example_output/graph_Chile.jpeg](example_output/graph_Chile.jpeg?raw=true)
 
 ## 4. HOW IT WORKS
-- Fetching: The class constructs parameterized SQL queries to extract 
-  specific weather station data from the BigQuery 'noaa_gsod' tables.
-- Processing: It filters for specific months, converts units to Celsius, 
-  and handles missing data points using Pandas.
-- Analysis: It uses Scipy to calculate the linear regression slope 
-  to determine if temperatures are rising or falling.
-- Plotting: It uses Seaborn to draw a regression line over the 
-  scatter plot of annual temperature data.
+
+- **Fetching:** The Python file `temperature_client.py` constructs parameterized SQL queries to extract 
+  the temperature data for the specified time range from the BigQuery `noaa_gsod` table.
+- **Processing:** The output from `temperature_client.py` is passed to `processor.py`, which assigns 
+  application paths and necessary output formats. It filters for specific months, converts units 
+  to Celsius, and handles missing data points using Pandas.
+- **Analysis:** The private method `__data_plotter()` inside `temperature_client.py` uses the 
+  `scipy` package to calculate the linear regression slope to determine if temperatures 
+  are rising or falling.
+- **Plotting:** The `__data_plotter()` method also utilizes the `seaborn` package to draw a 
+  regression line over the scatter plot of the temperature data.
 
 
 ## 5. LICENSE
