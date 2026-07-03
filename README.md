@@ -18,7 +18,7 @@ Python Institute : [PCEP™ – Certified Entry-Level Python Programmer](https:/
 
 ## Projects Overview
 
-### 1. Bigquery - Global Warming Trend Analyzer
+### 1. Bigquery - Global Warming Analyzer
 
 **Tech Stack:** Python | Google BigQuery | SQL
 
@@ -33,7 +33,7 @@ Investigate whether specific locations show a statistically significant warming 
     - Dynamic location-based filtering.
 
 View detailed documentation & code:
-[Bigquery - Global Warming Trend Analyzer](./bigquery/)
+[Bigquery - Global Warming Analyzer](./bigquery/)
 
 ### 2. Meteo Data Pipeline - Automated Weather Forecast Reporting Tool
 
