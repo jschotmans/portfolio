@@ -37,7 +37,8 @@ Unlike open APIs, this tool requires Google Cloud Authentication.
 
 The full project structure is shown in the diagram below.
 
-````text
+text
+```
 bigquery/
 ├── __pycache__/             # Automatically generated Python bytecode (compiled files)
 ├── .vscode/                 # Editor-specific settings (debugger configs, linting, etc.)
