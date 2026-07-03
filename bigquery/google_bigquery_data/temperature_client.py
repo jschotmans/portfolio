@@ -67,32 +67,32 @@ class TemperatureClient():
     # ------------------
 
     try:
-      #Create a local client inside the method instead of on class level (to prevent picling errors)
+      #Create a local client inside the method instead of on class level
       client = bigquery.Client(project=self.project_id)
 
     # 1. Build the list of sub-queries using Python
       query_parts = []
 
       for year in range(self.start_year, self.end_year+1):
-        # Select ONLY the columns you need to keep the scan cost low
+        # Select ONLY the needed columns to keep the scan cost low
         part = f"""
         SELECT year, mo, da, temp
         FROM `{self.project_name}.noaa_gsod.gsod{year}`
         WHERE stn = '{self.station_id}' AND mo = '{self.month}' AND 
-        temp < 999.9 # Vital safety check for missing data
+        temp < 999.9 #safety check for missing data
         """
         query_parts.append(part)
 
       # 2. Join them all with UNION ALL (= concatenate columns vertically)
       combined_query = " WITH all_years AS (" + " UNION ALL ".join(query_parts) + ")"
 
-      # 3. Add the ranking logic on top of the combined data
+      # 3. Add the ranking logic on top of the combined data 
       final_query = combined_query + """
       SELECT
           year, mo AS month, da AS day, temp,
           ROUND((temp - 32) * 5/9, 1) AS temp_celsius
       FROM all_years
-      QUALIFY ROW_NUMBER() OVER(PARTITION BY year ORDER BY temp DESC) = 1
+      QUALIFY ROW_NUMBER() OVER(PARTITION BY year ORDER BY temp DESC) = 1 
       ORDER BY year
       """
 
@@ -101,10 +101,10 @@ class TemperatureClient():
       safe_config = bigquery.QueryJobConfig(maximum_bytes_billed=10**10)
       query_job = client.query(final_query, job_config=safe_config)
 
-        # 4b. Run the query and convert it to pd.DataFrame
+      # 4b. Run the query and convert it to pd.DataFrame
       raw_df = query_job.to_dataframe()
 
-            # 5. create a pandas DataFrame that contains every year 
+      # 5. create a pandas DataFrame that contains every year 
       # Some years might have fallen out if the query result for that year is empty
       # The code line below keeps all years within scope
       all_years_df = pd.DataFrame({'year': [str(y) for y in range(self.start_year, self.end_year+1)]})
