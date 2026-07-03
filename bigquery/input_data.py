@@ -2,6 +2,9 @@
 #!/usr/bin/env
 
 #input data for processor function that is used in main.py
+
+#key --> station_id in 'noaa_gsod' table
+#value --> list: [airport name, country name, station_id]
 locations = {'064510': ['Brussels International Airport', 'Belgium', '064510'],
             '476710': ['Tokyo International Airport', 'Japan', '476710'],
             '724050' : ['Washington D.C. International Airport', 'United States', '724050'],
