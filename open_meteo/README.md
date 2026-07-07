@@ -5,10 +5,37 @@ This cloud-based web application allows a user to download three different types
 weather forecast reports. The program fetches meteorological data from Open-Meteo API,
 using the German DWD ICON model.
 
-The application specifically fetches:
-* Daily forecast parameters: min/max temperature (2m), precipitation sum, precipitation hours, weather code, sunrise, sunset, sunshine duration, daylight duration, max wind speed (10m) and dominant wind direction (10m).
+The application fetches **daily** and **hourly** forecast parameters, as shown in the class diagram below:
 
-* Hourly forecast parameters: temperature (2m), apparent temperature, cloud cover and precipitation.
+```mermaid
+classDiagram
+    direction LR
+    class Daily Parameters {
+        +ISO8601 time
+        +float temperature_2m_max [°C]
+        +float temperature_2m_min [°C]
+        +float precipitation_sum [mm]
+        +int precipitation_hours [h]
+        +int weather_code [WMO]
+        +ISO8601 sunrise
+        +ISO8601 sunset
+        +float sunshine_duration [s]
+        +float daylight_duration [s]
+        +float wind_speed_10m_max [km/h]
+        +int wind_direction_10m_dominant [°]
+    }
+
+    class Hourly Parameters {
+        +ISO8601 time
+        +float temperature_2m [°C]
+        +float apparent_temperature [°C]
+        +int cloud_cover [%]
+        +float precipitation [mm]
+    }
+
+    OpenMeteoAPI --|> Daily Parameters : fetches
+    OpenMeteoAPI --|> Hourly Parameters : fetches
+```
 
 It processes these parameters into three different weather forecast reports in PDF format:
 1. **A daily report:** a standard 7-day forecast (present day plus six following days)
