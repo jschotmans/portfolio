@@ -6,16 +6,26 @@ This cloud-native web application enables a user to explore and gain insights in
 
 Real Prices are calculated to adjust for inflation so a meaningful comparison can be made. The Real Price is expressed in 2023 US Dollars. 
 
-
-
 Following columns are used from the primary data:
 
-* year
-* month
-* stateDescription
-* sectorName
-* average nominal price per kwh (calculated via SQL template)
-* average real price per kwh (calculated via SQL template)
+```mermaid
+graph LR
+    subgraph Primary Data
+        A[year]
+        B[month]
+        C[stateDescription]
+        D[sectorName]
+    end
+
+    subgraph SQL Template Calculations
+        E[[average nominal price per kwh]]
+        F[[average real price per kwh]]
+    end
+
+    A & B & C & D --> Output
+    E & F --> Output
+    Output(Final Relational Dataset)
+```
 
 These parameters are processed into three different graph reports:
 
