@@ -49,9 +49,9 @@ The Python file `main_kaggle_streamlit_app.py` handles the Dashboard UI via Stre
 
 A `styling` module manages the user interface, including dynamic CSS injection for Light and Dark mode persistence.
 
-A *kaggle.Dockerfile* file is used to create an **Image** for the **Container App** on Azure.
+A `kaggle.Dockerfile` file is used to create an **Image** for the **Container App** on Azure.
 
-Under .github/workflows/ a *kaggle_deploy.yml* file is created to enable the **deployment of the application** on Azure (CI/CD).
+Under .github/workflows/ a `kaggle_deploy.yml` file is created to enable the **deployment of the application** on Azure (CI/CD).
 
 The full project structure is shown in the diagram below.
 ```text
