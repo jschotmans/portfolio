@@ -59,11 +59,11 @@ This is a printscreen of the User Interface (UI) of the web application
 
 The user can choose between three different weather forecast report types.
 
-This is an example output of daily weather forecast report for Korenmarkt, Gent on 16 April 2026.
+This is an example output of **a daily weather forecast report** for Korenmarkt, Gent on 16 April 2026.
 
 ![open-meteo/example_output/20260416_daily_weather_report_Gent.png](example_output/20260416_daily_weather_report_Gent.png?raw=true)
 
-This is an example output of an hourly weather forecast report (number of days = 1) for Via Celio Vibenna, Rome (Italy) on 16 April 2026.
+This is an example output of **an hourly weather forecast report** (number of days = 1) for Via Celio Vibenna, Rome (Italy) on 16 April 2026.
 
 ![open-meteo/example_output/20260416_hourly_weather_report_Rome.png](example_output/20260416_hourly_weather_report_Rome.png?raw=true)
 
@@ -73,7 +73,7 @@ This is an example output of an hourly weather forecast report (number of days =
 - **Fetching:** When the user enters a valid location and presses the button Generate Report, the Python file `geocoding.py` calculates the coordinates (LAT LON format) for the given location.
 - **Processing:** The Python file `weather_data_client.py` performs an Open-Meteo API request using the received coordinates and builds the requested weather forecast report. The result is passed to the Python file `processor.py` which assigns a PDF extension to the report. Finally, the result is passed to the Python file `main_open_meteo_streamlit_app.py` which makes the report available for the user.
 - **Download:** A message is shown to the user when the report is ready for download. If an error occurred, a notification is sent to the screen.
-- **Restart:** the restart button resets the input field back to the default state.
+- **Restart:** The restart button resets the input field back to the default state.
 
 ## 5. LICENSE
 Distributed under the MIT License.
