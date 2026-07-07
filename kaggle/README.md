@@ -43,11 +43,11 @@ Via **Terraform** the infrastructure is created for this project on Azure:
 * an Azure SQL Database and Azure Key Vault
 * a Container App
 
-Using the Python file *kaggle_data/upload_data_to_az_sql_db.py* the two relational datasets (Kaggle Electricity Prices and Consumer Price Index; both in CSV format) where uploaded to the **Azure SQL Database** with access managed by **Azure Key Vault**.
+Using the Python file `kaggle_data/upload_data_to_az_sql_db.py` the two relational datasets (Kaggle Electricity Prices and Consumer Price Index; both in CSV format) where uploaded to the **Azure SQL Database** with access managed by **Azure Key Vault**.
 
-The Python file *main_kaggle_streamlit_app.py* handles the Dashboard UI via Streamlit library.
+The Python file `main_kaggle_streamlit_app.py` handles the Dashboard UI via Streamlit library.
 
-A *styling* module manages the user interface, including dynamic CSS injection for Light and Dark mode persistence.
+A `styling` module manages the user interface, including dynamic CSS injection for Light and Dark mode persistence.
 
 A *kaggle.Dockerfile* file is used to create an **Image** for the **Container App** on Azure.
 
