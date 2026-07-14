@@ -75,7 +75,7 @@ To provide an interactive dashboard which allows the user to explore historical 
 
 - **Key Features:** 
     - Relational data hosted in an **Azure SQL Database** with SQL views.
-    - The use of an **Azure Key Vault** to safely store SQL DB credentials.
+    - The use of an **Azure Key Vault** to store SQL DB credentials.
     - Automatic generation of a PDF report featuring three distinct visual outputs: interannual trend, interseasonal trend and a state ranking.
     - The use of **Github Actions** as a CI/CD engine.
     - Containerized with **Docker** and hosted as a Streamlit application within an **Azure Container App**.
