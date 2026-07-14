@@ -51,9 +51,9 @@ The daily limit is set to 10.000 calls/day. This tool cannot be used for commerc
 Via **Azure Resource Manager** the infrastructure is created for this project on Azure:
 * a Container App
 
-A *open_meteo.Dockerfile* file is used to create an **Image** for the **Container App** on Azure.
+A `open_meteo.Dockerfile` file is used to create an **Image** for the **Container App** on Azure.
 
-Under .github/workflows/ a *open_meteo_deploy.yml* is created to enable the **deployment of the application** on Azure (CI/CD).
+Under .github/workflows/ a `open_meteo_deploy.yml` is created to enable the **deployment of the application** on Azure (CI/CD).
 
 The full project structure is shown in the diagram below.
 ```text
