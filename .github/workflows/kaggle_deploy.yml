@@ -2,39 +2,60 @@ name: Kaggle Project Pipeline Deployment
 
 on:
   push:
-    branches: 
-      - dev
+    branches: [ dev ]
     paths:
       - 'kaggle/**'
       - 'kaggle.Dockerfile'
       - 'kaggle/infrastructure/**'
       - '.github/workflows/kaggle_deploy.yml'
+  
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Action to perform'
+        required: true
+        default: 'apply'
+        type: choice
+        options:
+          - apply
+          - destroy
 
 jobs:
-  test-and-deploy:
+  manage-infrastructure:
     runs-on: ubuntu-latest
+    
+    # Define these once here; these allow Terraform to access the Azure Backend Storage (Init, Plan, Apply)
+    env:
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # --- 1. Python Setup & Testing (Always run on Apply/Push) ---
       - name: Set up Python
+        if: "${{ github.event.inputs.action != 'destroy' }}"
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      # Install system dependencies needed to compile pyodbc
-      - name: Install System Dependencies for SQL
+      - name: Install System Dependencies
+        if: "${{ github.event.inputs.action != 'destroy' }}"
         run: |
           sudo apt-get update
           sudo apt-get install -y unixodbc-dev
 
       - name: Install dependencies
+        if: "${{ github.event.inputs.action != 'destroy' }}"
         run: |
           pip install -r kaggle/requirements.txt
           pip install pytest
 
-      # Provide dummy env variables so code doesn't crash during testing
       - name: Run Tests
+        if: "${{ github.event.inputs.action != 'destroy' }}"
         env:
           DB_SERVER: "localhost"
           DB_NAME: "testdb"
@@ -42,22 +63,47 @@ jobs:
           DB_PASSWORD: "password"
         run: pytest tests/
 
+      # --- 2. Azure Authentication ---
       - name: Azure Login
         uses: azure/login@v2
         with:
           creds: ${{ secrets.KAGGLE_AZURE_CREDENTIALS }}
 
-      - name: ACR Login
-        run: az acr login --name ${{ secrets.KAGGLE_ARC_NAME }}
-
+      # --- 3. Docker Build & Push (Only on Apply/Push) ---
       - name: Build and Push Image
+        if: "${{ github.event.inputs.action != 'destroy' }}"
         run: |
+          az acr login --name ${{ secrets.KAGGLE_ARC_NAME }}
           docker build -f kaggle.Dockerfile -t ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }} .
           docker push ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }}
 
-      - name: Deploy to Azure Container App
+      # --- 4. Terraform Workflow ---
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        working-directory: kaggle/infrastructure
+        run: terraform init
+
+      - name: Terraform Action
+        working-directory: kaggle/infrastructure
         run: |
-          az containerapp update \
-            --name kaggle-webapp \
-            --resource-group ${{ secrets.KAGGLE_RESOURCE_GROUP }} \
-            --image ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }}
+          # Determine if we are applying or destroying
+          # If it's a git push, input is null, so we default to 'apply'
+          INPUT_ACTION="${{ github.event.inputs.action }}"
+          ACTION=${INPUT_ACTION:-apply} 
+          
+          if [ "$ACTION" == "destroy" ]; then
+            echo "Running Terraform Destroy..."
+            terraform destroy -auto-approve \
+              -var="container_image_tag=${{ github.sha }}" \
+              -var="app_environment=dev" \
+              -var="admin_object_id=${{ secrets.MY_PERSONAL_OBJECT_ID }}"
+          else
+            echo "Running Terraform Apply..."
+            terraform apply -auto-approve \
+              -var="container_image_tag=${{ github.sha }}" \
+              -var="app_environment=dev" \
+              -var="admin_object_id=${{ secrets.MY_PERSONAL_OBJECT_ID }}"
+          fi
+

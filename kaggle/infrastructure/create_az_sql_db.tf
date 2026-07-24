@@ -13,10 +13,18 @@ resource "azurerm_key_vault" "vault" {
   tenant_id                   = data.azurerm_client_config.current.tenant_id
   sku_name                    = "standard"
 
+  # This allows GitHub Actions to manage the secrets
   access_policy {
     tenant_id = data.azurerm_client_config.current.tenant_id
     object_id = data.azurerm_client_config.current.object_id
     secret_permissions = ["Get", "List", "Set", "Delete", "Purge", "Recover"]
+  }
+
+  # This allows you to see the secrets in azure portal
+  access_policy {
+    tenant_id = data.azurerm_client_config.current.tenant_id
+    object_id = var.admin_object_id 
+    secret_permissions = ["Get", "List", "Set"]
   }
 }
 
@@ -46,4 +54,50 @@ resource "azurerm_mssql_firewall_rule" "allow_azure_services" {
   server_id        = azurerm_mssql_server.sql_server.id
   start_ip_address = "0.0.0.0"
   end_ip_address   = "0.0.0.0"
+}
+
+
+# This resource will ONLY run when a NEW database is created
+resource "null_resource" "db_initial_setup" {
+  triggers = {
+    database_id = azurerm_mssql_database.sql_db.id
+  }
+
+  depends_on = [
+    azurerm_mssql_database.sql_db, 
+    azurerm_mssql_firewall_rule.allow_azure_services
+  ]
+
+  provisioner "local-exec" {
+    environment = {
+      DB_SERVER   = azurerm_mssql_server.sql_server.fully_qualified_domain_name
+      DB_NAME     = azurerm_mssql_database.sql_db.name
+      DB_USER     = azurerm_mssql_server.sql_server.administrator_login
+      DB_PASSWORD = random_password.sql_password.result
+    }
+
+    command = <<EOT
+      # Define common connection string
+      CONN="-S $DB_SERVER -d $DB_NAME -U $DB_USER -P $DB_PASSWORD"
+      T_PATH="${path.module}/../SQL_templates"
+
+      echo "Phase 1: Creating Snapshot Tables..."
+      sqlcmd $CONN -i $T_PATH/create_snapshot_table.sql
+
+      echo "Phase 2: Uploading Raw Data via Python..."
+      pip install -r ${path.module}/../requirements.txt
+      python ${path.module}/../kaggle_data/upload_data_to_az_sql_db/upload_data.py
+
+      echo "Phase 3: Running Data Preparation & Transformations..."
+      sqlcmd $CONN -i $T_PATH/data_preparation.sql
+
+      echo "Phase 4: Creating Gold Layer Views..."
+      sqlcmd $CONN -i $T_PATH/vw_InflationAdjustedPrices_gold.sql
+
+      echo "Phase 5: Creating Performance Indexes..."
+      sqlcmd $CONN -i $T_PATH/create_index.sql
+
+      echo "Initialization complete. (Skipped: delete_view_table.sql and rename_view_table.sql)"
+    EOT
+  }
 }
