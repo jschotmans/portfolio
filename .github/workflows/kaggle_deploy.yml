@@ -24,7 +24,6 @@ jobs:
   manage-infrastructure:
     runs-on: ubuntu-latest
     
-    # Define these once here; these allow Terraform to access the Azure Backend Storage (Init, Plan, Apply)
     env:
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
@@ -35,7 +34,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # --- 1. Python Setup & Testing (Always run on Apply/Push) ---
+      # --- 1. Preparation ---
       - name: Set up Python
         if: "${{ github.event.inputs.action != 'destroy' }}"
         uses: actions/setup-python@v5
@@ -63,21 +62,7 @@ jobs:
           DB_PASSWORD: "password"
         run: pytest tests/
 
-      # --- 2. Azure Authentication ---
-      - name: Azure Login
-        uses: azure/login@v2
-        with:
-          creds: ${{ secrets.KAGGLE_AZURE_CREDENTIALS }}
-
-      # --- 3. Docker Build & Push (Only on Apply/Push) ---
-      - name: Build and Push Image
-        if: "${{ github.event.inputs.action != 'destroy' }}"
-        run: |
-          az acr login --name ${{ secrets.KAGGLE_ARC_NAME }}
-          docker build -f kaggle.Dockerfile -t ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }} .
-          docker push ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }}
-
-      # --- 4. Terraform Workflow ---
+      # --- 2. Terraform Initialization ---
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
@@ -85,11 +70,36 @@ jobs:
         working-directory: kaggle/infrastructure
         run: terraform init
 
+      # --- 3. Create Registry First (Only on Apply/Push) ---
+      - name: Terraform Apply (Registry Only)
+        if: "${{ github.event.inputs.action != 'destroy' }}"
+        working-directory: kaggle/infrastructure
+        run: |
+          terraform apply -target=azurerm_container_registry.acr -auto-approve \
+            -var="container_image_tag=${{ github.sha }}" \
+            -var="app_environment=dev" \
+            -var="admin_object_id=${{ secrets.MY_PERSONAL_OBJECT_ID }}"
+
+      # --- 4. Docker Build & Push (Now that Registry exists) ---
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.KAGGLE_AZURE_CREDENTIALS }}
+
+      - name: ACR Login
+        if: "${{ github.event.inputs.action != 'destroy' }}"
+        run: az acr login --name ${{ secrets.KAGGLE_ARC_NAME }}
+
+      - name: Build and Push Image
+        if: "${{ github.event.inputs.action != 'destroy' }}"
+        run: |
+          docker build -f kaggle.Dockerfile -t ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }} .
+          docker push ${{ secrets.KAGGLE_ARC_NAME }}.azurecr.io/kaggle-webapp:${{ github.sha }}
+
+      # --- 5. Final Terraform Action (Full Apply or Full Destroy) ---
       - name: Terraform Action
         working-directory: kaggle/infrastructure
         run: |
-          # Determine if we are applying or destroying
-          # If it's a git push, input is null, so we default to 'apply'
           INPUT_ACTION="${{ github.event.inputs.action }}"
           ACTION=${INPUT_ACTION:-apply} 
           
@@ -100,10 +110,9 @@ jobs:
               -var="app_environment=dev" \
               -var="admin_object_id=${{ secrets.MY_PERSONAL_OBJECT_ID }}"
           else
-            echo "Running Terraform Apply..."
+            echo "Running Full Terraform Apply..."
             terraform apply -auto-approve \
               -var="container_image_tag=${{ github.sha }}" \
               -var="app_environment=dev" \
               -var="admin_object_id=${{ secrets.MY_PERSONAL_OBJECT_ID }}"
           fi
-
