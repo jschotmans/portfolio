@@ -11,8 +11,9 @@ terraform {
 provider "azurerm" {
   features {
     key_vault {
+      # This ensures secrets are permanently deleted so you can recreate them instantly
       purge_soft_delete_on_destroy    = true
-      recover_soft_deleted_key_vaults = true
+      recover_soft_deleted_key_vaults = false
     }
   }
 }

@@ -91,34 +91,28 @@ resource "null_resource" "db_initial_setup" {
       echo "Waiting for SQL Server to initialize authentication..."
       sleep 15
 
-      # Full path to sqlcmd on Ubuntu runners
-      SQLCMD="/opt/mssql-tools18/bin/sqlcmd"
-
-      # sqlcmd will automatically use the SQLCMDPASSWORD env var
-      # -C is added to trust the server certificate (required for Driver 18)
-
-      # Define common connection string
-      CONN="$SQLCMD -S $DB_SERVER -d $DB_NAME -U $DB_USER -C"
-      T_PATH="${path.module}/../SQL_templates"
+      # Define the path to the tool once
+      SQL="/opt/mssql-tools18/bin/sqlcmd"
+      T_PATH="${path.module}/../SQL_templates"      
 
       echo "Phase 1: Uploading Raw Data via Python..."
       pip install -r ${path.module}/../requirements.txt
       python ${path.module}/../kaggle_data/upload_data_to_az_sql_db.py
 
       # echo "Phase 2: Creating Performance Indexes..."
-      # sqlcmd $CONN -i $T_PATH/create_index.sql
+      $SQL -S $DB_SERVER -d $DB_NAME -U $DB_USER -C -i $T_PATH/create_index.sql
 
       echo "Phase 3: Creating layer view vw_inflation_adjusted_prices..."
-      sqlcmd $CONN -i $T_PATH/vw_inflation_adjusted_prices.sql
+      $SQL -S $DB_SERVER -d $DB_NAME -U $DB_USER -C -i $T_PATH/vw_inflation_adjusted_prices.sql
 
       echo "Phase 4: Creating layer view vw_inflation_adjusted_prices_valid_states_and_sectors..."
-      sqlcmd $CONN -i $T_PATH/vw_inflation_adjusted_prices_valid_states_and_sectors.sql
+      $SQL -S $DB_SERVER -d $DB_NAME -U $DB_USER -C -i $T_PATH/vw_inflation_adjusted_prices_valid_states_and_sectors.sql
 
       echo "Phase 5: Creating Gold Layer view vw_InflationAdjustedPrices_gold...."
-      sqlcmd $CONN -i $T_PATH/vw_InflationAdjustedPrices_gold.sql
+      $SQL -S $DB_SERVER -d $DB_NAME -U $DB_USER -C -i $T_PATH/vw_InflationAdjustedPrices_gold.sql
 
       echo "Phase 6: Creating Snapshot table..."
-      sqlcmd $CONN -i $T_PATH/create_snapshot_table.sql
+      $SQL -S $DB_SERVER -d $DB_NAME -U $DB_USER -C -i $T_PATH/create_snapshot_table.sql
 
       echo "Initialization complete. (Skipped: delete_view_table.sql and rename_view_table.sql)"
     EOT
