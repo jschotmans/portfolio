@@ -14,7 +14,6 @@ lib/
 
 # --- kaggle-project-pipeline ---
 # --- Kaggle Data & Logs ---
-input_data/
 output/
 processed_output/
 *.log
