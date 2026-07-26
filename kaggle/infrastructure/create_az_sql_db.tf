@@ -76,6 +76,9 @@ resource "null_resource" "db_initial_setup" {
       DB_USER     = azurerm_mssql_server.sql_server.administrator_login
       DB_PASSWORD = random_password.sql_password.result
 
+      # sqlcmd looks for this variable 
+      SQLCMDPASSWORD = random_password.sql_password.result 
+
       # Reference that the 'portfolio' folder is the base for all custom imports
       PYTHONPATH  = abspath("${path.module}/../../")
     }
@@ -84,15 +87,18 @@ resource "null_resource" "db_initial_setup" {
 
       set -e # Stops the pipeline if Python crashes
 
-      # Give Azure SQL 30 seconds to actually wake up its login system
+      # Give Azure SQL 15 seconds to wake up its login system
       echo "Waiting for SQL Server to initialize authentication..."
-      sleep 30
+      sleep 15
 
       # Full path to sqlcmd on Ubuntu runners
       SQLCMD="/opt/mssql-tools18/bin/sqlcmd"
 
+      # sqlcmd will automatically use the SQLCMDPASSWORD env var
+      # -C is added to trust the server certificate (required for Driver 18)
+
       # Define common connection string
-      CONN="-S $DB_SERVER -d $DB_NAME -U $DB_USER -P '{$DB_PASSWORD}'"
+      CONN="$SQLCMD -S $DB_SERVER -d $DB_NAME -U $DB_USER -C"
       T_PATH="${path.module}/../SQL_templates"
 
       echo "Phase 1: Uploading Raw Data via Python..."
