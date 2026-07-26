@@ -65,12 +65,20 @@ jobs:
 
       - name: Install Microsoft SQL Tools and ODBC Driver
         run: |
-          sudo curl https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc
-          sudo add-apt-repository "$(curl https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list)"
+          # 1. Download Microsoft GPG Key
+          curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+          
+          # 2. Add the Microsoft Repository directly to sources.list
+          # Use a more manual approach that works perfectly on Ubuntu 24.04
+          echo "deb [arch=amd64,arm64,armhf signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/$(lsb_release -rs)/prod $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mssql-release.list
+          
+          # 3. Update and Install
           sudo apt-get update
-          sudo ACCEPT_EULA=Y apt-get install -y mssql-tools18 unixodbc-dev
+          sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18 mssql-tools18 unixodbc-dev
+          
+          # 4. Add to Path so subsequent steps can find 'sqlcmd'
           echo "/opt/mssql-tools18/bin" >> $GITHUB_PATH
-      
+
 
       # --- 2. Terraform Initialization ---
       - name: Setup Terraform
