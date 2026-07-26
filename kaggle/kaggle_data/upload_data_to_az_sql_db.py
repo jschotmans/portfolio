@@ -1,7 +1,9 @@
 import pandas as pd
 from sqlalchemy import create_engine
 import urllib
+import os
 
+from kaggle.kaggle_data.load_csv_files import load_csv_file
 # Libraries for Azure Key Vault
 from azure.identity import DefaultAzureCredential
 from azure.keyvault.secrets import SecretClient
@@ -41,8 +43,14 @@ params = urllib.parse.quote_plus(
 engine = create_engine(f"mssql+pyodbc:///?odbc_connect={params}")
 
 # --- 2. LOAD YOUR CSV FILES ---
-df1 = pd.read_csv("kaggle/input_data/clean_data_electricity_prices_us.csv", encoding='utf-8')
-df2 = pd.read_csv("kaggle/input_data/CPIAUCSL_2001_to_2023.csv", encoding='utf-8')
+# Get the absolute path to the directory where the upload_data_to_az_sql_db.py is located
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+df1 = load_csv_file(SCRIPT_DIR=SCRIPT_DIR, file_name="clean_data_electricity_prices_us.csv")
+df2 = load_csv_file(SCRIPT_DIR=SCRIPT_DIR, file_name="CPIAUCSL_2001_to_2023.csv")
+
+#df1 = pd.read_csv("kaggle/input_data/clean_data_electricity_prices_us.csv", encoding='utf-8')
+#df2 = pd.read_csv("kaggle/input_data/CPIAUCSL_2001_to_2023.csv", encoding='utf-8')
 
 print("Both tables are loaded into memory successfully.")
 

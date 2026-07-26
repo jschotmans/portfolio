@@ -74,11 +74,17 @@ resource "null_resource" "db_initial_setup" {
       DB_NAME     = azurerm_mssql_database.sql_db.name
       DB_USER     = azurerm_mssql_server.sql_server.administrator_login
       DB_PASSWORD = random_password.sql_password.result
+
+      # Reference that the 'portfolio' folder is the base for all custom imports
+      PYTHONPATH  = abspath("${path.module}/../../")
     }
 
     command = <<EOT
+
+      set -e # Stops the pipeline if Python crashes
+
       # Define common connection string
-      CONN="-S $DB_SERVER -d $DB_NAME -U $DB_USER -P $DB_PASSWORD"
+      CONN="-S $DB_SERVER -d $DB_NAME -U $DB_USER -P '$DB_PASSWORD'"
       T_PATH="${path.module}/../SQL_templates"
 
       echo "Phase 1: Uploading Raw Data via Python..."
