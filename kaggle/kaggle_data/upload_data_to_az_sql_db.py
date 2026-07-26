@@ -41,10 +41,10 @@ params = urllib.parse.quote_plus(
 engine = create_engine(f"mssql+pyodbc:///?odbc_connect={params}")
 
 # --- 2. LOAD YOUR CSV FILES ---
-df1 = pd.read_csv("input_data/clean_data_electricity_prices_us.csv", encoding='utf-8')
-df2 = pd.read_csv("input_data/CPIAUCSL_2001_to_2023.csv", encoding='utf-8')
+df1 = pd.read_csv("kaggle/input_data/clean_data_electricity_prices_us.csv", encoding='utf-8')
+df2 = pd.read_csv("kaggle/input_data/CPIAUCSL_2001_to_2023.csv", encoding='utf-8')
 
-print("Files loaded into memory successfully.")
+print("Both tables are loaded into memory successfully.")
 
 # --- 3. UPLOAD TO AZURE SQL ---
 # 'name' is what the table will be called in your database
@@ -52,13 +52,13 @@ print("Files loaded into memory successfully.")
 # or overwrite it if you run the script again.
 
 try:
-    print("Uploading File 1...")
+    print("Uploading table clean data electricity prices...")
     df1.to_sql('clean_data_electricity_prices_us', engine, if_exists='replace', index=False, chunksize=1000)
     
-    print("Uploading File 2...")
+    print("Uploading table inflation values...")
     df2.to_sql('CPIAUCSL_2001_to_2023', engine, if_exists='replace', index=False, chunksize=1000)
     
-    print("Success! Both tables are now in Azure SQL.")
+    print("Success! Both tables are now in Azure SQL Database.")
 
 except Exception as e:
     print(f"An error occurred: {e}")
