@@ -83,6 +83,9 @@ resource "null_resource" "db_initial_setup" {
 
       set -e # Stops the pipeline if Python crashes
 
+      # Full path to sqlcmd on Ubuntu runners
+      SQLCMD="/opt/mssql-tools18/bin/sqlcmd"
+
       # Define common connection string
       CONN="-S $DB_SERVER -d $DB_NAME -U $DB_USER -P '$DB_PASSWORD'"
       T_PATH="${path.module}/../SQL_templates"

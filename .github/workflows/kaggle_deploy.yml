@@ -61,6 +61,16 @@ jobs:
           DB_USER: "user"
           DB_PASSWORD: "password"
         run: pytest tests/
+      
+
+      - name: Install Microsoft SQL Tools and ODBC Driver
+        run: |
+          sudo curl https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc
+          sudo add-apt-repository "$(curl https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list)"
+          sudo apt-get update
+          sudo ACCEPT_EULA=Y apt-get install -y mssql-tools18 unixodbc-dev
+          echo "/opt/mssql-tools18/bin" >> $GITHUB_PATH
+      
 
       # --- 2. Terraform Initialization ---
       - name: Setup Terraform

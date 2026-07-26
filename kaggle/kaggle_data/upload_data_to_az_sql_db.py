@@ -37,7 +37,8 @@ params = urllib.parse.quote_plus(
     f"UID={username};"
     f"PWD={{{sql_password}}};" # Note the triple braces: result is {password}
     f"Encrypt=yes;"
-    f"TrustServerCertificate=no;"
+    f"TrustServerCertificate=yes;" # Required if not using a private link
+    "Connection Timeout=30;"
 )
 
 engine = create_engine(f"mssql+pyodbc:///?odbc_connect={params}")
