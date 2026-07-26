@@ -65,8 +65,8 @@ jobs:
 
       - name: Install Microsoft SQL Tools and ODBC Driver
         run: |
-          # 1. Download Microsoft GPG Key
-          curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+         # 1. Download Microsoft GPG Key (Added --batch and --yes for non-interactive runners)
+          curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor --yes --batch -o /usr/share/keyrings/microsoft-prod.gpg
           
           # 2. Add the Microsoft Repository directly to sources.list
           # Use a more manual approach that works perfectly on Ubuntu 24.04
