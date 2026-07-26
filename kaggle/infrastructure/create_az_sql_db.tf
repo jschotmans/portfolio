@@ -3,7 +3,8 @@
 resource "random_password" "sql_password" {
   length           = 16
   special          = true
-  override_special = "!#$%&*()-_=+[]{}<>:?"
+  # Remove symbols that break Bash ($) or ODBC (;)
+  override_special = "!#%&*()-_=+[]{}<>:?" 
 }
 
 resource "azurerm_key_vault" "vault" {
@@ -83,11 +84,15 @@ resource "null_resource" "db_initial_setup" {
 
       set -e # Stops the pipeline if Python crashes
 
+      # Give Azure SQL 30 seconds to actually wake up its login system
+      echo "Waiting for SQL Server to initialize authentication..."
+      sleep 30
+
       # Full path to sqlcmd on Ubuntu runners
       SQLCMD="/opt/mssql-tools18/bin/sqlcmd"
 
       # Define common connection string
-      CONN="-S $DB_SERVER -d $DB_NAME -U $DB_USER -P '$DB_PASSWORD'"
+      CONN="-S $DB_SERVER -d $DB_NAME -U $DB_USER -P '{$DB_PASSWORD}'"
       T_PATH="${path.module}/../SQL_templates"
 
       echo "Phase 1: Uploading Raw Data via Python..."
