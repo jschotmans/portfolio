@@ -10,7 +10,7 @@ from azure.keyvault.secrets import SecretClient
 
 # A. First try to get credentials from Environment Variables (set by Terraform)
 # Most reliable method in a CI/CD pipeline
-server = os.getenv('DB_SERVER', 'sql-server-electricity-prices-jsc.database.windows.net')
+server = os.getenv('DB_SERVER', 'sql-server-electricity-prices-jsc2.database.windows.net')
 database = os.getenv('DB_NAME', 'db-electricity-prices')
 username = os.getenv('DB_USER', 'sqladmin')
 sql_password = os.getenv('DB_PASSWORD') # This comes from Terraform's environment block

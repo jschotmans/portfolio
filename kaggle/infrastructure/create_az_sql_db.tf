@@ -36,7 +36,7 @@ resource "azurerm_key_vault_secret" "sql_pass_secret" {
 }
 
 resource "azurerm_mssql_server" "sql_server" {
-  name                         = "sql-server-electricity-prices-jsc"
+  name                         = "sql-server-electricity-prices-jsc2"
   resource_group_name          = azurerm_resource_group.my_rg.name
   location                     = azurerm_resource_group.my_rg.location
   version                      = "12.0"
