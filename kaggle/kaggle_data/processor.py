@@ -36,6 +36,8 @@ def processor_interannual_trend(chosen_state: str):
 
     # 4. Initialize the analyzer (ensure Logging is set up previously)
     sql_df = get_azure_sql_data()
+    if sql_df is None:
+        raise ValueError("no data fetched from database")
     analyzer = ElectricityPriceAnalyzer(sql_df) 
 
     # Add this message log to PROVE the loop is starting
@@ -98,6 +100,8 @@ def processor_interseasonal_trend(chosen_state: str,
 
     # 4. Initialize the analyzer (ensure Logging is set up previously)
     sql_df = get_azure_sql_data()
+    if sql_df is None:
+        raise ValueError("no data fetched from database")
     analyzer = ElectricityPriceAnalyzer(sql_df) 
 
     # Add this message log to PROVE the loop is starting
@@ -162,6 +166,8 @@ def processor_state_ranking(chosen_year: int,
 
     # 4. Initialize the analyzer (ensure Logging is set up previously)
     sql_df = get_azure_sql_data()
+    if sql_df is None:
+        raise ValueError("no data fetched from database")
     analyzer = ElectricityPriceAnalyzer(sql_df) 
 
     # Add this message log to PROVE the loop is starting
