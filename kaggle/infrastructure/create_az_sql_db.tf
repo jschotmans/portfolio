@@ -87,9 +87,9 @@ resource "null_resource" "db_initial_setup" {
 
       set -e # Stops the pipeline if Python crashes
 
-      # Give Azure SQL 15 seconds to wake up its login system
+      # Give Azure SQL 60 seconds to wake up its login system
       echo "Waiting for SQL Server to initialize authentication..."
-      sleep 15
+      sleep 60
 
       # Define the path to the tool once
       SQL="/opt/mssql-tools18/bin/sqlcmd"

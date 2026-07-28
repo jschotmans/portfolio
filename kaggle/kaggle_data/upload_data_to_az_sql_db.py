@@ -35,7 +35,7 @@ connection_string = (
     f"PWD={{{sql_password}}};" # Triple braces {{{ }}} result in {password} - necessary for Driver 18 special chars
     "Encrypt=yes;"
     "TrustServerCertificate=yes;" # Required if not using a private link
-    "Connection Timeout=30;"
+    "Connection Timeout=60;"
 )
 
 params = urllib.parse.quote_plus(connection_string)
