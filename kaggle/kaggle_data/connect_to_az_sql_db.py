@@ -20,11 +20,6 @@ def get_azure_sql_data():
         db_password = os.getenv("DB_PASSWORD") 
         driver   = '{ODBC Driver 18 for SQL Server}'
 
-        print(server)
-        print(database)
-        print(username)
-        print(db_password)
-
         # 2. Create the Connection String
         params = urllib.parse.quote_plus(
             f'DRIVER={driver};'
