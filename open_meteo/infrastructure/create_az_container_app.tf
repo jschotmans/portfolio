@@ -12,7 +12,7 @@ locals {
 
 # 1. Create the Registry first
 resource "azurerm_container_registry" "acr" {
-  name                = "openmeteoacrprojectpipeline"
+  name                = "openmeteoacrprojectpipeline" #Needs to match GitHub secrets
   resource_group_name = azurerm_resource_group.my_rg.name
   location            = azurerm_resource_group.my_rg.location
   sku                 = "Standard"
