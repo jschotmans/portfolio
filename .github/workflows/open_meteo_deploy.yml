@@ -2,52 +2,105 @@ name: Open-Meteo Project Pipeline Deployment
 
 on:
   push:
-    branches:
-      - dev
+    branches: [ dev ]
     paths:
       - 'open_meteo/**'
       - 'open_meteo.Dockerfile'
       - 'open_meteo/infrastructure/**'
       - '.github/workflows/open_meteo_deploy.yml'
+  
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Action to perform'
+        required: true
+        default: 'apply'
+        type: choice
+        options:
+          - apply
+          - destroy
 
 jobs:
-  build-and-deploy:
+  manage-infrastructure:
     runs-on: ubuntu-latest
+    
+    env:
+      ARM_CLIENT_ID: ${{ secrets.OPENMETEO_AZURE_CLIENT_ID }}
+      ARM_CLIENT_SECRET: ${{ secrets.OPENMETEO_AZURE_CLIENT_SECRET }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      ARM_TENANT_ID: ${{ secrets.OPENMETEO_AZURE_TENANT_ID }}
 
     steps:
-      # 1. Checkout the code
-      - name: Checkout Source Code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 2. Log in to Azure
-      - name: Azure Login
-        uses: azure/login@v1
+      # --- 1. Preparation ---
+      - name: Set up Python
+        if: "${{ github.event.inputs.action != 'destroy' }}"
+        uses: actions/setup-python@v5
         with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
+          python-version: '3.12'
 
-      # 3. Log in to Azure Container Registry (ACR)
-      - name: Login to ACR
-        uses: azure/docker-login@v1
-        with:
-          login-server: ${{ secrets.REGISTRY_USERNAME }}.azurecr.io
-          username: ${{ secrets.REGISTRY_USERNAME }}
-          password: ${{ secrets.REGISTRY_PASSWORD }}
-
-      # 4. Build and Push Docker Image
-      - name: Build and Push Image
+      - name: Install System Dependencies
+        if: "${{ github.event.inputs.action != 'destroy' }}"
         run: |
-          docker build -f open_meteo.Dockerfile -t ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }} .
-          docker push ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }}
+          sudo apt-get update
+          sudo apt-get install -y unixodbc-dev
 
-      # 5. Deploy to Azure Container Apps
-      - name: Deploy to Container App
-        uses: azure/container-apps-deploy-action@v1
+      - name: Install dependencies
+        if: "${{ github.event.inputs.action != 'destroy' }}"
+        run: |
+          pip install -r open_meteo/requirements.txt
+
+
+      # --- 2. Terraform Initialization ---
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        working-directory: open_meteo/infrastructure
+        run: terraform init
+
+      # --- 3. Create Registry First (Only on Apply/Push) ---
+      - name: Terraform Apply (Registry Only)
+        if: "${{ github.event.inputs.action != 'destroy' }}"
+        working-directory: open_meteo/infrastructure
+        run: |
+          terraform apply -target=azurerm_container_registry.acr -auto-approve \
+            -var="container_image_tag=${{ github.sha }}" \
+            -var="app_environment=dev" 
+
+      # --- 4. Docker Build & Push (Now that Registry exists) ---
+      - name: Azure Login
+        uses: azure/login@v2
         with:
-          acrName: ${{ secrets.REGISTRY_USERNAME }}
-          acrUsername: ${{ secrets.REGISTRY_USERNAME }}
-          acrPassword: ${{ secrets.REGISTRY_PASSWORD }}
-          containerAppName: openmeteo-webapp
-          resourceGroup: meteodata-pipeline
-          imageToDeploy: ${{ secrets.REGISTRY_USERNAME }}.azurecr.io/weather-app:${{ github.sha }}
-          containerAppEnvironment: openmeteo-env
-          targetPort: 80
+          creds: ${{ secrets.OPENMETEO_AZURE_CREDENTIALS }}
+
+      - name: ACR Login
+        if: "${{ github.event.inputs.action != 'destroy' }}"
+        run: az acr login --name ${{ secrets.OPENMETEO_ARC_NAME }}
+
+      - name: Build and Push Image
+        if: "${{ github.event.inputs.action != 'destroy' }}"
+        run: |
+          docker build -f open_meteo.Dockerfile -t ${{ secrets.OPENMETEO_ARC_NAME }}.azurecr.io/openmeteo-webapp:${{ github.sha }} .
+          docker push ${{ secrets.OPENMETEO_ARC_NAME }}.azurecr.io/openmeteo-webapp:${{ github.sha }}
+
+      # --- 5. Final Terraform Action (Full Apply or Full Destroy) ---
+      - name: Terraform Action
+        working-directory: open_meteo/infrastructure
+        run: |
+          INPUT_ACTION="${{ github.event.inputs.action }}"
+          ACTION=${INPUT_ACTION:-apply} 
+          
+          if [ "$ACTION" == "destroy" ]; then
+            echo "Running Terraform Destroy..."
+            terraform destroy -auto-approve \
+              -var="container_image_tag=${{ github.sha }}" \
+              -var="app_environment=dev"
+          else
+            echo "Running Full Terraform Apply..."
+            terraform apply -auto-approve \
+              -var="container_image_tag=${{ github.sha }}" \
+              -var="app_environment=dev"
+          fi
