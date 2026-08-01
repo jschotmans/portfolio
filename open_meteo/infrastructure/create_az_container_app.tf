@@ -53,6 +53,13 @@ resource "azurerm_container_app" "app" {
     value = azurerm_container_registry.acr.admin_password
   }
 
+  # This tells the app to USE the secret for the registry
+  registry {
+    server               = azurerm_container_registry.acr.login_server
+    username             = azurerm_container_registry.acr.admin_username
+    password_secret_name = "registry-password" # Must match the name in the secret block above
+  }
+
   template {
     min_replicas = 0
     max_replicas = 2
