@@ -27,7 +27,7 @@ jobs:
     env:
       ARM_CLIENT_ID: ${{ secrets.OPENMETEO_AZURE_CLIENT_ID }}
       ARM_CLIENT_SECRET: ${{ secrets.OPENMETEO_AZURE_CLIENT_SECRET }}
-      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.OPENMETEO_AZURE_SUBSCRIPTION_ID }}
       ARM_TENANT_ID: ${{ secrets.OPENMETEO_AZURE_TENANT_ID }}
 
     steps:
@@ -69,6 +69,11 @@ jobs:
           terraform apply -target=azurerm_container_registry.acr -auto-approve \
             -var="container_image_tag=${{ github.sha }}" \
             -var="app_environment=dev" 
+      
+      # Wait for Azure to propagate the ACR
+      - name: Wait for Propagation
+        if: "${{ github.event.inputs.action != 'destroy' }}"
+        run: sleep 60
 
       # --- 4. Docker Build & Push (Now that Registry exists) ---
       - name: Azure Login
