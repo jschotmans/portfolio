@@ -52,7 +52,7 @@ To automate the transformation of raw meteorological data into usable weather re
     - Generation of a structured PDF report featuring three distinct views: Daily, Hourly, and a Combined overview.
     - The use of **Github Actions** as a CI/CD engine.
     - Containerized with **Docker** and hosted as a Streamlit application within an **Azure Container App**.
-    - Managed via **Azure Resource Manager (ARM) template (IaC)**.
+    - Managed via **Azure Terraform (IaC)**.
 
 View detailed documentation & code:
 [Meteo Data Pipeline - Automated Weather Forecast Reporting Tool](./open_meteo/)
