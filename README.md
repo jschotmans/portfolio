@@ -112,7 +112,7 @@ View detailed documentation & code:
 
 - [x] Launch Meteo Data Pipeline - Automated Weather Forecast Reporting Tool
 
-- [x] Launch Azure-Native US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
+- [x] Launch US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
 
 - [ ] Next project
 
