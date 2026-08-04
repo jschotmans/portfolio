@@ -60,7 +60,7 @@ The full project structure is shown in the diagram below.
 open_meteo/
 ├── .vscode/                        # Editor-specific settings
 ├── example_output/                 # Sample data previews
-├── infrastructure/                 # ARM template for Azure deployment
+├── infrastructure/                 # Terraform files (IaC) for Azure deployment
 ├── open_meteo_data/                # Core Data Logic Package
 │   ├── __init__.py                 # Makes the folder a Python package
 │   ├── config_loader.py            # Logic to parse the config.yaml file
