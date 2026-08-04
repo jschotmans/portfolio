@@ -66,6 +66,8 @@ kaggle/
 │   ├── processor.py               # Relative paths for storage and PDF graph generation
 │   └── upload_data_to_az_sql_db.py # Script for initial data ingestion to Azure
 ├── output/                        # Storage for exported PDF graphs
+├── input_data/                    # Source CSV files
+├── infrastructure/                # Terraform files (IaC) for Azure deployment
 ├── SQL_templates/                 # SQL scripts and View definitions
 ├── styling/                       # UI design and theme management
 │   ├── theme_manager.py           # Logic for Light/Dark mode switching
