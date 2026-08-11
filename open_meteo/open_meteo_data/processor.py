@@ -5,9 +5,9 @@ from fpdf import FPDF
 
 # --- Custom Imports ---
 from datetime import date
-from open_meteo_data.logger_setup import setup_logging
-from open_meteo_data.config_loader import load_config, get_project_root
-from open_meteo_data.weather_data_client import WeatherDataClient
+from open_meteo.open_meteo_data.logger_setup import setup_logging
+from open_meteo.open_meteo_data.config_loader import load_config, get_project_root
+from open_meteo.open_meteo_data.weather_data_client import WeatherDataClient
 
 
 def processor_weekly_table_report(city, latitude, longitude):

@@ -13,8 +13,8 @@ from urllib3.util.retry import Retry
 from fpdf import FPDF
 from fpdf.fonts import FontFace
 from fpdf.enums import XPos, YPos
-from open_meteo_data import weather_utils
-from open_meteo_data.format_coordinates import coordinate_formatter
+from open_meteo.open_meteo_data import weather_utils
+from open_meteo.open_meteo_data.format_coordinates import coordinate_formatter
 
 # Get the logger configuration from main.py
 logger = logging.getLogger(__name__)
