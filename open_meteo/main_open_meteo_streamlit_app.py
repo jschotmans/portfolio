@@ -3,11 +3,11 @@
 # --- Imports ---
 import streamlit as st
 import os
-from open_meteo.open_meteo_data.processor import (processor_weekly_table_report, 
+from open_meteo_data.processor import (processor_weekly_table_report, 
                                        processor_hourly_graph_report, 
                                        processor_combined_report
                                        )
-from open_meteo.open_meteo_data import geocoding
+from open_meteo_data import geocoding
 
 #---------------------------
 # Define Callback functions
