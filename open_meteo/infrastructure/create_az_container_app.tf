@@ -39,6 +39,31 @@ resource "azurerm_container_app_environment" "env" {
   tags                       = local.common_tags
 }
 
+# 3. Create Storage Account for persistent PDF storage
+resource "azurerm_storage_account" "storage" {
+  name                     = "openmeteostorage${replace(var.app_environment, "-", "")}"
+  resource_group_name      = azurerm_resource_group.my_rg.name
+  location                 = azurerm_resource_group.my_rg.location
+  account_tier             = "Standard"
+  account_replication_type = "LRS"
+  tags                     = local.common_tags
+}
+
+# 4. Create File Share for PDFs
+resource "azurerm_storage_share" "pdf_share" {
+  name                 = "openmeteo-pdfs"
+  storage_account_id   = azurerm_storage_account.storage.id
+  quota                = 50  # 50 GB quota
+}
+
+# 5. Get storage account access key for mounting
+resource "azurerm_storage_account_network_rules" "storage_rules" {
+  storage_account_id         = azurerm_storage_account.storage.id
+  default_action             = "Allow"
+  virtual_network_subnet_ids = []
+}
+
+
 # 3. Create the App ONLY after the image has been pushed
 resource "azurerm_container_app" "app" {
   name                         = "openmeteo-webapp"
@@ -53,6 +78,17 @@ resource "azurerm_container_app" "app" {
     value = azurerm_container_registry.acr.admin_password
   }
 
+  # Storage account credentials for Azure File Share
+  secret {
+    name  = "storage-account-name"
+    value = azurerm_storage_account.storage.name
+  }
+
+  secret {
+    name  = "storage-account-key"
+    value = azurerm_storage_account.storage.primary_access_key
+  }
+
   # This tells the app to USE the secret for the registry
   registry {
     server               = azurerm_container_registry.acr.login_server
@@ -64,6 +100,13 @@ resource "azurerm_container_app" "app" {
     min_replicas = 0
     max_replicas = 2
 
+    # Mount the Azure File Share for persistent storage
+    volume {
+      name         = "pdf-storage"
+      storage_type = "AzureFile"
+      storage_name = azurerm_storage_share.pdf_share.name
+    }
+
     container {
       name   = "openmeteo-container"
       image  = "${azurerm_container_registry.acr.login_server}/openmeteo-webapp:${var.container_image_tag}"
@@ -73,6 +116,12 @@ resource "azurerm_container_app" "app" {
       env {
         name  = "ENVIRONMENT"
         value = var.app_environment
+      }
+
+      # Mount the storage volume to the container
+      volume_mounts {
+        name = "pdf-storage"
+        path = "/app/processed_output"
       }
     }
   }
@@ -87,9 +136,10 @@ resource "azurerm_container_app" "app" {
     }
   }
 
-  # Only depends on the environment now
+  # Only depends on the environment and storage resources now
   depends_on = [
-    azurerm_container_app_environment.env
+    azurerm_container_app_environment.env,
+    azurerm_storage_share.pdf_share
   ]
 
 }
