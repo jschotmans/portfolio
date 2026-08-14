@@ -89,6 +89,15 @@ elif report_type == "Daily":
 elif report_type == "Combined (Daily + Hourly)":
     st.info("The combined report is a standard 7-day forecast.")
 
+
+# --- Test API connectivity ---
+try:
+    import requests
+    response = requests.get("https://api.open-meteo.com/v1/forecast?latitude=0&longitude=0", timeout=5)
+    st.write(f"✅ API reachable: {response.status_code}")
+except Exception as e:
+    st.write(f"❌ API unreachable: {e}")
+
 # --- 6. Execution ---
 # The generate button and hourly slider are disabled if:
 # 1. The script is currently processing OR
