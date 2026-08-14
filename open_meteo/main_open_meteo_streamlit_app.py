@@ -90,21 +90,13 @@ elif report_type == "Combined (Daily + Hourly)":
     st.info("The combined report is a standard 7-day forecast.")
 
 
-# --- Test API connectivity ---
-try:
-    import requests
-    response = requests.get("https://api.open-meteo.com/v1/forecast?latitude=0&longitude=0", timeout=5)
-    st.write(f"✅ API reachable: {response.status_code}")
-except Exception as e:
-    st.write(f"❌ API unreachable: {e}")
-
 # --- 6. Execution ---
 # The generate button and hourly slider are disabled if:
 # 1. The script is currently processing OR
 # 2. The city input is empty
 button_disabled = st.session_state.processing or not city
 
-if st.button("Generate Report", on_click=start_processing, disabled=button_disabled):
+if st.button("Generate Report", disabled=button_disabled):
         # Reset previous path so old reports don't show up if this one fails
         st.session_state.pdf_path = None 
         st.session_state.pdf_bytes = None 
