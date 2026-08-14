@@ -98,6 +98,7 @@ button_disabled = st.session_state.processing or not city
 
 if st.button("Generate Report", disabled=button_disabled):
         # Reset previous path so old reports don't show up if this one fails
+        st.session_state.processing = True
         st.session_state.pdf_path = None 
         st.session_state.pdf_bytes = None 
 
