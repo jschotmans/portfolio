@@ -63,8 +63,18 @@ resource "azurerm_storage_account_network_rules" "storage_rules" {
   virtual_network_subnet_ids = []
 }
 
+# 5b. Register storage with the Container App environment
+resource "azurerm_container_app_environment_storage" "pdf_storage" {
+  name                         = "openmeteo-pdfs"
+  container_app_environment_id = azurerm_container_app_environment.env.id
+  account_name                 = azurerm_storage_account.storage.name
+  share_name                   = azurerm_storage_share.pdf_share.name
+  access_key                   = azurerm_storage_account.storage.primary_access_key
+  access_mode                  = "ReadWrite"
+}
 
-# 3. Create the App ONLY after the image has been pushed
+
+# Create the App ONLY after the image has been pushed
 resource "azurerm_container_app" "app" {
   name                         = "openmeteo-webapp"
   container_app_environment_id = azurerm_container_app_environment.env.id
@@ -102,9 +112,9 @@ resource "azurerm_container_app" "app" {
 
     # Mount the Azure File Share for persistent storage
     volume {
-      name         = "pdf-storage"
+      name         = "openmeteo-pdfs"
       storage_type = "AzureFile"
-      storage_name = azurerm_storage_share.pdf_share.name
+      storage_name = "openmeteo-pdfs"
     }
 
     container {
@@ -120,7 +130,7 @@ resource "azurerm_container_app" "app" {
 
       # Mount the storage volume to the container
       volume_mounts {
-        name = "pdf-storage"
+        name = "openmeteo-pdfs"
         path = "/app/processed_output"
       }
     }
@@ -139,7 +149,7 @@ resource "azurerm_container_app" "app" {
   # Only depends on the environment and storage resources now
   depends_on = [
     azurerm_container_app_environment.env,
-    azurerm_storage_share.pdf_share
+    azurerm_container_app_environment_storage.pdf_storage
   ]
 
 }
