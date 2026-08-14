@@ -18,6 +18,7 @@ def reset_app():
     # This runs BEFORE the script renders anything
     st.session_state.city_input = ""
     st.session_state.pdf_path = None
+    st.session_state.pdf_bytes = None
 
 
 # --- Initialize session state ---
@@ -39,6 +40,9 @@ st.set_page_config(page_title="Meteo Data Pipeline", page_icon="🌤️")
 # --- 1. INITIALIZE SESSION STATE ---
 if "pdf_path" not in st.session_state:
     st.session_state.pdf_path = None
+
+if "pdf_bytes" not in st.session_state: 
+    st.session_state.pdf_bytes = None
 
 # add a key for the city input
 if "city_input" not in st.session_state:
@@ -94,6 +98,7 @@ button_disabled = st.session_state.processing or not city
 if st.button("Generate Report", on_click=start_processing, disabled=button_disabled):
         # Reset previous path so old reports don't show up if this one fails
         st.session_state.pdf_path = None 
+        st.session_state.pdf_bytes = None 
 
         try:
             with st.spinner("Finding location and generating PDF report. This might take 20 seconds..."):
@@ -116,7 +121,13 @@ if st.button("Generate Report", on_click=start_processing, disabled=button_disab
 
                     # Check if file was actually created
                     if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
-                        pass
+                         # READ PDF INTO BYTES 
+                        try:
+                            with open(st.session_state.pdf_path, "rb") as f:
+                                st.session_state.pdf_bytes = f.read()
+                        except Exception as e:
+                            st.error(f"Failed to read PDF file: {e}")
+                            st.session_state.pdf_bytes = None
                     else:
                         st.error("Could not generate PDF report. Please contact your IT support (check logs for details.)")
 
@@ -133,17 +144,17 @@ if st.button("Generate Report", on_click=start_processing, disabled=button_disab
 
 # --- 7. Download & restart ---
 # If a PDF path exists in our "memory" (session_state), show the download button
-if st.session_state.pdf_path and os.path.exists(st.session_state.pdf_path):
+if st.session_state.pdf_bytes:  # Check bytes, not path/file
     st.divider() # Adds a visual line
     st.success("Your report is ready for download.")
 
     
-    with open(st.session_state.pdf_path, "rb") as f:
-        st.download_button(
-            label="Download PDF Report",
-            data=f,
-            file_name=os.path.basename(st.session_state.pdf_path),
-            mime="application/pdf"
+
+    st.download_button(
+        label="Download PDF Report",
+        data=st.session_state.pdf_bytes,
+        file_name=os.path.basename(st.session_state.pdf_path),
+        mime="application/pdf"
         )
     
     # 
