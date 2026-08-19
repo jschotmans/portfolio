@@ -36,3 +36,9 @@ application.log
 .env
 .DS_Store
 Thumbs.db
+
+
+
+# --- machine learning project ---
+
+output/
