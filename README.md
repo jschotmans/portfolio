@@ -5,7 +5,7 @@ Welcome to my portfolio repository. On this page you find my technical projects,
 Each project link below redirects to its own detailed README.md with more elaborate technical explanations, setup instructions, and visualizations.
 
 
-
+n
 ## Certifications
 
 Microsoft : [Microsoft Certified: Azure Data Fundamentals](https://learn.microsoft.com/api/credentials/share/en-us/JeroenSchotmans-8478/50DD4AC0651E6A88?sharingId=D29D2885E44E4A52)
@@ -88,7 +88,33 @@ View detailed documentation & code:
 [US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool](./kaggle/)
 
 
-### 4. Next project
+### 4. ML - Vinho Verde: Predictive Analytics for Red Wine Quality
+
+**Tech Stack:** Python | scikit-learn | Machine Learning | open-source data from Kaggle
+
+In this project, I created a supervised machine learning model to predict the quality of red wine based on physiochemical properties.
+
+The following data source was used for this project: 
+
+[P. Cortez, A. Cerdeira, F. Almeida, T. Matos and J. Reis. Modeling wine preferences by data mining from physiochemical properties. In Decision Support Systems, Elsevier, 47(4):547-553, 2009.](https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009)
+
+
+- **The Goal:** 
+    To create a machine learning model that can successfully identify wines labeled as 'bad'. From a business point of view, it is critical to identify these batches to preserve the brand quality associated with 'good' wines. 
+
+- **Key Features:** 
+    - Explore the wine dataset using **Unsupervised Learning Techniques**.
+    - Create a **Supervised Machine Learning Model** with focus on bad wines.
+    - Use the **AUC** value as a primary metric for model selection.
+    - Perform **HyperParameter Tuning** to optimize model performance.
+    - Evaluation through a **Classification Report** (Precision, Recall and F1-score).
+
+View detailed documentation & code:
+[ML - Vinho Verde: Predictive Analytics for Red Wine Quality](./machine_learning/)
+
+
+
+### 5. Next project
 
 **Tech Stack:** Python, ..
 
@@ -113,6 +139,8 @@ View detailed documentation & code:
 - [x] Launch Meteo Data Pipeline - Automated Weather Forecast Reporting Tool
 
 - [x] Launch US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
+
+- [x] Launch ML - Vinho Verde: Predictive Analytics for Red Wine Quality
 
 - [ ] Next project
 
