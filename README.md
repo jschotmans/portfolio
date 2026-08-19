@@ -5,7 +5,6 @@ Welcome to my portfolio repository. On this page you find my technical projects,
 Each project link below redirects to its own detailed README.md with more elaborate technical explanations, setup instructions, and visualizations.
 
 
-n
 ## Certifications
 
 Microsoft : [Microsoft Certified: Azure Data Fundamentals](https://learn.microsoft.com/api/credentials/share/en-us/JeroenSchotmans-8478/50DD4AC0651E6A88?sharingId=D29D2885E44E4A52)
