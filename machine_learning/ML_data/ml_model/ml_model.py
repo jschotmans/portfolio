@@ -1,5 +1,6 @@
 #Import classes, functions and packages
 
+from pathlib import Path
 from sklearn.preprocessing import StandardScaler
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
@@ -17,6 +18,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.metrics import auc
 from machine_learning.ml_data.data_loader import DataPreparation
 import numpy as np
+import matplotlib.pyplot as plt
 
 
 
@@ -24,7 +26,10 @@ import numpy as np
 class ModelBuilder:
     def __init__(self):
         self.data_injection = DataPreparation()
+        self.wine_dataset = self.data_injection.red_wine_data()
         self._phase_cache = {}
+        self.n_features = self.wine_dataset['data'].shape[1]
+        self.feature_names = self.wine_dataset['feature_names']
 
 
     def __phase0_train_test_split_data(self):
@@ -33,12 +38,10 @@ class ModelBuilder:
         if "phase0" in self._phase_cache:
             return self._phase_cache["phase0"]
 
-        #Inject cleaned source data
-        wine_dataset = self.data_injection.red_wine_data()
-
-        X_train, X_test, y_train, y_test = train_test_split(wine_dataset['data'],
-                                                                wine_dataset['target'],
-                                                                stratify= wine_dataset['target'],
+        # Split the data into a training set and test set
+        X_train, X_test, y_train, y_test = train_test_split(self.wine_dataset['data'],
+                                                                self.wine_dataset['target'],
+                                                                stratify= self.wine_dataset['target'],
                                                                 random_state=42
                                                                 )
 
@@ -370,7 +373,31 @@ class ModelBuilder:
         return self.phase5_apply_threshold_to_test_set()
 
 
+    def plot_feature_importances(self):
+        """PLOTTING FEATURE IMPORTANCES OF BEST MODEL"""
+        phase1_data = self.phase1_model_selection()
+        phase2_data = self.phase2_hyperparameter_tuning()
+
+        best_model_name = phase1_data["best_model_name"]
+        best_model = phase2_data["best_model"]
+
+        output_dir = Path(__file__).resolve().parent.parent.parent / "output"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        output_file = output_dir / f"{best_model_name}_feature_importances.pdf"
+
+        plt.figure(figsize=(10, 6))
+        plt.barh(range(self.n_features), best_model.feature_importances_, align='center')
+        plt.yticks(np.arange(self.n_features), self.feature_names)
+        plt.xlabel("Feature importance")
+        plt.ylabel("Feature")
+        plt.title(f'Feature Importances found by {best_model_name} model\n for wine dataset',  fontweight='bold')
+        plt.savefig(output_file, format="pdf", bbox_inches="tight")
+        plt.close()
+        return output_file
+
+
 
 if __name__ == '__main__':
     ml_model = ModelBuilder()
     ml_model.process()
+    ml_model.plot_feature_importances()
