@@ -102,7 +102,7 @@ The following data source was used for this project:
     To create a machine learning model that can successfully identify wines labeled as 'bad'. From a business point of view, it is critical to identify these batches to preserve the brand quality associated with 'good' wines. 
 
 - **Key Features:** 
-    - Explore the wine dataset using **Unsupervised Learning Techniques**.
+    - Explore the wine dataset using **Unsupervised Machine Learning Techniques**.
     - Create a **Supervised Machine Learning Model** with focus on bad wines.
     - Use the **AUC** value as a primary metric for model selection.
     - Perform **HyperParameter Tuning** to optimize model performance.
