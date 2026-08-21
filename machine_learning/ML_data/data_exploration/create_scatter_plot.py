@@ -1,6 +1,6 @@
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
-from machine_learning.ML_data.data_loader import DataPreparation
+from machine_learning.ml_data.data_loader import DataPreparation
 import matplotlib.pyplot as plt
 import mglearn
 import os

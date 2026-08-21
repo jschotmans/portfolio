@@ -15,7 +15,7 @@ from sklearn.metrics import recall_score
 from sklearn.metrics import average_precision_score
 from sklearn.metrics import roc_auc_score
 from sklearn.metrics import auc
-from machine_learning.ML_data.data_loader import DataPreparation
+from machine_learning.ml_data.data_loader import DataPreparation
 import numpy as np
 
 
