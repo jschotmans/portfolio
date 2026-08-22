@@ -23,7 +23,7 @@ graph TD
 
 1. **Exploratory Data Analysis (EDA)**: Visualized feature distributions and applied Principal Component Analysis (PCA) to assess class separability and data variance.
    
-2. **Target Engineering**: Converted the 10-point quality scale into a binary classification problem to address class imbalance.
+2. **Target Engineering**: Converted the 10-point quality scale into a binary classification problem: "Bad" wine if quality score < 6, "Good" wine if quality score >= 6.
    
 3. **Model Selection & Optimization**:
     * **Evaluation Metric**: Used AUC (Area Under the Curve) as the primary selection metric to ensure performance across both classes.
