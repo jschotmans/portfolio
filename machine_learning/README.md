@@ -9,6 +9,18 @@ The **primary objective** is to build a robust binary classifier that distinguis
 
 The project follows a structured end-to-end pipeline:
 
+```mermaid
+graph TD
+    A[Raw UCI Dataset] --> B(1. EDA & PCA)
+    B --> C(2. Target Engineering)
+    C --> D(3. Model Selection & Optimization)
+    D --> E(4. Final Evaluation)
+    E --> F(5. Interpretability)
+
+    style D fill:#f96,stroke:#333,stroke-width:2px
+```
+
+
 1. **Exploratory Data Analysis (EDA)**: Visualized feature distributions and applied Principal Component Analysis (PCA) to assess class separability and data variance.
    
 2. **Target Engineering**: Converted the 10-point quality scale into a binary classification problem to address class imbalance.
