@@ -13,3 +13,12 @@ Thresholds are selected to prioritize recall (~80% target); when no threshold al
 ## 3. USAGE EXAMPLE
 
 ## 4. HOW IT WORKS
+
+## 5. LICENSE
+Distributed under the MIT License.
+
+
+## 6. CONTACT
+Created by Jeroen Schotmans
+
+GitHub: https://github.com/jschotmans/portfolio
