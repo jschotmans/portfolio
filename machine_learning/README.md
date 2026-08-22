@@ -2,7 +2,7 @@
 
 ## 1. DESCRIPTION
 
-This project applies a machine learning workflow (scikit-learn package) to the UCI Vinho Verde dataset to predict the quality of Portuguese red wine based on its physicochemical properties (e.g., acidity, pH, alcohol content).
+This project applies a machine learning workflow (scikit-learn package) to the Vinho Verde dataset to predict the quality of Portuguese red wine based on its physicochemical properties (e.g., acidity, pH, alcohol content).
 
 The **primary objective** is to build a robust binary classifier that distinguishes "Bad" wines (quality score < 6) from "Good" wines, providing winemakers with insights into the chemical factors that drive premium ratings.
 
@@ -11,7 +11,7 @@ The project follows a structured end-to-end pipeline:
 
 ```mermaid
 graph TD
-    A[Raw UCI Dataset] --> B(1. EDA & PCA)
+    A[Cleaned wine Dataset] --> B(1. EDA & PCA)
     B --> C(2. Target Engineering)
     C --> D(3. Model Selection & Optimization)
     D --> E(4. Final Evaluation)
