@@ -11,7 +11,7 @@ The project follows a structured end-to-end pipeline:
 
 ```mermaid
 graph TD
-    A[Cleaned wine Dataset] --> B(1. EDA & PCA)
+    A[Cleaned Wine Dataset] --> B(1. EDA & PCA)
     B --> C(2. Target Engineering)
     C --> D(3. Model Selection & Optimization)
     D --> E(4. Final Evaluation)
