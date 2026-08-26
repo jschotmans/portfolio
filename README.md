@@ -105,7 +105,7 @@ The following data source was used for this project:
 
 - **Key Features:** 
     - Explore the wine dataset using **Unsupervised Machine Learning Techniques**.
-    - Create a **Supervised Machine Learning Model** with focus on bad wines.
+    - Create a pipeline class that contains a **Supervised Machine Learning Model**.
     - Use the **AUC** value as a primary metric for model selection.
     - Perform **HyperParameter Tuning** to optimize model performance.
     - Evaluation through a **Classification Report** (Precision, Recall and F1-score).
