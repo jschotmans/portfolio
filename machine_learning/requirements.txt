@@ -1,3 +1,5 @@
 sklearn
 matplotlib
+numpy
+pandas
 mglearn
