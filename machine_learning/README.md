@@ -29,7 +29,7 @@ graph TD
 
 2. **Exploratory Data Analysis (EDA)**: Visualized feature distributions and applied Principal Component Analysis (PCA) to assess class separability and data variance.
    
-3. **ML Pipeline & Final Evaulation**:
+3. **ML Pipeline & Final Evaluation**:
     * **Model Selection**: Used AUC-ROC as the primary selection metric to select an appropriate classifier (based on training set).
     * **Hyperparameter Tuning**: Implemented Pipeline() and GridSearchCV() to tune the selected model (based on training set).
     * **PR Curve Calculation**: Calculated precision-recall curve on CV predictions (based on training set). 
@@ -128,7 +128,7 @@ The following steps are performed:
 
 As a first step **Principal Component Analysis techniques** are used to explore the wine dataset.
 
-The figure below shows a **scatter plot** of the first two principal components. It is clearly demonstrated that both classes have significant overlap. In this case it means that a linear model is not considered as an appropriate choice to distinguish the bad and good class.
+The figure below shows a **scatter plot** of the first two principal components. It is clearly demonstrated that both classes have significant overlap. In this case it means that a linear model is not considered as an appropriate choice to distinguish the bad from good class.
 
 ![machine_learning/example_output/pca_scatter_plot.png](example_output/pca_scatter_plot.png?raw=true)
 
