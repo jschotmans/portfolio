@@ -18,7 +18,7 @@ The project follows a structured end-to-end pipeline:
 graph TD
     A[Cleaned Wine Dataset] --> B(1. Target Engineering)
     B --> C(2. EDA & PCA)
-    C --> D(3. ML Pipeline & Final Evaulation)
+    C --> D(3. ML Pipeline & Final Evaluation)
     D --> F(4. Interpretability)
 
     style D fill:#f96,stroke:#333,stroke-width:2px
