@@ -14,8 +14,10 @@ from sklearn.metrics import (precision_recall_curve,
                              roc_auc_score, auc
                              )
 from machine_learning.ml_data.data_loader import DataPreparation
+from machine_learning.ml_data.pipeline.classification_report_helper import save_classification_report
 import numpy as np
 import matplotlib.pyplot as plt
+import pandas as pd
 
 
 class MLPipeLine:
@@ -229,7 +231,7 @@ class MLPipeLine:
         dict_data = self.__phase0_train_test_split_data()
         X_test = dict_data["X_test"]
         y_test = dict_data["y_test"]
-        y_test_encoded = dict_data["y_test_encoded"]
+        #y_test_encoded = dict_data["y_test_encoded"]
 
         dict_best_model = self.phase2_hyperparameter_tuning()
         best_pipeline = dict_best_model["best_model"]
@@ -245,14 +247,32 @@ class MLPipeLine:
         bad_index = np.where(clf.classes_ == 'bad')[0][0]
         y_proba_bad_test = y_pred_proba_test[:, bad_index]
 
-        # Rest of logic is the same...
-        test_roc_auc_default = roc_auc_score(y_test_encoded, y_proba_bad_test)
         print(f"\nClassification Report (Default Threshold = 0.5):")
         print(classification_report(y_test, y_pred))
 
         y_pred_optimized_labels = np.where(y_proba_bad_test >= best_threshold, 'bad', 'good')
         print(f"\nClassification Report (Optimized Threshold = {best_threshold:.4f}):")
         print(classification_report(y_test, y_pred_optimized_labels))
+
+
+        # --- PDF GENERATION LOGIC ---
+        # Define the two reports that need to be saved:
+
+        reports_to_save = [
+            {
+                "data": classification_report(y_test, y_pred, output_dict=True),
+                "title": "Classification Report (Default Threshold = 0.5)",
+                "filename": "classification_report_default.pdf"
+            },
+            {
+                "data": classification_report(y_test, y_pred_optimized_labels, output_dict=True),
+                "title": f"Classification Report (Optimized Threshold = {best_threshold:.4f})",
+                "filename": "classification_report_optimized.pdf"
+            }
+        ]
+
+        # Helper function to save classification reports
+        save_classification_report(reports_to_save= reports_to_save)
 
         return {"best_threshold": best_threshold}
 
