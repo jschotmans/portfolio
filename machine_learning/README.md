@@ -92,14 +92,14 @@ machine_learning/
 
 ## 3. USAGE EXAMPLE
 
-The primary way to run the tool is via the main entry point:
+The primary way to run the tool is via the main entry point from the root directory:
 
 
 ```bash
 python -m machine_learning.main_ml_pipeline
 ```
 
-Below is an example of how to use the Ml pipeline in your own analysis:
+Below is an example of how to use the ML pipeline in your own analysis:
 
 ```python
 from machine_learning.ml_data.data_exploration.create_scatter_plot import create_2D_scatter_plot
@@ -119,23 +119,25 @@ if __name__ == '__main__':
     machine_learning_model.plot_feature_importances()
 ```
 
-The following steps are performed:
+### Analysis Workflow
 
-* Creation of a heatmap using PCA
-* Create of a 2D scatter plot using PCA
-* Execution of the machine learning pipeline
-* Generation of a barchart containg feature importances for the chosen model
+The pipeline performs the following steps:
 
-As a first step **Principal Component Analysis techniques** are used to explore the wine dataset.
+1. **Exploratory Data Analysis (EDA)**: Generates a heatmap and 2D scatter plot using Principal Component Analysis (PCA).
+
+2. **Model Training**: Executes the machine learning pipeline (including hyperparameter tuning and threshold optimization).
+
+3. **Evaluation**: Generates PDF classification reports (precision, recall, f1-score) and a feature importance bar chart.
+
+
+**PCA: Scatter Plot**
 
 The figure below shows a **scatter plot** of the first two principal components. 
 It is clearly demonstrated that both classes have significant overlap. In this case it means that a linear model is not considered as an appropriate choice to distinguish samples classified as bad or good.
 
 ![machine_learning/example_output/pca_scatter_plot.png](example_output/pca_scatter_plot.png?raw=true)
 
-The next figure illustrates a **heat map** using the first two principal components.
-
-Folllowing observations can be made:
+**PCA: Feature Heatmap**
 
 * Fixed acidity, citric acid and density are positively correlated along the *first principal component*, while volatile acidity and pH are negatively correlated along the same principal component.
 * Free sulfur dioxide, total sulfur dioxide are positively correlated along the *second principal component*, while fixed acidity, citric acid and alcohol are negatively correlated along the same principal component.
@@ -148,9 +150,10 @@ Based on these observations the machine learning pipeline provides two models to
 * RandomForestClassifier
 * GradientBoostingClassifier
 
-The `MLPipeLine() class in pipeline.py` provides the possibility to plot **feature importances** of the selected model. 
-The feature importances for Random Forest are shown below.
 
+**Feature Importances**
+
+The feature importances for the **Random Forest** model are shown below.
 
 From the feature importances it can learned that alcohol is considered as important, but not whether a high alcohol percentage is indicative of a sample being classified as good or bad wine.
 
@@ -161,7 +164,32 @@ From the feature importances it can learned that alcohol is considered as import
 
 ## 4. HOW IT WORKS
 
+### Technical Structure
 
+- `input_data/`: Stores raw source datasets in their original format.
+- `data_loader.py`: Contains the `DataPreparation class`, which responsible for cleaning raw data and transforming it into a structure compatible with Scikit-Learn.
+- `data_exploration/`: Module containing custom functions for PCA-based visualization (create_heatmap, create_scatter_plot).
+- `pipeline/:` 
+    - `pipeline.py`: Contains the core logic for the ML workflow, including scaling, model selection, and threshold tuning.
+    - `classification_report_helper.py`: A utility module that converts standard Scikit-Learn classification reports into formatted PDF files.
+- `main_ml_pipeline.py`: Main Entry point to execute the full machine learning workflow.
+
+
+### Model Performance & Strategic Decision Making
+
+During the `phase1_model_selection` process in `pipeline.py`, the **Random Forest** model was selected for its performance (**AUC-ROC = 0.8155**).
+
+#### Business Goal: Brand Preservation
+The primary objective of this project is to protect the client's high-quality brand image by ensuring "bad" wines do not reach the consumer. This requires a model that is highly sensitive.
+
+**Key Metrics (Optimized Threshold):**
+*   **Recall (Bad Class): 90%** – The model successfully identifies 90% of all wines labeled as 'bad'.
+*   **Precision (Bad Class): 65%** – When the model flags a wine as "bad", it is correct 65% of the time.
+
+#### The Strategic Trade-off
+By prioritizing a high **Recall (90%)** for bad wines, the model naturally produces more "False Positives." In this scenario, approximately **43% of wines flagged as 'bad' are actually 'good'** 
+
+This is a **calculated trade-off** the client has accepted: they would rather discard a portion of good wine (the cost of quality control) than risk a single bad bottle damaging their premium brand reputation.
 
 
 ![machine_learning/example_output/classification_report_optimized.png](example_output/classification_report_optimized.png?raw=true)
