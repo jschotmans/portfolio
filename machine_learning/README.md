@@ -128,7 +128,8 @@ The following steps are performed:
 
 As a first step **Principal Component Analysis techniques** are used to explore the wine dataset.
 
-The figure below shows a **scatter plot** of the first two principal components. It is clearly demonstrated that both classes have significant overlap. In this case it means that a linear model is not considered as an appropriate choice to distinguish the bad from good class.
+The figure below shows a **scatter plot** of the first two principal components. 
+It is clearly demonstrated that both classes have significant overlap. In this case it means that a linear model is not considered as an appropriate choice to distinguish samples classified as bad or good.
 
 ![machine_learning/example_output/pca_scatter_plot.png](example_output/pca_scatter_plot.png?raw=true)
 
@@ -147,7 +148,7 @@ Based on these observations the machine learning pipeline provides two models to
 * RandomForestClassifier
 * GradientBoostingClassifier
 
-The `MLPipeLine() class` provides the possibility to plot **feature importances** of the selected model. 
+The `MLPipeLine() class in pipeline.py` provides the possibility to plot **feature importances** of the selected model. 
 The feature importances for Random Forest are shown below.
 
 
