@@ -182,14 +182,14 @@ During the `phase1_model_selection` process in `pipeline.py`, the **Random Fores
 #### Business Goal: Brand Preservation
 The primary objective of this project is to protect the client's high-quality brand image by ensuring "bad" wines do not reach the consumer. This requires a model that is highly sensitive.
 
-**Key Metrics (Optimized Threshold):**
+**Key Metrics (Optimized Threshold):** (see figure below)
 *   **Recall (Bad Class): 90%** – The model successfully identifies 90% of all wines labeled as 'bad'.
 *   **Precision (Bad Class): 65%** – When the model flags a wine as "bad", it is correct 65% of the time.
 
 #### The Strategic Trade-off
-By prioritizing a high **Recall (90%)** for bad wines, the model naturally produces more "False Positives." In this scenario, approximately **43% of wines flagged as 'bad' are actually 'good'** 
+By prioritizing a high **Recall (90%)** for bad wines, the model naturally produces more "False Positives." In this scenario, approximately **43% of wines flagged as 'bad' are actually 'good'**. 
 
-This is a **calculated trade-off** the client has accepted: they would rather discard a portion of good wine (the cost of quality control) than risk a single bad bottle damaging their premium brand reputation.
+This is a **trade-off** the client has accepted: they would rather discard a portion of good wine (the cost of quality control) than risk a single bad bottle damaging their premium brand reputation.
 
 
 ![machine_learning/example_output/classification_report_optimized.png](example_output/classification_report_optimized.png?raw=true)
