@@ -164,7 +164,7 @@ Based on these observations the machine learning pipeline provides two models to
 
 **Feature Importances**
 
-The feature importances for the **Random Forest** model are shown below.
+The feature importances for the **Gradient Boosting** model are shown below.
 
 From the feature importances it can learned that alcohol is considered as important, but not whether a high alcohol percentage is indicative of a sample being classified as good or bad wine.
 
@@ -188,7 +188,7 @@ From the feature importances it can learned that alcohol is considered as import
 
 ### Model Performance & Strategic Decision Making
 
-During the `phase1_model_selection` process in `pipeline.py`, the **GradientBoosting** model was selected for its performance (**AUC-ROC = 0.8155**).
+During the `phase1_model_selection` process in `pipeline.py`, the **Gradient Boosting** model was selected for its performance (**AUC-ROC = 0.8155**).
 
 #### Business Goal: Brand Preservation
 The **primary objective** of this project is to protect the client's high-quality brand image by ensuring "bad" wines do not reach the consumer. This requires a model that is highly sensitive.
