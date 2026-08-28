@@ -11,9 +11,9 @@ def save_classification_report(reports_to_save):
             df = pd.DataFrame(report["data"]).transpose().round(4)
             
             # Create a Matplotlib figure
-            fig, ax = plt.subplots(figsize=(10, 5))
+            fig, ax = plt.subplots(figsize=(10, 3))
             ax.axis('off') # Hide axes
-            ax.set_title(report["title"], fontweight="bold", size=14, pad=20)
+            ax.set_title(report["title"], fontweight="bold", size=14, pad=5)
 
             # Create the table
             table = ax.table(

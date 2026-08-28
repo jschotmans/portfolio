@@ -231,7 +231,9 @@ class MLPipeLine:
         dict_data = self.__phase0_train_test_split_data()
         X_test = dict_data["X_test"]
         y_test = dict_data["y_test"]
-        #y_test_encoded = dict_data["y_test_encoded"]
+
+        phase1_data = self.phase1_model_selection()
+        best_model_name = phase1_data["best_model_name"]
 
         dict_best_model = self.phase2_hyperparameter_tuning()
         best_pipeline = dict_best_model["best_model"]
@@ -247,11 +249,12 @@ class MLPipeLine:
         bad_index = np.where(clf.classes_ == 'bad')[0][0]
         y_proba_bad_test = y_pred_proba_test[:, bad_index]
 
-        print(f"\nClassification Report (Default Threshold = 0.5):")
+        print(f"\nClassification Report for {best_model_name} model\n (Default Threshold = 0.5):")
         print(classification_report(y_test, y_pred))
 
         y_pred_optimized_labels = np.where(y_proba_bad_test >= best_threshold, 'bad', 'good')
-        print(f"\nClassification Report (Optimized Threshold = {best_threshold:.4f}):")
+
+        print(f"\nClassification Report for {best_model_name} model\n (Optimized Threshold = {best_threshold:.4f}):")
         print(classification_report(y_test, y_pred_optimized_labels))
 
 
@@ -261,13 +264,13 @@ class MLPipeLine:
         reports_to_save = [
             {
                 "data": classification_report(y_test, y_pred, output_dict=True),
-                "title": "Classification Report (Default Threshold = 0.5)",
-                "filename": "classification_report_default.pdf"
+                "title": f"Classification Report for {best_model_name} model\n (Default Threshold = 0.5)",
+                "filename": f"{best_model_name}_classification_report_default.pdf"
             },
             {
                 "data": classification_report(y_test, y_pred_optimized_labels, output_dict=True),
-                "title": f"Classification Report (Optimized Threshold = {best_threshold:.4f})",
-                "filename": "classification_report_optimized.pdf"
+                "title": f"Classification Report for {best_model_name} model\n (Optimized Threshold = {best_threshold:.4f})",
+                "filename": f"{best_model_name}_classification_report_optimized.pdf"
             }
         ]
 
