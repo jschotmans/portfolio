@@ -16,16 +16,20 @@ The project follows a structured end-to-end pipeline:
 
 ```mermaid
 graph TD
-    A[Cleaned Wine Dataset] --> B(1. Target Engineering)
+    A[Raw Wine Dataset] --> B(1. Data Preparation)
     B --> C(2. EDA & PCA)
     C --> D(3. ML Pipeline & Final Evaluation)
-    D --> F(4. Interpretability)
+    D --> E(4. Interpretability)
 
+    style B fill:#f96,stroke:#333,stroke-width:2px
+    style C fill:#f96,stroke:#333,stroke-width:2px
     style D fill:#f96,stroke:#333,stroke-width:2px
+    style E fill:#23b809,stroke:#333,stroke-width:2px
 ```
 
-
-1. **Target Engineering**: Converted the 10-point quality scale into a binary classification problem: "Bad" wine if quality score < 6, "Good" wine if quality score >= 6.
+1. **Data Preparation**: 
+    * **Data Cleaning & Prepare Data Structure**: Removed duplicate samples, corrected density feature (scale 0-1) and prepare data structure.
+    * **Target Engineering**: Converted the 10-point quality scale into a binary classification problem: "Bad" wine if quality score < 6, "Good" wine if quality score >= 6.
 
 2. **Exploratory Data Analysis (EDA)**: Visualized feature distributions and applied Principal Component Analysis (PCA) to assess class separability and data variance.
    
@@ -150,6 +154,13 @@ Based on these observations the machine learning pipeline provides two models to
 * RandomForestClassifier
 * GradientBoostingClassifier
 
+*A Note on Data Scaling*
+
+*While Ensembles of Decision Trees do not require feature scaling, **StandardScaler** was applied as a preprocessing step in this pipeline for two reasons:*
+
+* *PCA Compatibility: The Exploratory Data Analysis (EDA) phase utilizes Principal Component Analysis. PCA is highly sensitive to the scale of features.*
+* *Low Computational Overhead: Given the low dimensionality of the wine dataset (11 features), the computational cost of scaling is negligible, making "best practice" consistency more valuable than the marginal gain in processing speed.*
+
 
 **Feature Importances**
 
@@ -158,7 +169,7 @@ The feature importances for the **Random Forest** model are shown below.
 From the feature importances it can learned that alcohol is considered as important, but not whether a high alcohol percentage is indicative of a sample being classified as good or bad wine.
 
 
-![machine_learning/example_output/RandomForest_feature_importances.png](example_output/RandomForest_feature_importances.png?raw=true)
+![machine_learning/example_output/GradientBoosting_feature_importances.png](example_output/GradientBoosting_feature_importances.png?raw=true)
 
 
 
@@ -171,16 +182,16 @@ From the feature importances it can learned that alcohol is considered as import
 - `data_exploration/`: Module containing custom functions for PCA-based visualization (create_heatmap, create_scatter_plot).
 - `pipeline/:` 
     - `pipeline.py`: Contains the core logic for the ML workflow, including scaling, model selection, and threshold tuning.
-    - `classification_report_helper.py`: A utility module that converts standard Scikit-Learn classification reports into formatted PDF files.
+    - `classification_report_helper.py`: A utility module that converts standard Scikit-Learn classification reports into  PDF files.
 - `main_ml_pipeline.py`: Main Entry point to execute the full machine learning workflow.
 
 
 ### Model Performance & Strategic Decision Making
 
-During the `phase1_model_selection` process in `pipeline.py`, the **Random Forest** model was selected for its performance (**AUC-ROC = 0.8155**).
+During the `phase1_model_selection` process in `pipeline.py`, the **GradientBoosting** model was selected for its performance (**AUC-ROC = 0.8155**).
 
 #### Business Goal: Brand Preservation
-The primary objective of this project is to protect the client's high-quality brand image by ensuring "bad" wines do not reach the consumer. This requires a model that is highly sensitive.
+The **primary objective** of this project is to protect the client's high-quality brand image by ensuring "bad" wines do not reach the consumer. This requires a model that is highly sensitive.
 
 **Key Metrics (Optimized Threshold):** (see figure below)
 *   **Recall (Bad Class): 90%** – The model successfully identifies 90% of all wines labeled as 'bad'.
@@ -192,7 +203,7 @@ By prioritizing a high **Recall (90%)** for bad wines, the model naturally produ
 This is a **trade-off** the client has accepted: they would rather discard a portion of good wine (the cost of quality control) than risk a single bad bottle damaging their premium brand reputation.
 
 
-![machine_learning/example_output/classification_report_optimized.png](example_output/classification_report_optimized.png?raw=true)
+![machine_learning/example_output/GradientBoosting_classification_report_optimized.png](example_output/GradientBoosting_classification_report_optimized.png?raw=true)
 
 
 ## 5. LICENSE
