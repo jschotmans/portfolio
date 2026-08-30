@@ -22,7 +22,7 @@ These business goals are translated into the following model constraints:
 
 <table>
   <thead>
-    <tr style="background-color: #f2f2f2;">
+    <tr style="background-color: #b5b1b1;">
       <th style="text-align: left;">Business Goal</th>
       <th style="text-align: left;">Technical Metric</th>
       <th style="text-align: left;">Target Value</th>
