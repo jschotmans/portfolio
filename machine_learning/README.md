@@ -2,15 +2,32 @@
 
 ## 1. DESCRIPTION
 
+### Business Objectives & Success Metrics
+
 This project applies a machine learning workflow (scikit-learn package) to the Vinho Verde dataset to predict the quality of Portuguese red wine based on its physicochemical properties (e.g., acidity, pH, alcohol content).
 
 The **primary objective** is to build a robust binary classifier that distinguishes "Bad" wines (quality score < 6) from "Good" wines, providing winemakers with insights into the chemical factors that drive premium ratings.
 
-The following **business goals** are set: 
-* Minimum Recall Value: 85%
-* Minimum Precision Value: 50%
-* Maximum Precision Value: 65%
+To ensure the project delivers measurable value, I have aligned the strategic business goals with specific technical performance indicators (KPIs).
 
+#### Strategic Business Goals
+
+* **Risk Mitigation (Brand Protection)**: The primary priority is "Sensitivity." In this project I must identify as many "bad" wines as possible before they reach the consumer to protect the client's premium brand label.
+
+* **Operational Efficiency**: While brand protection is key, the solution must minimize the manual effort required for secondary quality checks by ensuring the model doesn't over-flag "good" wines unnecessarily.
+
+#### Technical KPI Mapping
+
+These business goals are translated into the following model constraints:
+
+| Business Goal | Technical Metric | Target Value | Reasoning |
+| :--- | :--- | :--- | :--- |
+| **High Sensitivity** | Minimum Recall | > 85% | Ensures that at least 8.5 out of 10 defective bottles are successfully intercepted. |
+| **Effort Optimization** | Minimum Precision | > 50% | Guarantees that at least half of the flagged bottles are actually 'bad' labeled wines. |
+| **Strategic Trade-off** | Target Precision Cap | **~ 65%** | I acknowledge that pushing precision beyond 65% would likely force a drop in Recall. This "cap" represents the client's willingness to accept a ~35% false-alarm rate to maintain high brand safety. |
+
+
+### Pipeline structure
 
 The project follows a structured end-to-end pipeline:
 
@@ -28,7 +45,7 @@ graph TD
 ```
 
 1. **Data Preparation**: 
-    * **Data Cleaning & Prepare Data Structure**: Removed duplicate samples, corrected density feature (scale 0-1) and prepare data structure.
+    * **Data Cleaning & Prepare Data Structure**: Removed duplicate samples, corrected density feature (scale 0-1) and prepared data structure.
     * **Target Engineering**: Converted the 10-point quality scale into a binary classification problem: "Bad" wine if quality score < 6, "Good" wine if quality score >= 6.
 
 2. **Exploratory Data Analysis (EDA)**: Visualized feature distributions and applied Principal Component Analysis (PCA) to assess class separability and data variance.
