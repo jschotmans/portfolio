@@ -20,11 +20,37 @@ To ensure the project delivers measurable value, I have aligned the strategic bu
 
 These business goals are translated into the following model constraints:
 
-| Business Goal | Technical Metric | Target Value | Reasoning |
-| :--- | :--- | :--- | :--- |
-| **High Sensitivity** | Minimum Recall | > 85% | Ensures that at least 8.5 out of 10 defective bottles are successfully intercepted. |
-| **Effort Optimization** | Minimum Precision | > 50% | Guarantees that at least half of the flagged bottles are actually 'bad' labeled wines. |
-| **Strategic Trade-off** | Target Precision Cap | **~ 65%** | I acknowledge that pushing precision beyond 65% would likely force a drop in Recall. This "cap" represents the client's willingness to accept a ~35% false-alarm rate to maintain high brand safety. |
+<table>
+  <thead>
+    <tr style="background-color: #f2f2f2;">
+      <th style="text-align: left;">Business Goal</th>
+      <th style="text-align: left;">Technical Metric</th>
+      <th style="text-align: left;">Target Value</th>
+      <th style="text-align: left;">Reasoning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="background-color: #ffffff;">
+      <td><b>High Sensitivity</b></td>
+      <td>Minimum Recall</td>
+      <td>> 85%</td>
+      <td>Ensures that at least 8.5 out of 10 wine bottles labeled as 'bad' are successfully intercepted.</td>
+    </tr>
+    <tr style="background-color: #ffffff;">
+      <td><b>Effort Optimization</b></td>
+      <td>Minimum Precision</td>
+      <td>> 50%</td>
+      <td>Guarantees that at least half of the flagged wine bottles are actually 'bad' labeled wines.</td>
+    </tr>
+    <tr style="background-color: #ffffff;">
+      <td><b>Strategic Trade-off</b></td>
+      <td>Target Precision Cap</td>
+      <td><b>~ 65%</b></td>
+      <td>I acknowledge that pushing precision beyond 65% would likely force a drop in Recall. This "cap" represents the client's willingness to accept a ~35% false-positive rate to maintain high brand safety.</td>
+    </tr>
+  </tbody>
+</table>
+
 
 
 ### Pipeline structure
