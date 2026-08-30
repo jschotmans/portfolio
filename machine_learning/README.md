@@ -53,7 +53,7 @@ These business goals are translated into the following model constraints:
 
 
 
-### Pipeline structure
+### Pipeline Structure
 
 The project follows a structured end-to-end pipeline:
 
