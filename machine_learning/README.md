@@ -8,15 +8,15 @@ This project applies a machine learning workflow (scikit-learn package) to the V
 
 The **primary objective** is to build a robust binary classifier that distinguishes "Bad" wines (quality score < 6) from "Good" wines, providing winemakers with insights into the chemical factors that drive premium ratings.
 
-To ensure the project delivers measurable value, I have aligned the strategic business goals with specific technical performance indicators (KPIs).
+To ensure the project delivers measurable value, I have aligned the business goals with key performance indicators (KPIs).
 
-#### Strategic Business Goals
+#### Business Goals
 
 * **Risk Mitigation (Brand Protection)**: The primary priority is "Sensitivity." In this project I must identify as many "bad" wines as possible before they reach the consumer to protect the client's premium brand label.
 
 * **Operational Efficiency**: While brand protection is key, the solution must minimize the manual effort required for secondary quality checks by ensuring the model doesn't over-flag "good" wines unnecessarily.
 
-#### Technical KPI Mapping
+#### KPI Mapping
 
 These business goals are translated into the following model constraints:
 
