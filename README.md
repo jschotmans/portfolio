@@ -111,7 +111,7 @@ The following data source was used for this project:
     - Evaluation through a **Classification Report** (Precision, Recall and F1-score).
 
 View detailed documentation & code:
-[ML - Vinho Verde: Predictive Analytics for Red Wine Quality](./machine_learning/)
+[Machine Learning - Vinho Verde: Predictive Analytics for Red Wine Quality](./machine_learning/)
 
 
 
