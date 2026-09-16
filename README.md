@@ -89,7 +89,7 @@ View detailed documentation & code:
 [US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool](./kaggle/)
 
 
-### 4. ML - Vinho Verde: Predictive Analytics for Red Wine Quality
+### 4. Machine Learning - Vinho Verde: Predictive Analytics for Red Wine Quality
 
 **Tech Stack:** Python | scikit-learn | Machine Learning | open-source data from Kaggle
 
