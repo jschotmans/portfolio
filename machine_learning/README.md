@@ -1,4 +1,4 @@
-# ML - Vinho Verde: Predictive Analytics for Red Wine Quality
+# Machine Learning - Vinho Verde: Predictive Analytics for Red Wine Quality
 
 ## 1. DESCRIPTION
 
