@@ -28,7 +28,8 @@ def get_azure_sql_data():
             f'UID={username};'
             f'PWD={db_password};'
             f'Encrypt=yes;'
-            f'TrustServerCertificate=no;'
+            f'TrustServerCertificate=yes;'
+            f'Connection Timeout=10;'
         )
 
         # 3. Create the SQLAlchemy Engine
@@ -59,4 +60,6 @@ if __name__ == '__main__':
         print(df_final.head())
     else:
         print('A problem occurred while fetching the data. Please check the database connection.')
+
+
 
