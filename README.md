@@ -141,7 +141,7 @@ View detailed documentation & code:
 
 - [x] Launch US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
 
-- [x] Launch ML - Vinho Verde: Predictive Analytics for Red Wine Quality
+- [x] Launch Machine Learning - Vinho Verde: Predictive Analytics for Red Wine Quality
 
 - [ ] Next project
 
