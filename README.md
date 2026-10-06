@@ -83,6 +83,7 @@ To provide an interactive dashboard which allows the user to explore historical 
     - The use of **Github Actions** as a CI/CD engine.
     - Containerized with **Docker** and hosted as a Streamlit application within an **Azure Container App**.
     - Managed via **Terraform (Iac)**.
+    - The use of **GitHub Actions OIDC** to securely authenticate with Azure services.
 
 
 View detailed documentation & code:
