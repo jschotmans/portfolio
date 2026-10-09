@@ -20,15 +20,24 @@ on:
           - apply
           - destroy
 
+# --- OIDC: Required to allow GitHub to request a token from Azure ---
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   manage-infrastructure:
     runs-on: ubuntu-latest
+
+    # --- OIDC: Links this job to your GitHub 'dev' environment ---
+    environment: dev 
     
     env:
-      ARM_CLIENT_ID: ${{ secrets.OPENMETEO_AZURE_CLIENT_ID }}
-      ARM_CLIENT_SECRET: ${{ secrets.OPENMETEO_AZURE_CLIENT_SECRET }}
-      ARM_SUBSCRIPTION_ID: ${{ secrets.OPENMETEO_AZURE_SUBSCRIPTION_ID }}
-      ARM_TENANT_ID: ${{ secrets.OPENMETEO_AZURE_TENANT_ID }}
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID_OPENMETEO_PROJECT }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID_OPENMETEO_PROJECT }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID_OPENMETEO_PROJECT }}
+      # --- OIDC: Tells the Terraform azurerm provider to use OIDC ---
+      ARM_USE_OIDC: "true" 
 
     steps:
       - name: Checkout Code
@@ -36,19 +45,19 @@ jobs:
 
       # --- 1. Preparation ---
       - name: Set up Python
-        if: "${{ github.event.inputs.action != 'destroy' }}"
+        if: github.event.inputs.action != 'destroy'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install System Dependencies
-        if: "${{ github.event.inputs.action != 'destroy' }}"
+        if: github.event.inputs.action != 'destroy'
         run: |
           sudo apt-get update
           sudo apt-get install -y unixodbc-dev
 
       - name: Install dependencies
-        if: "${{ github.event.inputs.action != 'destroy' }}"
+        if: github.event.inputs.action != 'destroy'
         run: |
           pip install -r open_meteo/requirements.txt
 
@@ -63,7 +72,7 @@ jobs:
 
       # --- 3. Create Registry First (Only on Apply/Push) ---
       - name: Terraform Apply (Registry Only)
-        if: "${{ github.event.inputs.action != 'destroy' }}"
+        if: github.event.inputs.action != 'destroy'
         working-directory: open_meteo/infrastructure
         run: |
           terraform apply -target=azurerm_container_registry.acr -auto-approve \
@@ -72,24 +81,27 @@ jobs:
       
       # Wait for Azure to propagate the ACR
       - name: Wait for Propagation
-        if: "${{ github.event.inputs.action != 'destroy' }}"
+        if: github.event.inputs.action != 'destroy'
         run: sleep 60
 
       # --- 4. Docker Build & Push (Now that Registry exists) ---
+      # --- OIDC: Azure Login is using individual IDs ---
       - name: Azure Login
         uses: azure/login@v2
         with:
-          creds: ${{ secrets.OPENMETEO_AZURE_CREDENTIALS }}
+          client-id: ${{ secrets.AZURE_CLIENT_ID_OPENMETEO_PROJECT }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID_OPENMETEO_PROJECT }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID_OPENMETEO_PROJECT }}
 
       - name: ACR Login
-        if: "${{ github.event.inputs.action != 'destroy' }}"
-        run: az acr login --name ${{ secrets.OPENMETEO_ARC_NAME }}
+        if: github.event.inputs.action != 'destroy'
+        run: az acr login --name ${{ vars.OPENMETEO_ARC_NAME }} 
 
       - name: Build and Push Image
-        if: "${{ github.event.inputs.action != 'destroy' }}"
+        if: github.event.inputs.action != 'destroy'
         run: |
-          docker build -f open_meteo.Dockerfile -t ${{ secrets.OPENMETEO_ARC_NAME }}.azurecr.io/openmeteo-webapp:${{ github.sha }} .
-          docker push ${{ secrets.OPENMETEO_ARC_NAME }}.azurecr.io/openmeteo-webapp:${{ github.sha }}
+          docker build -f open_meteo.Dockerfile -t ${{ vars.OPENMETEO_ARC_NAME }}.azurecr.io/openmeteo-webapp:${{ github.sha }} .
+          docker push ${{ vars.OPENMETEO_ARC_NAME }}.azurecr.io/openmeteo-webapp:${{ github.sha }} 
 
       # --- 5. Final Terraform Action (Full Apply or Full Destroy) ---
       - name: Terraform Action
