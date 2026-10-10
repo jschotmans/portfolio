@@ -54,6 +54,7 @@ To automate the transformation of raw meteorological data into usable weather re
     - The use of **Github Actions** as a CI/CD engine.
     - Containerized with **Docker** and hosted as a Streamlit application within an **Azure Container App**.
     - Managed via **Terraform (IaC)**.
+    - The use of **GitHub Actions OIDC** to securely authenticate with Azure services.
 
 View detailed documentation & code:
 [Meteo Data Pipeline - Automated Weather Forecast Reporting Tool](./open_meteo/)
