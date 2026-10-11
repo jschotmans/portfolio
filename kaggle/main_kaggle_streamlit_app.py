@@ -273,7 +273,7 @@ if analysis_type:
                     st.session_state.pdf_path = path
             
             except Exception as e:
-                st.error(f"An error occurred: {e}")
+                st.exception(f"An error occurred: {e}")
             
             finally:
                 st.session_state.processing = False
