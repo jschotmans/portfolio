@@ -30,8 +30,8 @@ def processor_interannual_trend(chosen_state: str):
         
 
     except Exception as e:
-        logger.critical(f"Missing key in config.yaml: {e}")
-        sys.exit(1)
+        logger.exception(f"Missing key in config.yaml: {e}")
+        raise
 
 
     # 4. Initialize the analyzer (ensure Logging is set up previously)
@@ -66,9 +66,11 @@ def processor_interannual_trend(chosen_state: str):
         
     except Exception as e:
         # Captures the error in the log file 
-        logger.error(f"Failed to process the interannual electricity price data for {chosen_state}: {e}", exc_info=True)
+        logger.exception(f"Failed to process the interannual electricity price data for {chosen_state}: {e}", exc_info=True)
+        raise
 
-    logger.info("--- Program Finished ---")
+    finally:
+        logger.info("--- Program Finished ---")
 
 
 def processor_interseasonal_trend(chosen_state: str,
@@ -94,8 +96,8 @@ def processor_interseasonal_trend(chosen_state: str,
 
 
     except Exception as e:
-        logger.critical(f"Missing key in config.yaml: {e}")
-        sys.exit(1)
+        logger.exception(f"Missing key in config.yaml: {e}")
+        raise
 
 
     # 4. Initialize the analyzer (ensure Logging is set up previously)
@@ -131,9 +133,11 @@ def processor_interseasonal_trend(chosen_state: str,
         
     except Exception as e:
         # Captures the error in the log file 
-        logger.error(f"Failed to interseasonal electricity price data for {chosen_state} ({chosen_sector} sector): {e}", exc_info=True)
+        logger.exception(f"Failed to interseasonal electricity price data for {chosen_state} ({chosen_sector} sector): {e}", exc_info=True)
+        raise
 
-    logger.info("--- Program Finished ---")
+    finally:
+        logger.info("--- Program Finished ---")
 
 
 def processor_state_ranking(chosen_year: int,
@@ -159,10 +163,8 @@ def processor_state_ranking(chosen_year: int,
         
 
     except Exception as e:
-        logger.critical(f"Missing key in config.yaml: {e}")
-        sys.exit(1)
-
-
+        logger.exception(f"Missing key in config.yaml: {e}")
+        raise
 
     # 4. Initialize the analyzer (ensure Logging is set up previously)
     sql_df = get_azure_sql_data()
@@ -196,9 +198,11 @@ def processor_state_ranking(chosen_year: int,
         
     except Exception as e:
         # Captures the error in the log file but continues to the next country
-        logger.error(f"Failed to state ranking electricity price data for {chosen_year} ({chosen_sector} sector):", exc_info=True)
+        logger.exception(f"Failed to state ranking electricity price data for {chosen_year} ({chosen_sector} sector):", exc_info=True)
+        raise
 
-    logger.info("--- Program Finished ---")
+    finally:
+        logger.info("--- Program Finished ---")
 
 
 if __name__ == '__main__':
