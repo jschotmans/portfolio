@@ -50,8 +50,7 @@ def get_azure_sql_data():
             return df
         
     except Exception as e:
-        print(f"Error connecting to database: {e}")
-        return None
+        raise ValueError(f"Error connecting to database: {e}")
 
 # Execute for local testing
 if __name__ == '__main__':
