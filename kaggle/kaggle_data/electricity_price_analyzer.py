@@ -43,6 +43,7 @@ class ElectricityPriceAnalyzer:
 
     except Exception as e:
       logger.info(f'An unexpected error occured during state filtering for interannual trend analysis: {e}.')
+      raise ValueError(f'An unexpected error occured: {e}.')
 
 
   def __visualisation_interannual_trend(self,
