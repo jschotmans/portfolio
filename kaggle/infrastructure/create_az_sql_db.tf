@@ -42,6 +42,7 @@ resource "azurerm_mssql_server" "sql_server" {
   version                      = "12.0"
   administrator_login          = "sqladmin"
   administrator_login_password = random_password.sql_password.result
+  public_network_access_enabled = true
 }
 
 resource "azurerm_mssql_database" "sql_db" {
