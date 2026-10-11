@@ -38,12 +38,15 @@ class ElectricityPriceAnalyzer:
       # 2. Filter the DataFrame for user-given state using Pandas logic 
       df_filtered = sql_df[sql_df['stateDescription'] == chosen_state]
 
+      if df_filtered.empty:
+        raise ValueError(f"No data found for state: {chosen_state}")
+
       # 3. Return the filtered result via __visualisation method
       return self.__visualisation_interannual_trend(df_filtered, chosen_state)
 
     except Exception as e:
       logger.info(f'An unexpected error occured during state filtering for interannual trend analysis: {e}.')
-      raise ValueError(f'An unexpected error occured: {e}.')
+      raise
 
 
   def __visualisation_interannual_trend(self,
@@ -148,6 +151,7 @@ class ElectricityPriceAnalyzer:
 
     except Exception as e:
       logger.info(f'An unexpected error occured during data visualisation of interannual trend: {e}.')
+      raise
 
 
 
@@ -169,12 +173,16 @@ class ElectricityPriceAnalyzer:
       
       df_filtered = sql_df[mask]
 
+      if df_filtered.empty:
+              raise ValueError(f'No data found for: {chosen_state} and {chosen_sector}')
+
       # 3. Return the filtered result through __visualisation method
       return self.__visualisation_interseasonal_trend(df_filtered, chosen_state, chosen_sector)
 
 
     except Exception as e:
       logger.info(f'An unexpected error occured during state/sector filtering for interseasonal trend analysis: {e}.')
+      raise
 
   def __visualisation_interseasonal_trend(self,
                       df: pd.DataFrame,
@@ -263,6 +271,7 @@ class ElectricityPriceAnalyzer:
 
     except Exception as e:
        logger.info(f'An unexpected error occured during data visualisation of interseasonal trend: {e}.')
+       raise
 
 
 
@@ -303,12 +312,16 @@ class ElectricityPriceAnalyzer:
       summary['color_group'] = ['Positive' if x >= 0 else 'Negative' for x in summary['pct_change']]
       color_map = {'Positive': '#0072B2', 'Negative': '#E69F00'}
 
+      if summary.empty:
+          raise ValueError(f'No data found for: {chosen_year} and {chosen_sector}')
+
       # 8. Return the results of summary dataframe together with color_map dictionary and chosen_year, chosen_sector through __visualisation method
       return self.__visualisation_state_ranking(summary, color_map, chosen_year, chosen_sector)
 
 
     except Exception as e:
       logger.info(f'An unexpected error occured during the processing of state ranking: {e}.')
+      raise
 
   def __visualisation_state_ranking(self,
                       summary: pd.DataFrame,
@@ -425,6 +438,7 @@ class ElectricityPriceAnalyzer:
 
     except Exception as e:
       logger.info(f'An unexpected error occured during the visualisation of state ranking: {e}.')
+      raise
 
 
 
