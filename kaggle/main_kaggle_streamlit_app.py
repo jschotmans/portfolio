@@ -91,12 +91,6 @@ if "pdf_path" not in st.session_state:
     st.session_state.pdf_path = None
 
 
-def start_processing():
-    st.session_state.processing = True
-
-
-
-
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
     page_title="Kaggle Data Pipeline",
@@ -244,39 +238,45 @@ if analysis_type:
     # The generate button is disabled if: 1. Processing is happening OR 2. Selection is incomplete
     button_disabled = st.session_state.processing or not is_ready
 
+    with st.form("generate_graph_form", clear_on_submit=False):
+        submitted = st.form_submit_button(
+            "Generate Graph",
+            type="primary",
+            disabled=button_disabled,
+        )
 
-    if st.button("Generate Graph", type="primary", on_click=start_processing, disabled=button_disabled):
+    if submitted:
+        st.session_state.processing = True
 
-            # Reset previous path so old reports don't show up if this one fails
-            st.session_state.pdf_path = None 
-            st.session_state.current_fig = None 
+        # Reset previous path so old reports don't show up if this one fails
+        st.session_state.pdf_path = None
+        st.session_state.current_fig = None
 
-            try:
-                with st.spinner("Retrieving data and generating graph. This may take a few seconds..."):
-                    
-                    # Route to the correct function based on selection: Unpack BOTH the figure and the path from the processor.py
+        try:
+            with st.spinner("Retrieving data and generating graph. This may take a few seconds..."):
+                # Route to the correct function based on selection: Unpack BOTH the figure and the path from the processor.py
 
-                    if analysis_type == 'analysis over time':
-                            path, fig = processor_interannual_trend(chosen_state = chosen_state)
-                    
-                    elif analysis_type == 'analysis through seasonality':
-                            path, fig = processor_interseasonal_trend(chosen_state= chosen_state, chosen_sector = chosen_sector)
+                if analysis_type == 'analysis over time':
+                    path, fig = processor_interannual_trend(chosen_state=chosen_state)
 
-                    elif analysis_type == 'state ranking':
-                            path, fig = processor_state_ranking(chosen_year = chosen_year, chosen_sector = chosen_sector)
-                    
-                    else:
-                            st.error("Could not generate PDF graph. Please contact your IT support (check logs for details.)")
-                    
-                    # Save them to session state
-                    st.session_state.current_fig = fig
-                    st.session_state.pdf_path = path
-            
-            except Exception as e:
-                st.exception(f"An error occurred: {e}")
-            
-            finally:
-                st.session_state.processing = False
+                elif analysis_type == 'analysis through seasonality':
+                    path, fig = processor_interseasonal_trend(chosen_state=chosen_state, chosen_sector=chosen_sector)
+
+                elif analysis_type == 'state ranking':
+                    path, fig = processor_state_ranking(chosen_year=chosen_year, chosen_sector=chosen_sector)
+
+                else:
+                    st.error("Could not generate PDF graph. Please contact your IT support (check logs for details.)")
+
+                # Save them to session state
+                st.session_state.current_fig = fig
+                st.session_state.pdf_path = path
+
+        except Exception as e:
+            st.exception(f"An error occurred: {e}")
+
+        finally:
+            st.session_state.processing = False
 
 
     # --- SECTION 4: DISPLAY RESULTS ---
