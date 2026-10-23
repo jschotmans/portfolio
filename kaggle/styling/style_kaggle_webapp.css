@@ -147,40 +147,60 @@ div[data-testid="stSpinner"] > div:last-child {
    G. BUTTONS FIX (CONSOLIDATED)
    ========================================== */
 
-/* 1. GENERATE (Primary) - DISABLED STATE */
-button[kind="primary"]:disabled {
-    background-color: #b5b0b0 !important;
-    background-image: none !important;
-    color: #b5b0b0 !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border: 1px solid #333333 !important;
-    opacity: 1 !important;
-    cursor: not-allowed !important;
-}
-
-/* 2. GENERATE & DOWNLOAD - ENABLED STATE (Outline) */
-button[kind="primary"]:not(:disabled), 
+/* PRIMARY BUTTON - DEFAULT (enabled) */
+button[kind="primary"],
+button[kind="primary"]:not(:disabled),
+div[data-testid="stFormSubmitButton"] button,
 div[data-testid="stDownloadButton"] button {
-    color: white !important;
-    -webkit-text-fill-color: white !important;
-    border: var(--primary-green) !important;
     background-color: var(--primary-green) !important;
     background-image: none !important;
-    transition: all 0.3s ease, transform 0.2s ease;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+    border: 1px solid var(--primary-green) !important;
+    opacity: 1 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease;
 }
 
-/* 3. GENERATE & DOWNLOAD - HOVER (Green) */
-button[kind="primary"]:not(:disabled):hover, 
+/* PRIMARY BUTTON - HOVER */
+button[kind="primary"]:not(:disabled):hover,
+div[data-testid="stFormSubmitButton"] button:hover,
 div[data-testid="stDownloadButton"] button:hover {
-    background-color: var(--primary-green) !important; 
+    background-color: #1a6d2f !important;
+    border-color: #1a6d2f !important;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+/* PRIMARY BUTTON - PRESSED / FOCUS / ACTIVE */
+button[kind="primary"]:active,
+button[kind="primary"]:focus,
+button[kind="primary"]:focus-visible,
+div[data-testid="stFormSubmitButton"] button:active,
+div[data-testid="stFormSubmitButton"] button:focus,
+div[data-testid="stFormSubmitButton"] button:focus-visible {
+    background-color: var(--primary-green) !important;
     border-color: var(--primary-green) !important;
     color: white !important;
     -webkit-text-fill-color: white !important;
-    opacity: 1.0 !important;
-    transform: scale(1.01);
+    box-shadow: none !important;
+    outline: none !important;
 }
 
-/* 4. RESTART BUTTON (Secondary) */
+/* PRIMARY BUTTON - DISABLED */
+button[kind="primary"]:disabled,
+div[data-testid="stFormSubmitButton"] button:disabled {
+    background-color: #b5b0b0 !important;
+    border: 1px solid #8f8b8b !important;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+    opacity: 1 !important;
+    cursor: wait !important;
+}
+
+/* RESTART BUTTON (Secondary) */
 button[kind="secondary"] {
     background-color: #000000 !important;
     background-image: none !important;
@@ -232,7 +252,7 @@ button[kind="secondary"]:active {
 [data-baseweb="popover"] *::-webkit-scrollbar-track {
     background: #eeeeee !important; 
     border-radius: 0px !important;
-    box-shadow: inset 0 0 5px grey !important;
+    box-shadow: inset 0 0 5px gsey !important;
 }
 
 [data-baseweb="popover"] *::-webkit-scrollbar-thumb {
