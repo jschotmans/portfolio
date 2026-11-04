@@ -1,5 +1,12 @@
 # Create a lightweight AI services (Foundry-ready, zero Key Vault needed)
 
+# 0. Add the missing random string generator
+resource "random_string" "unique" {
+  length  = 5
+  special = false
+  upper   = false
+}
+
 # 1. Lightweight Azure AI Services 
 resource "azurerm_cognitive_account" "ai_services" {
   name                  = "idp-aiservices-${random_string.unique.result}"

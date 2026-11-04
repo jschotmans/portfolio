@@ -50,8 +50,8 @@ resource "azurerm_storage_account" "storage" {
 }
 
 # 4. Create File Share for Excel or CSV files
-resource "azurerm_storage_share" "idp-output_share" {
-  name                 = "idp-output-files"
+resource "azurerm_storage_share" "idp-output-share" {
+  name                 = "idp-output-share"
   storage_account_id   = azurerm_storage_account.storage.id
   quota                = 10  # 10 GB quota
 }
@@ -64,19 +64,28 @@ resource "azurerm_storage_account_network_rules" "storage_rules" {
 }
 
 # 5b. Register storage with the Container App environment
-resource "azurerm_container_app_environment_storage" "idp-output-storage" {
-  name                         = "idp-output-storage"
+resource "azurerm_container_app_environment_storage" "file-storage" {
+  name                         = "file-storage"
   container_app_environment_id = azurerm_container_app_environment.env.id
   account_name                 = azurerm_storage_account.storage.name
-  share_name                   = azurerm_storage_share.file_share.name
+  share_name                   = azurerm_storage_share.idp-output-share.name
   access_key                   = azurerm_storage_account.storage.primary_access_key
   access_mode                  = "ReadWrite"
+}
+
+resource "azurerm_application_insights" "app_insights" {
+  name                = "idp-app-insights"
+  location            = azurerm_resource_group.my_rg.location
+  resource_group_name = azurerm_resource_group.my_rg.name
+  application_type    = "web"
+  workspace_id        = azurerm_log_analytics_workspace.logs.id
+  tags                = local.common_tags
 }
 
 
 # Create the App ONLY after the image has been pushed
 resource "azurerm_container_app" "app" {
-  name                         = "intelligentdocumentprocessing-webapp"
+  name                         = "idp-webapp"
   container_app_environment_id = azurerm_container_app_environment.env.id
   resource_group_name          = azurerm_resource_group.my_rg.name
   revision_mode                = "Single"
@@ -117,7 +126,7 @@ resource "azurerm_container_app" "app" {
     volume {
       name         = "idp-output-volume"
       storage_type = "AzureFile"
-      storage_name = "idp-files"
+      storage_name = "file_storage"
     }
 
     container {
@@ -175,7 +184,7 @@ resource "azurerm_container_app" "app" {
   # Only depends on the environment and storage resources now
   depends_on = [
     azurerm_container_app_environment.env,
-    azurerm_container_app_environment_storage.file_storage
+    azurerm_container_app_environment_storage.file-storage
   ]
 
 }
@@ -189,7 +198,7 @@ resource "azurerm_role_assignment" "container_app_ocr_access" {
 
 # Grants the Container App's Managed Identity permission to call the Foundry / OpenAI model
 resource "azurerm_role_assignment" "container_app_foundry_access" {
-  scope                = azurerm_ai_foundry.hub.id
+  scope                = azurerm_cognitive_account.ai_services.id
   role_definition_name = "Cognitive Services OpenAI User"
   principal_id         = azurerm_container_app.app.identity[0].principal_id
 }
