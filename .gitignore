@@ -22,10 +22,12 @@ application.log
 # --- Terraform (Infrastructure) ---
 .terraform/
 *.tfstate
+*.tfstate.*
 *.tfstate.backup
 *.tfvars
 *.tfvars.json
 .terraform.lock.hcl
+crash.log
 
 # --- Streamlit ---
 .streamlit/secrets.toml
