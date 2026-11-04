@@ -107,9 +107,9 @@ jobs:
           
           cd ../.. # Move back to project root for Docker build
           docker build -f intelligent_document_processing.Dockerfile \
-            -t "$ACR_SERVER/intelligentdocumentprocessing-webapp:${{ github.sha }}" .
+            -t "$ACR_SERVER/idp-webapp:${{ github.sha }}" .
             
-          docker push "$ACR_SERVER/intelligentdocumentprocessing-webapp:${{ github.sha }}"
+          docker push "$ACR_SERVER/idp-webapp:${{ github.sha }}"
 
       # Step 5: Full Terraform Apply (Container App, Storage, AI Services, OCR)
       - name: Terraform Apply (Full Infrastructure)
