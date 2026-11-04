@@ -12,7 +12,7 @@ locals {
 
 # 1. Create the Registry first
 resource "azurerm_container_registry" "acr" {
-  name                = "intelligentdocumentprocessingacrprojectpipeline" #Needs to match GitHub secrets
+  name                = "idpacrprojectpipeline" #Needs to match GitHub secrets
   resource_group_name = azurerm_resource_group.my_rg.name
   location            = azurerm_resource_group.my_rg.location
   sku                 = "Standard"
@@ -23,7 +23,7 @@ resource "azurerm_container_registry" "acr" {
 
 # 2. Standard Logs and Environment
 resource "azurerm_log_analytics_workspace" "logs" {
-  name                = "intelligentdocumentprocessing-logs"
+  name                = "idp-logs"
   location            = azurerm_resource_group.my_rg.location
   resource_group_name = azurerm_resource_group.my_rg.name
   sku                 = "PerGB2018"
@@ -32,7 +32,7 @@ resource "azurerm_log_analytics_workspace" "logs" {
 }
 
 resource "azurerm_container_app_environment" "env" {
-  name                       = "intelligentdocumentprocessing-env"
+  name                       = "idp-env"
   location                   = azurerm_resource_group.my_rg.location
   resource_group_name        = azurerm_resource_group.my_rg.name
   log_analytics_workspace_id = azurerm_log_analytics_workspace.logs.id
@@ -41,7 +41,7 @@ resource "azurerm_container_app_environment" "env" {
 
 # 3. Create Storage Account for persistent file storage
 resource "azurerm_storage_account" "storage" {
-  name                     = "intelligentdocumentprocessingstorage${replace(var.app_environment, "-", "")}"
+  name                     = "idpstorage${replace(var.app_environment, "-", "")}"
   resource_group_name      = azurerm_resource_group.my_rg.name
   location                 = azurerm_resource_group.my_rg.location
   account_tier             = "Standard"
@@ -130,8 +130,8 @@ resource "azurerm_container_app" "app" {
     }
 
     container {
-      name   = "intelligentdocumentprocessing-container"
-      image  = "${azurerm_container_registry.acr.login_server}/intelligentdocumentprocessing-webapp:${var.container_image_tag}"
+      name   = "idp-container"
+      image  = "${azurerm_container_registry.acr.login_server}/idp-webapp:${var.container_image_tag}"
       cpu    = 0.5
       memory = "1Gi"
 
