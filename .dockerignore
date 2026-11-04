@@ -1,0 +1,5 @@
+# .dockerignore
+**/.streamlit/secrets.toml
+**/.env
+**/processed_output/
+**/__pycache__/
