@@ -1,0 +1,131 @@
+name: Intelligent Document Processing Project Pipeline Deployment
+
+on:
+  push:
+    branches: [ dev ]
+    paths:
+      - 'intelligent_document_processing/**'
+      - 'intelligent_document_processing.Dockerfile'
+      - 'intelligent_document_processing/infrastructure/**'
+      - '.github/workflows/idp_deploy.yml'
+
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Azure region to deploy into"
+        required: false
+        default: "francecentral"
+        type: choice
+        options:
+          - francecentral
+          - westeurope
+          - westus
+          - westus2
+        
+      action:
+        description: 'Action to perform'
+        required: true
+        default: 'apply'
+        type: choice
+        options:
+          - apply
+          - destroy
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  manage-infrastructure:
+    runs-on: ubuntu-latest
+    environment: dev 
+
+    env:
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID_IDP_PROJECT }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID_IDP_PROJECT }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID_IDP_PROJECT }}
+      ARM_USE_OIDC: "true"
+      TARGET_REGION: ${{ github.event.inputs.region || 'francecentral' }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 1. Authenticate to Azure ONCE at the start
+      - name: Azure Login via OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID_IDP_PROJECT }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID_IDP_PROJECT }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID_IDP_PROJECT }}
+
+      # 2. Setup & Initialize Terraform
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        working-directory: intelligent_document_processing/infrastructure
+        run: terraform init
+
+      # ---------------------------
+      # BRANCH A: DESTROY ACTION
+      # ---------------------------
+      - name: Terraform Destroy
+        if: github.event.inputs.action == 'destroy'
+        working-directory: intelligent_document_processing/infrastructure
+        run: |
+          echo "Running Full Terraform Destroy..."
+          terraform destroy -auto-approve \
+            -var="container_image_tag=${{ github.sha }}" \
+            -var="app_environment=dev" \
+            -var="location=$TARGET_REGION"
+
+      # -------------------------
+      # BRANCH B: APPLY ACTION 
+      # -------------------------
+      # Step 3: Provision ACR first
+      - name: Terraform Apply (Registry Only)
+        if: github.event.inputs.action != 'destroy'
+        working-directory: intelligent_document_processing/infrastructure
+        run: |
+          terraform apply -target=azurerm_container_registry.acr -auto-approve \
+            -var="container_image_tag=${{ github.sha }}" \
+            -var="app_environment=dev" \
+            -var="location=$TARGET_REGION"
+
+      # Step 4: Build & Push Docker image
+      - name: Build and Push Docker Image
+        if: github.event.inputs.action != 'destroy'
+        working-directory: intelligent_document_processing/infrastructure
+        run: |
+          # Fetch ACR login server directly from Terraform output!
+          ACR_SERVER=$(terraform output -raw container_registry_login_server)
+          ACR_NAME=$(echo $ACR_SERVER | cut -d'.' -f1)
+          
+          echo "Logging into ACR: $ACR_NAME..."
+          az acr login --name "$ACR_NAME"
+          
+          cd ../.. # Move back to project root for Docker build
+          docker build -f intelligent_document_processing.Dockerfile \
+            -t "$ACR_SERVER/intelligentdocumentprocessing-webapp:${{ github.sha }}" .
+            
+          docker push "$ACR_SERVER/intelligentdocumentprocessing-webapp:${{ github.sha }}"
+
+      # Step 5: Full Terraform Apply (Container App, Storage, AI Services, OCR)
+      - name: Terraform Apply (Full Infrastructure)
+        if: github.event.inputs.action != 'destroy'
+        working-directory: intelligent_document_processing/infrastructure
+        run: |
+          echo "Running Full Terraform Apply..."
+          terraform apply -auto-approve \
+            -var="container_image_tag=${{ github.sha }}" \
+            -var="app_environment=dev" \
+            -var="location=$TARGET_REGION"
+
+
+
+
+
+
+
+
