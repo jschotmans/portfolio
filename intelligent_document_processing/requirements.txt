@@ -1,0 +1,20 @@
+pyyml>=6.0.3
+
+# Azure SDKs & Core Namespace Packages
+azure-ai-documentintelligence>=1.0.0b4
+azure-identity>=1.19.0
+azure-core>=1.31.0
+azure-common>=1.1.28
+setuptools>=70.0.0
+
+# LangChain & LangGraph Orchestration
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+langgraph>=0.2.0
+
+# OpenAI & Data Modeling
+openai>=1.50.0
+pydantic>=2.9.0
+
+# Environment Configuration
+python-dotenv>=1.0.1

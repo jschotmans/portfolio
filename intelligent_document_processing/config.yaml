@@ -1,0 +1,9 @@
+
+
+#Project File Paths:
+paths:
+  input_path: 'intelligent_document_processing'
+  output_path: 'intelligent_document_processing/processed_output'
+
+
+  
