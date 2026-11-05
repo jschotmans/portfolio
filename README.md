@@ -137,7 +137,8 @@ This solution provides an automated workflow.
     - Managed via **Terraform (IaC)**.
     - The use of **GitHub Actions OIDC** to securely authenticate with Azure services.
 
-[View detailed documentation & code](intelligent_document_processing/)
+View detailed documentation & code:
+[Intelligent Document Processor](./intelligent_document_processing/)
 
 
 
