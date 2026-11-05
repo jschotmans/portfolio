@@ -1,4 +1,4 @@
-# GLOBAL WARMING ANALYZER
+# Global Warming Analyzer
 
 ## 1. DESCRIPTION
 
