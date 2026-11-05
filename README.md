@@ -1,4 +1,4 @@
-# Data Science & Scalable Analytics Portfolio
+# Data Science & Analytics Portfolio
 
 Welcome! I am a Data professional transitioning into Data Science. On this page you find my technical projects, focusing on data processing, cloud analytics, machine learning and statistical modeling.
 
@@ -81,9 +81,9 @@ To provide an interactive dashboard which allows the user to explore historical 
     - Relational data hosted in an **Azure SQL Database** with SQL views.
     - The use of an **Azure Key Vault** to store SQL DB credentials.
     - Automatic generation of a PDF report featuring three distinct visual outputs: interannual trend, interseasonal trend and a state ranking.
-    - The use of **Github Actions** as a CI/CD engine.
+    - The use of **GitHub Actions** as a CI/CD engine.
     - Containerized with **Docker** and hosted as a Streamlit application within an **Azure Container App**.
-    - Managed via **Terraform (Iac)**.
+    - Managed via **Terraform (IaC)**.
     - The use of **GitHub Actions OIDC** to securely authenticate with Azure services.
 
 
@@ -117,21 +117,27 @@ View detailed documentation & code:
 
 
 
-### 5. Next project
+### 5. Intelligent Document Processor
 
-**Tech Stack:** Python, ..
+**Tech Stack:** Python | LangChain | Docker | Terraform | Azure AI Document Intelligence | Azure OpenAI | Azure Container Apps
 
-In this project, ...
+This project contains an Intelligent Document Processing web application deployed on Azure. It is designed to automate the extraction of candidate personalia data and contact details from multi-format CVs (`.pdf`, `.png`, `.jpg`)
+into a standardized Excel or CSV file.
 
-- **The Goal:** 
 
-- **Key Features:** 
-    - ...
-    - ...
-    - ...
+- **The Goal:** To eliminate repetitive manual data entry for an HR department. Processing applicant personal details across disparate resume formats is labor-intensive and prone to human error.
+This solution provides an automated workflow.
 
-View detailed documentation & code:
-[Next Project]()
+- **Key Features:**
+    - Extraction of text data from pdf-files and images through **Azure OCR service**.
+    - Retrieval of key data from the Azure OCR service's output via **Azure OpenAI service**.
+    - Automatic generation of an Excel or CSV file containing a standardized overview of key data ready for further analysis or storage.
+    - The use of **GitHub Actions** as a CI/CD engine.
+    - Containerized with **Docker** and hosted as a Streamlit application within an **Azure Container App**.
+    - Managed via **Terraform (IaC)**.
+    - The use of **GitHub Actions OIDC** to securely authenticate with Azure services.
+
+[View detailed documentation & code](intelligent_document_processing/)
 
 
 
@@ -145,7 +151,7 @@ View detailed documentation & code:
 
 - [x] Launch Machine Learning - Vinho Verde: Predictive Analytics for Red Wine Quality
 
-- [ ] Next project
+- [x] Launch Intelligent Document Processor
 
 
 
