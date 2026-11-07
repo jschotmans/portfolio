@@ -31,7 +31,7 @@ resource "azurerm_cognitive_deployment" "gpt" {
   }
 
   sku {
-    name    = "GlobalStandard" # Tier must be GlobalStandard or Standard
+    name    = "Standard" # Tier must be GlobalStandard or Standard
     capacity = 20         # 20,000 Tokens epr minute to safely batch-process
   }
 }
