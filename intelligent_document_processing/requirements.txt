@@ -1,4 +1,4 @@
-pyyml>=6.0.3
+pyyaml>=6.0.3
 
 # Azure SDKs & Core Namespace Packages
 azure-ai-documentintelligence>=1.0.0b4
