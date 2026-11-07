@@ -49,5 +49,4 @@ output/
 # --- intelligent document processing project ---
 
 intelligent_document_processing/.streamlit/secrets.toml
-intelligent_document_processing/.streamlit/config.toml
 processed_output/

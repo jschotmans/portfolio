@@ -1,0 +1,8 @@
+[theme]
+primaryColor = "#33ba14"          # Changes all 'primary' buttons 
+backgroundColor = "#FFFFFF"       # Main background
+secondaryBackgroundColor = "#F0F2F6" # Sidebar and file uploader background
+textColor = "#262730"             # Main text color
+
+[server]
+maxUploadSize = 20   # Sets the limit to 20MB per file
