@@ -127,7 +127,7 @@ resource "azurerm_container_app" "app" {
     volume {
       name         = "idp-output-volume"
       storage_type = "AzureFile"
-      storage_name = "file_storage"
+      storage_name = "file-storage"
     }
 
     container {
