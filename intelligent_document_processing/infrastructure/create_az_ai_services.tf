@@ -21,12 +21,12 @@ resource "azurerm_cognitive_account" "ai_services" {
 
 # 2. Deploy GPT-4o-mini Model
 resource "azurerm_cognitive_deployment" "gpt" {
-  name                 = "gpt-4o-mini"
+  name                 = "gpt-4o"
   cognitive_account_id = azurerm_cognitive_account.ai_services.id
 
   model {
     format  = "OpenAI"
-    name    = "gpt-4o-mini" # Official Azure model name
+    name    = "gpt-4o" # Official Azure model name
     version = "2024-07-18"
   }
 
