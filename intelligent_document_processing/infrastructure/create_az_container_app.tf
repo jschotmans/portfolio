@@ -41,7 +41,8 @@ resource "azurerm_container_app_environment" "env" {
 
 # 3. Create Storage Account for persistent file storage
 resource "azurerm_storage_account" "storage" {
-  name                     = "idpstorage${replace(var.app_environment, "-", "")}"
+  # "idpstorage" (10 chars) + "dev" (3 chars) + random string (5 chars) = 18 chars (safe < 24 limit)
+  name                     = "idpstorage${substr(replace(var.app_environment, "-", ""), 0, 4)}${random_string.unique.result}"
   resource_group_name      = azurerm_resource_group.my_rg.name
   location                 = azurerm_resource_group.my_rg.location
   account_tier             = "Standard"
