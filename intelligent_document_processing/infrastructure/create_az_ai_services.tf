@@ -27,7 +27,7 @@ resource "azurerm_cognitive_deployment" "gpt" {
   model {
     format  = "OpenAI"
     name    = "gpt-4o" # Official Azure model name
-    version = "2024-07-18"
+    # Omit 'version' so Azure resolves the newest active version automatically
   }
 
   sku {
