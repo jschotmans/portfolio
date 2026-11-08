@@ -197,11 +197,3 @@ resource "azurerm_role_assignment" "container_app_ocr_access" {
   principal_id         = azurerm_container_app.app.identity[0].principal_id
 }
 
-# Grants the Container App's Managed Identity permission to call the Foundry / OpenAI model
-resource "azurerm_role_assignment" "container_app_foundry_access" {
-  scope                = azurerm_cognitive_account.ai_services.id
-  role_definition_name = "Cognitive Services OpenAI User"
-  principal_id         = azurerm_container_app.app.identity[0].principal_id
-}
-
-
