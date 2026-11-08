@@ -9,8 +9,8 @@ from pathlib import Path
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from azure.ai.documentintelligence import DocumentIntelligenceClient
 from langchain_openai import AzureChatOpenAI
-from intelligent_document_processing.idp_data.candidate_profile import CandidateProfile
-from intelligent_document_processing.idp_data.prompt import create_prompt
+from idp_data.candidate_profile import CandidateProfile
+from idp_data.prompt import create_prompt
 
 
 # Find project directory and load config.yml

@@ -5,10 +5,10 @@ import pandas as pd
 from datetime import date
 from idp_data.logger_setup import setup_logging
 from idp_data.config_loader import (load_config, 
-                                                                    get_project_root)
+                                    get_project_root)
 from idp_data.intelligent_document_connector import (extract_text_from_file, 
-                                                                                     extract_candidate_data, 
-                                                                                     save_summary_csv_locally)
+                                                    extract_candidate_data, 
+                                                    save_summary_csv_locally)
 
 
 
