@@ -3,10 +3,10 @@ import os
 import streamlit as st
 import pandas as pd
 from datetime import date
-from intelligent_document_processing.idp_data.logger_setup import setup_logging
-from intelligent_document_processing.idp_data.config_loader import (load_config, 
+from idp_data.logger_setup import setup_logging
+from idp_data.config_loader import (load_config, 
                                                                     get_project_root)
-from intelligent_document_processing.idp_data.intelligent_document_connector import (extract_text_from_file, 
+from idp_data.intelligent_document_connector import (extract_text_from_file, 
                                                                                      extract_candidate_data, 
                                                                                      save_summary_csv_locally)
 
