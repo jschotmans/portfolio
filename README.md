@@ -1,6 +1,6 @@
-# Data Science & Analytics Portfolio
+# Data Analytics & Data Science Portfolio
 
-Welcome! I am a Data professional transitioning into Data Science. On this page you find my technical projects, focusing on data processing, cloud analytics, machine learning and intelligent document processing.
+Welcome! I am a Data professional transitioning into Data Analytics & Data Science. On this page you find my technical projects, focusing on data processing, data analytics, machine learning and intelligent document processing.
 
 Each project link below redirects to its own detailed README.md with more elaborate technical explanations, setup instructions, and visualizations.
 
