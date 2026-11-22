@@ -11,9 +11,6 @@ from idp_data.intelligent_document_connector import (extract_text_from_file,
                                                     save_summary_csv_locally)
 
 
-
-
-
 # Azure Container Apps automatically sets the 'CONTAINER_APP_NAME' env variable
 # If main script runs locally, a summary.csv will be saved under processed_output folder
 IS_LOCAL = "CONTAINER_APP_NAME" not in os.environ
@@ -36,21 +33,74 @@ if "system_initialized" not in st.session_state:
 
 
 # ====================
-# STREAMLIT FRONTEND
+# SESSION STATE & RESET
 # ====================
-st.set_page_config(page_title="IDP", layout="wide")
-st.title("Intelligent Document Processor")
-st.markdown("Upload maximum 10 Curriculum Vitae files (`.pdf`, `.jpeg`, `.png`).")
-
-# Initialize session state for the dataframe
 if "extracted_df" not in st.session_state:
     st.session_state["extracted_df"] = None
+if "processing_completed" not in st.session_state:
+    st.session_state["processing_completed"] = False
+if "uploader_key" not in st.session_state:
+    st.session_state["uploader_key"] = 0
 
-# File uploader (Max 10 files) - file formats are automatically checked by streamlit
+
+def reset_ui():
+    """Reset session state and widget keys to return the UI to default settings."""
+    st.session_state["extracted_df"] = None
+    st.session_state["processing_completed"] = False
+    st.session_state["uploader_key"] += 1
+    st.session_state.pop("export_format", None)
+    st.session_state.pop("trim_files", None)
+    logger.info("--- UI Reset to Default Settings ---")
+
+
+# ====================
+# STREAMLIT FRONTEND
+# ====================
+# Title of application
+st.set_page_config(page_title="IDP", layout="wide")
+st.title("Intelligent Document Processor")
+
+# Introduction to the user
+st.info("""
+This application allows you to upload candidate CVs and automatically generate 
+**a summary of their personal and contact details**.
+
+- **Upload limit:** _Up to 10 CVs at a time (`.pdf`, `.jpeg`, `.jpg`, `.png`)_
+- **Export formats:** _Excel (`.xlsx`) or CSV (`.csv`)_
+""")
+
+# Custom CSS for Download and Restart buttons
+st.markdown("""
+<style>
+/* Target the download button and restart button */
+div.stDownloadButton > button,
+.st-key-restart_button button {
+    transition: all 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Change color to green on hover */
+div.stDownloadButton > button:hover,
+.st-key-restart_button button:hover {
+    background-color: #28a745 !important; /* Green background */
+    color: white !important;              /* White text */
+    border-color: #28a745 !important;     /* Matching green border */
+}
+
+/* Optional: Keep it green when clicked */
+div.stDownloadButton > button:active,
+.st-key-restart_button button:active {
+    background-color: #218838 !important; /* Slightly darker green */
+    border-color: #1e7e34 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# File uploader (Max 10 files) - dynamic key allows resetting uploaded files
 uploaded_files = st.file_uploader(
-     "Please choose your file(s):", 
+    "Please choose your file(s):", 
     type=["pdf", "png", "jpeg", "jpg"], 
-    accept_multiple_files=True
+    accept_multiple_files=True,
+    key=f"file_uploader_{st.session_state['uploader_key']}"
 )
 
 
@@ -59,11 +109,14 @@ if uploaded_files:
         st.warning(f"You uploaded {len(uploaded_files)} files. The maximum number is 10 files.")
         
         # Give the user an easy choice
-        trim = st.checkbox(f"Select this checkbox to only process the first 10 files and ignore the last {len(uploaded_files) - 10} file(s).")
+        trim = st.checkbox(
+            f"Select this checkbox to only process the first 10 files and ignore the last {len(uploaded_files) - 10} file(s).",
+            key="trim_files"
+        )
         
         if trim:
             files_to_process = uploaded_files[:10]
-            st.info(f"Ready to process 10 files.")
+            st.info("Ready to process 10 files.")
         else:
             st.caption("Or remove excess files manually by clicking the **✖** icon next to any file in the uploader above.")
             files_to_process = None
@@ -74,18 +127,18 @@ if uploaded_files:
     # Only show the Extract button if we have a valid list (<= 10)
     if files_to_process:
         if st.button("Generate Summary", type="primary"):
-            records = []
+            st.session_state["extracted_df"] = None
+            st.session_state["processing_completed"] = False
+
             progress_bar = st.progress(0)
             status_text = st.empty()
-            total_files = len(uploaded_files)
             progress_pct = 0
-
 
             records = []
             failed_files = []  # Track files that ran into errors
-            total_files = len(uploaded_files)
+            total_files = len(files_to_process)
 
-            for index, file in enumerate(uploaded_files):
+            for index, file in enumerate(files_to_process):
 
                 # Initiate text and progress bar
                 status_text.text(f"Processing files: {progress_pct}%. This might take 1-2 minutes..")
@@ -110,20 +163,20 @@ if uploaded_files:
                     failed_files.append((file.name, error_msg))
                     logger.error(f"Failed to process {file.name}: {error_msg}")
 
-                # Update progress bar (advances whether it succeeded or failed)
-                progress_bar.progress((index + 1) / total_files)
-
                 # Calculate progress as a float between 0.0 and 1.0
                 current_progress = (index + 1) / total_files
                 progress_pct = int(current_progress * 100)
 
                 # Update text and progress bar
+                progress_bar.progress(current_progress)
                 status_text.text(f"Processing files: {progress_pct}%. This might take 1-2 minutes..")
 
-               
             # Ensure progress bar hits 100% and clear status text
             progress_bar.progress(1.0)
             status_text.empty()
+
+            # Mark processing as completed so the Restart button becomes available
+            st.session_state["processing_completed"] = True
 
             # 3. Build & Format DataFrame only if at least one file succeeded
             if records:
@@ -183,37 +236,16 @@ if st.session_state["extracted_df"] is not None:
     st.subheader("Download Options")
     export_format = st.radio(
         "Choose a file format:",
-        options=[".xlsx (Excel)", ".csv"],
-        horizontal=True
+        options=["Excel (.xlsx)", "CSV (.csv)"],
+        horizontal=True,
+        key="export_format"
     )
     
-    if export_format == ".xlsx (Excel)":
+    if export_format == "Excel (.xlsx)":
         buffer = io.BytesIO()
         with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
             df_result.to_excel(writer, index=False, sheet_name="Applicant Contact Details")
         buffer.seek(0)
-
-        st.markdown("""
-        <style>
-        /* Target the download button */
-        div.stDownloadButton > button {
-            transition: all 0.3s ease-in-out; /* Smooth transition */
-        }
-
-        /* Change color to green on hover */
-        div.stDownloadButton > button:hover {
-            background-color: #28a745 !important; /* Green background */
-            color: white !important;              /* White text */
-            border-color: #28a745 !important;      /* Matching green border */
-        }
-
-        /* Optional: Keep it green when clicked */
-        div.stDownloadButton > button:active {
-            background-color: #218838 !important; /* Slightly darker green */
-            border-color: #1e7e34 !important;
-        }
-        </style>
-        """, unsafe_allow_html=True)
         
         st.download_button(
             label="Download Excel (.xlsx)",
@@ -223,29 +255,6 @@ if st.session_state["extracted_df"] is not None:
         )
     else:
         csv_data = df_result.to_csv(index=False, encoding="utf-8-sig")
-
-
-        st.markdown("""
-        <style>
-        /* Target the download button */
-        div.stDownloadButton > button {
-            transition: all 0.3s ease-in-out; /* Smooth transition */
-        }
-
-        /* Change color to green on hover */
-        div.stDownloadButton > button:hover {
-            background-color: #28a745 !important; /* Green background */
-            color: white !important;              /* White text */
-            border-color: #28a745 !important;      /* Matching green border */
-        }
-
-        /* Optional: Keep it green when clicked */
-        div.stDownloadButton > button:active {
-            background-color: #218838 !important; /* Slightly darker green */
-            border-color: #1e7e34 !important;
-        }
-        </style>
-        """, unsafe_allow_html=True)
         
         st.download_button(
             label="Download CSV (.csv)",
@@ -254,5 +263,16 @@ if st.session_state["extracted_df"] is not None:
             mime="text/csv"
         )
 
-
     logger.info("\n\n--- Program Finished ---")
+
+
+# Show Restart button once processing is completed
+if st.session_state["processing_completed"]:
+    st.divider()
+    st.button(
+        "Restart",
+        key="restart_button",
+        on_click=reset_ui,
+        type="secondary",
+        help="Clear uploaded files and results to start over."
+    )
