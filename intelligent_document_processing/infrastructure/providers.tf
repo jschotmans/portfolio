@@ -9,9 +9,11 @@ terraform {
 }
 
 provider "azurerm" {
-  # We leave this empty because we aren't using Key Vault or 
-  # other resources that require specific provider-level override behaviors.
-  features {} 
+  features {
+    resource_group {
+      prevent_deletion_if_contains_resources = false
+    }
+  }
 }
 
 # Shared Data & Variables
