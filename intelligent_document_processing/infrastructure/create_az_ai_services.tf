@@ -19,7 +19,7 @@ resource "azurerm_cognitive_account" "ai_services" {
   tags = local.common_tags
 }
 
-# 2. Deploy GPT-4o-mini Model
+# 2. Deploy GPT-4o Model
 resource "azurerm_cognitive_deployment" "gpt" {
   name                 = "gpt-4o"
   cognitive_account_id = azurerm_cognitive_account.ai_services.id
