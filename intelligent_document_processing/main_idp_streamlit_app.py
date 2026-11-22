@@ -67,6 +67,8 @@ This application allows you to upload candidate CVs and automatically generate
 
 - **Upload limit:** _Up to 10 CVs at a time (`.pdf`, `.jpeg`, `.jpg`, `.png`)_
 - **Export formats:** _Excel (`.xlsx`) or CSV (`.csv`)_
+
+- **Note:** _Uploaded documents are processed in memory and are not permanently stored by this web application._
 """)
 
 # Custom CSS for Download and Restart buttons
@@ -141,7 +143,7 @@ if uploaded_files:
             for index, file in enumerate(files_to_process):
 
                 # Initiate text and progress bar
-                status_text.text(f"Processing files: {progress_pct}%. This might take 1-2 minutes..")
+                status_text.text(f"Processing files: {progress_pct}%. This might take a minute..")
 
                 try:
                     # 1. Keyless OCR Extraction
@@ -169,7 +171,7 @@ if uploaded_files:
 
                 # Update text and progress bar
                 progress_bar.progress(current_progress)
-                status_text.text(f"Processing files: {progress_pct}%. This might take 1-2 minutes..")
+                status_text.text(f"Processing files: {progress_pct}%. This might take a minute..")
 
             # Ensure progress bar hits 100% and clear status text
             progress_bar.progress(1.0)
