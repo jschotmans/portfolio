@@ -68,7 +68,7 @@ This application allows you to upload candidate CVs and automatically generate
 - **Upload limit:** _Up to 10 CVs at a time (`.pdf`, `.jpeg`, `.jpg`, `.png`)_
 - **Export formats:** _Excel (`.xlsx`) or CSV (`.csv`)_
 
-- **Note:** _Uploaded documents are processed in memory and are not permanently stored by this web application._
+_Note: Uploaded documents are processed in memory and are not permanently stored by this web application._
 """)
 
 # Custom CSS for Download and Restart buttons
