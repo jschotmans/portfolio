@@ -67,9 +67,9 @@ jobs:
         working-directory: intelligent_document_processing/infrastructure
         run: terraform init
 
-      # ---------------------------
-      # DESTROY ACTION
-      # ---------------------------
+      # ----------------------------
+      # DESTROY ACTION (Manual only)
+      # ----------------------------
       - name: Terraform Destroy
         if: github.event.inputs.action == 'destroy'
         working-directory: intelligent_document_processing/infrastructure
@@ -80,9 +80,9 @@ jobs:
             -var="app_environment=dev" \
             -var="location=$TARGET_REGION"
 
-      # -------------------------
-      # APPLY ACTION 
-      # -------------------------
+      # -----------------------------
+      # APPLY ACTION (Push or Manual)
+      # -----------------------------
       # Step 3: Provision ACR first
       - name: Terraform Apply (Registry Only)
         if: github.event.inputs.action != 'destroy'
@@ -93,49 +93,32 @@ jobs:
             -var="app_environment=dev" \
             -var="location=$TARGET_REGION"
 
-      # Wait for Azure to propagate the ACR
+      # Wait for Azure to propagate the ACR (sleep 60 seconds)
       - name: Wait for Propagation
         if: github.event.inputs.action != 'destroy'
         run: sleep 60
 
-      # --- 4. Docker Build & Push (Now that Registry exists) ---
-      # --- OIDC: Azure Login is using individual IDs ---
-      - name: Azure Login
-        uses: azure/login@v2
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID_IDP_PROJECT  }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID_IDP_PROJECT }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID_IDP_PROJECT }}
-
+  # 4. Docker Build & Push (reuses the Azure CLI login from Step 1)
       - name: ACR Login
         if: github.event.inputs.action != 'destroy'
-        run: az acr login --name ${{ vars.IDP_ARC_NAME }} 
+        run: az acr login --name ${{ vars.IDP_ARC_NAME }}
 
       - name: Build and Push Image
         if: github.event.inputs.action != 'destroy'
         run: |
-          docker build -f  intelligent_document_processing.Dockerfile -t ${{ vars.IDP_ARC_NAME }}.azurecr.io/idp-webapp:${{ github.sha }} .
-          docker push ${{ vars.IDP_ARC_NAME }}.azurecr.io/idp-webapp:${{ github.sha }} 
+          docker build -f intelligent_document_processing.Dockerfile -t ${{ vars.IDP_ARC_NAME }}.azurecr.io/idp-webapp:${{ github.sha }} .
+          docker push ${{ vars.IDP_ARC_NAME }}.azurecr.io/idp-webapp:${{ github.sha }}
 
-      # --- 5. Final Terraform Action (Full Apply or Full Destroy) ---
-      - name: Terraform Action
+      # 5. Final Full Terraform Apply
+      - name: Terraform Apply (Full Infrastructure)
+        if: github.event.inputs.action != 'destroy'
         working-directory: intelligent_document_processing/infrastructure
         run: |
-          INPUT_ACTION="${{ github.event.inputs.action }}"
-          ACTION=${INPUT_ACTION:-apply} 
-          
-          if [ "$ACTION" == "destroy" ]; then
-            echo "Running Terraform Destroy..."
-            terraform destroy -auto-approve \
-              -var="container_image_tag=${{ github.sha }}" \
-              -var="app_environment=dev"
-          else
-            echo "Running Full Terraform Apply..."
-            terraform apply -auto-approve \
-              -var="container_image_tag=${{ github.sha }}" \
-              -var="app_environment=dev"
-          fi
-
+          echo "Running Full Terraform Apply..."
+          terraform apply -auto-approve \
+            -var="container_image_tag=${{ github.sha }}" \
+            -var="app_environment=dev" \
+            -var="location=$TARGET_REGION"
 
 
 
