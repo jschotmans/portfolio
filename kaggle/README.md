@@ -1,7 +1,6 @@
 # US Electricity Price Analytics: An End-to-End Data Pipeline & Visualization Tool
 
 ## 1. DESCRIPTION
-
 This cloud-native web application enables a user to explore and gain insights into historical Electricity Price data across the United States from 2001 to 2023.
 
 Real Prices are calculated to adjust for inflation so a meaningful comparison can be made. The Real Price is expressed in 2023 US Dollars. 
@@ -37,11 +36,10 @@ These parameters are processed into three different graph reports:
 
 *Note: The primary dataset contains data until January 2024. However, because the barchart calculates the mean yearly average difference against a fixed base year (2023), data from January 2024 was excluded to maintain a consistent yearly timeframe.*
 
-## 2. SETUP & CREDENTIALS
-
+## 2. INFRASTRUCTURE AND KEY COMPONENTS
 Via **Terraform** the infrastructure is created for this project on Azure:
 * an Azure SQL Database and Azure Key Vault
-* a Container App
+* a Container App (application hosting)
 
 Using the Python file `kaggle_data/upload_data_to_az_sql_db.py` the two relational datasets (Kaggle Electricity Prices and Consumer Price Index; both in CSV format) were uploaded to the **Azure SQL Database** with access managed by **Azure Key Vault**.
 
@@ -77,11 +75,10 @@ kaggle/
 ├── main_kaggle_streamlit_app.py   # Main Streamlit UI entry point
 ├── README.md                      # Detailed Kaggle project documentation
 └── requirements.txt               # Project dependencies
-````
+```
 
 
 ## 3. USAGE EXAMPLE
-
 This is a printscreen of the User Interface (UI) of the web application
 
 ![kaggle/UI_printscreens/UI_webapp_entry.png](UI_printscreens/UI_webapp_entry.png?raw=true)
@@ -106,11 +103,23 @@ Below is an example of the **state ranking** analysis for the commercial sector,
 
 The barchart illustrates that for approximately 66% of states, the average real electricity price decreased. Conversely, the remaining 33% exhibited an opposite trend, showing an increase in average real electricity prices.
 
-![kaggle/example_output/state_ranking_2008_vs_2023.png](example_output/state_ranking_2008_vs_2023.png?raw=true)
+
+<p align="center">
+  <img src="example_output/state_ranking_2008_vs_2023.png?raw=true" width="700" />
+</p>
+
+
+### Watch Demo Video
+
+<p align="center">
+  <a href="https://drive.google.com/file/d/10EB1zN8bEev-8l-dgn_mpWqz5FozOfOv/view?usp=sharing">
+    <img src="thumbnail/play_button.png" alt="Watch Demo Video" width="100">
+  </a>
+</p>
+
 
 
 ## 4. HOW IT WORKS
-
 - **User Interface:** The front-end is built by the `streamlit` package integrated with a custom CSS styling module to provide a responsive look and feel with a Light/Dark mode option.
 - **Fetching:** When the user enters a valid value in the input fields and presses the Generate Graph button, the Python file `connect_to_az_sql_db.py` is activated and connects with the Azure SQL database to retrieve the data.
 - **Processing:** The Python file `electricity_price_analyzer.py` performs calculations and creates the requested visualization. The result is passed to the Python file `processor.py` which assigns a PDF extension to the graph. Finally, the result is passed to the Python file `main_kaggle_streamlit_app.py` which makes the graph available for the user.
