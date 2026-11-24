@@ -43,13 +43,12 @@ It processes these parameters into three different weather forecast reports in P
 3. **A combined report (daily + hourly):** a standard 7-day forecast (present day plus six following days)
 
 
-## 2. SETUP & CREDENTIALS
-
+## 2. INFRASTRUCTURE AND KEY COMPONENTS
 Since this web application uses a free tier of the Open-Meteo API, there is no API key required to authenticate.
 The daily limit is set to 10.000 calls/day. This tool cannot be used for commercial purpose.
 
 Via **Terraform** the infrastructure is created for this project on Azure:
-* a Container App
+* a Container App (application hosting)
 
 An `open_meteo.Dockerfile` file is used to create an **Image** for the **Container App** on Azure.
 
@@ -76,7 +75,7 @@ open_meteo/
 ├── main_open_meteo_streamlit_app.py # Main Streamlit UI entry point
 ├── README.md                       # Project overview and documentation
 └── requirements.txt                # Project dependencies
-````
+```
 
 
 ## 3. USAGE EXAMPLE
@@ -93,6 +92,14 @@ This is an example output of **a daily weather forecast report** for Korenmarkt,
 This is an example output of **an hourly weather forecast report** (number of days = 1) for Via Celio Vibenna, Rome (Italy) on 16 April 2026.
 
 ![open-meteo/example_output/20260416_hourly_weather_report_Rome.png](example_output/20260416_hourly_weather_report_Rome.png?raw=true)
+
+### Watch Demo Video
+
+<p align="center">
+  <a href="https://drive.google.com/file/d/1GQ8-0F1xv23_-dK5G0usUCjbWXCHG-z6/view?usp=sharing">
+    <img src="thumbnail/play_button.png" alt="Watch Demo Video" width="100">
+  </a>
+</p>
 
 
 ## 4. HOW IT WORKS
