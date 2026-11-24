@@ -18,3 +18,13 @@ def create_prompt(raw_text: str) -> str:
   {raw_text}
   """
   return prompt
+
+
+
+if __name__ == '__main__':
+
+  prompt_instructions = """
+  You are an expert HR data extraction assistant.
+  Analyze the following resume text and extract the required personal and contact details."""
+  
+  prompt = create_prompt(raw_text=prompt_instructions)
