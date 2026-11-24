@@ -81,17 +81,17 @@ open_meteo/
 ## 3. USAGE EXAMPLE
 This is a printscreen of the User Interface (UI) of the web application 
 
-<img src="example_output/printscreen_ui_webapp.png?raw=true" width="600" />
+<img src="example_output/printscreen_ui_webapp.png?raw=true" width="700" />
 
 The user can choose between three different weather forecast report types.
 
 This is an example output of **a daily weather forecast report** for Korenmarkt, Gent on 16 April 2026.
 
-<img src="example_output/20260416_daily_weather_report_Gent.png?raw=true" width="600" />
+![open-meteo/example_output/20260416_daily_weather_report_Gent.png](example_output/20260416_daily_weather_report_Gent.png?raw=true)
 
 This is an example output of **an hourly weather forecast report** (number of days = 1) for Via Celio Vibenna, Rome (Italy) on 16 April 2026.
 
-<img src="example_output/20260416_hourly_weather_report_Rome.png?raw=true" width="600" />
+![open-meteo/example_output/20260416_hourly_weather_report_Rome.png](example_output/20260416_hourly_weather_report_Rome.png?raw=true)
 
 ### Watch Demo Video
 
