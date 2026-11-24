@@ -1,7 +1,6 @@
 # Global Warming Analyzer
 
 ## 1. DESCRIPTION
-
 This Python program consists of a custom class designed to 
 interact with the Google BigQuery Public Data (NOAA GSOD dataset)
 to visualize historical temperature trends for specific international airports.
@@ -114,7 +113,6 @@ This is an example output of a JPEG graph showing the temperature trend
 ![bigquery/example_output/graph_Chile.jpeg](example_output/graph_Chile.jpeg?raw=true)
 
 ## 4. HOW IT WORKS
-
 - **Fetching:** The Python file `temperature_client.py` constructs parameterized SQL queries to extract 
   the temperature data for the specified time range from the BigQuery `noaa_gsod` table.
 - **Processing:** The output from `temperature_client.py` is passed to `processor.py`, which assigns 
