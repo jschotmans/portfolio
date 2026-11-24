@@ -81,7 +81,9 @@ open_meteo/
 ## 3. USAGE EXAMPLE
 This is a printscreen of the User Interface (UI) of the web application 
 
-<img src="example_output/printscreen_ui_webapp.png?raw=true" width="700" />
+<p align="center">
+  <img src="example_output/printscreen_ui_webapp.png?raw=true" width="700" alt="Web app UI screenshot" />
+</p>
 
 The user can choose between three different weather forecast report types.
 
