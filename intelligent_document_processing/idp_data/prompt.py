@@ -23,8 +23,27 @@ def create_prompt(raw_text: str) -> str:
 
 if __name__ == '__main__':
 
-  prompt_instructions = """
-  You are an expert HR data extraction assistant.
-  Analyze the following resume text and extract the required personal and contact details."""
+  text = """
+  JOE DOE
+  1842 4th Ave N, Birmingham, AL 35203
+
+  +1 (415) 555-0123
+
+  Date of Birth: April 28, 1979
+
+  PROFESSIONAL SUMMARY
+  Experienced Site Engineer currently working with BP in New Orleans, with practical field expertise and full mobility via a standard automobile driver's license.
+
+  WORK EXPERIENCE
+  Site Engineer
+
+  BP | New Orleans, LA
+
+  Present
+
+  Overseeing on-site engineering operations and field execution.
+
+  ADDITIONAL INFORMATION
+  Licenses: Valid Automobile Driver's License"""
   
-  prompt = create_prompt(raw_text=prompt_instructions)
+  prompt = create_prompt(raw_text=text)
