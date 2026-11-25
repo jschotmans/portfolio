@@ -46,7 +46,7 @@ These business goals are translated into the following model constraints:
       <td><b>Strategic Trade-off</b></td>
       <td>Target Precision Cap</td>
       <td><b>~ 65%</b></td>
-      <td>I acknowledge that pushing precision beyond 65% would likely force a drop in Recall. This "cap" represents the client's willingness to accept a ~35% false-positive rate to maintain high brand safety.</td>
+      <td>I acknowledge that pushing precision beyond 65% would likely force a drop in Recall.</td>
     </tr>
   </tbody>
 </table>
@@ -87,7 +87,7 @@ graph TD
 
 
 
-## 2. SETUP & CREDENTIALS
+## 2. SETUP
 
 
 ### Prerequisites
@@ -221,7 +221,7 @@ From the feature importances it can learned that alcohol is considered as import
 ### Technical Structure
 
 - `input_data/`: Stores raw source datasets in their original format.
-- `data_loader.py`: Contains the `DataPreparation class`, which responsible for cleaning raw data and transforming it into a structure compatible with Scikit-Learn.
+- `data_loader.py`: Contains the `DataPreparation class`, which is responsible for cleaning raw data and transforming it into a structure compatible with Scikit-Learn.
 - `data_exploration/`: Module containing custom functions for PCA-based visualization (create_heatmap, create_scatter_plot).
 - `pipeline/:` 
     - `pipeline.py`: Contains the core logic for the ML workflow, including scaling, model selection, and threshold tuning.
