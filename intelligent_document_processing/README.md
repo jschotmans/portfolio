@@ -90,7 +90,7 @@ Once processing is complete, a summary preview of the extracted candidate data i
 ### 3.4. Watch Demo Video
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1GQ8-0F1xv23_-dK5G0usUCjbWXCHG-z6/view?usp=sharing">
+  <a href="https://drive.google.com/file/d/1RQz3Mplc6InQHr8bhrlno4XxVPIw7R4N/view?usp=sharing">
     <img src="thumbnail/play_button.png" alt="Watch Demo Video" width="100">
   </a>
 </p>
