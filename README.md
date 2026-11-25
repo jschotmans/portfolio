@@ -74,7 +74,7 @@ To ensure analytical accuracy, I integrated **two distinct data sources**:
 I calculated the **Real Prices (inflation-adjusted)** so electricity prices can be compared in a meaningful way.
 
 - **The Goal:** 
-To provide an interactive dashboard which allows the user to explore historical US Electricity price data across different states, sectors and years. The tool provides 3 different visual outputs: line graphs, heatmaps and barcharts.
+To provide an interactive dashboard which allows the user to explore historical US Electricity price data across different states, sectors and years. The tool provides three different visual outputs: line graphs, heatmaps and barcharts.
 
 - **Key Features:** 
     - Relational data hosted in an **Azure SQL Database** with SQL views.
