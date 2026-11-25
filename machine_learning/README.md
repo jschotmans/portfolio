@@ -241,7 +241,7 @@ The **primary objective** of this project is to protect the client's high-qualit
 *   **Precision (Bad Class): 65%** – When the model flags a wine as "bad", it is correct 65% of the time.
 
 #### The Strategic Trade-off
-By prioritizing a high **Recall (90%)** for bad wines, the model naturally produces more "False Positives." In this scenario, approximately **43% of wines flagged as 'bad' are actually 'good'**. 
+By prioritizing a high **Recall (90%)** for bad wines, the model naturally produces more "False Positives." In this scenario, approximately **35% of wines flagged as 'bad' are actually 'good'**. 
 
 This is a **trade-off** the client has accepted: they would rather discard a portion of good wine (the cost of quality control) than risk a single bad bottle damaging their premium brand reputation.
 
