@@ -61,7 +61,7 @@ View detailed documentation & code:
 
 ### 3. US Electricity Price Analytics - An End-to-End Data Pipeline & Visualization Tool
 
-**Tech Stack:** Python (incl. Pytest) | Docker | Terraform | Azure Container Apps | Azure SQL Database | Azure Key Vault 
+**Tech Stack:** Python | Docker | Terraform | Azure Container Apps | SQL
 
 This project features a cloud-native web application deployed on Azure, designed to analyze historical price trends across the United States from 2001 to 2023.
 
@@ -92,7 +92,7 @@ View detailed documentation & code:
 
 ### 4. Machine Learning - Vinho Verde: Predictive Analytics for Red Wine Quality
 
-**Tech Stack:** Python | scikit-learn | Machine Learning | open-source data from Kaggle
+**Tech Stack:** Python | Scikit-Learn | Pandas | Numpy | Machine Learning 
 
 In this project, I created a supervised machine learning model to predict the quality of red wine based on physiochemical properties.
 
@@ -118,7 +118,7 @@ View detailed documentation & code:
 
 ### 5. Intelligent Document Processor
 
-**Tech Stack:** Python | LangChain | Docker | Terraform | Azure AI Document Intelligence | Azure OpenAI | Azure Container Apps
+**Tech Stack:** Python | LangChain | Docker | Terraform | Azure Document Intelligence | Azure OpenAI | Azure Container Apps
 
 This project contains an Intelligent Document Processing web application deployed on Azure. It is designed to automate the extraction of candidate personalia data and contact details from multi-format CVs (`.pdf`, `.png`, `.jpg`)
 into a standardized Excel or CSV file.
